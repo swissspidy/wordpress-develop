@@ -208,11 +208,16 @@ jobs:
       # Installing `wp-cli/wp-cli-tests` from its main branch pulls in `WP_CLI_TEST_CORE_ZIP`, which
       # is what lets the test suites install WordPress from the build instead of from WordPress.org.
       #
-      # TODO: Drop the constraint once wp-cli/wp-cli-tests 5.2.3 is released.
+      # The package under test is installed from its main branch too. Otherwise it would come in as a
+      # dependency of `wp-cli/wp-cli-bundle`, which requires every command at its latest release, so
+      # fixes to a package's tests would only take effect here once that package is released.
+      #
+      # TODO: Drop the `wp-cli/wp-cli-tests` constraint once wp-cli/wp-cli-tests 5.2.3 is released.
       - name: Install the WP-CLI test suites
         env:
           COMPOSER_ROOT_VERSION: dev-main
-        run: composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main"
+          PACKAGE: ${{ matrix.package }}
+        run: composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"
 
       - name: Prepare the test database
         run: composer prepare-tests
@@ -246,6 +251,29 @@ jobs:
         with:
           name: wordpress-baseline
           path: ${{ runner.temp }}/wordpress-baseline
+
+      # The release packages on WordPress.org bundle Akismet, but builds of this repository do not.
+      # Many WP-CLI scenarios rely on it being installed, so it is added to both builds.
+      #
+      # Each archive wraps WordPress in a different folder, so the folder is taken from the location
+      # of `wp-includes/version.php` inside it.
+      - name: Add Akismet to the WordPress builds
+        env:
+          BUILD_ARCHIVE: ${{ steps.build.outputs.archive }}
+          BASELINE_ARCHIVE: ${{ runner.temp }}/wordpress-baseline/baseline.zip
+        run: |
+          curl -sSfL --retry 3 -o "${RUNNER_TEMP}/akismet.zip" https://downloads.wordpress.org/plugin/akismet.zip
+
+          for ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do
+            VERSION_FILE="$( zipinfo -1 "${ARCHIVE}" | grep 'wp-includes/version\.php$' )"
+            ROOT="${VERSION_FILE%wp-includes/version.php}"
+            STAGING="$( mktemp -d )"
+
+            mkdir -p "${STAGING}/${ROOT}wp-content/plugins"
+            unzip -q "${RUNNER_TEMP}/akismet.zip" -d "${STAGING}/${ROOT}wp-content/plugins"
+            ( cd "${STAGING}" && zip -q -r "${ARCHIVE}" . )
+            rm -rf "${STAGING}"
+          done
 
       - name: Check the test environment
         env:
