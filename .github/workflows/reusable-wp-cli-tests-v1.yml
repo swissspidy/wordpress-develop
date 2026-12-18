@@ -131,8 +131,8 @@ jobs:
       contents: read
       # Downloading the build of another workflow run requires reading that run.
       actions: read
-    # The larger suites, such as those of `entity-command` and `wp-cli-bundle`, are slow.
-    timeout-minutes: 45
+    # Leaves room for both test runs to reach their own timeouts below.
+    timeout-minutes: 80
     needs: [ build, build-baseline, prepare-matrix ]
     if: |
       always() &&
@@ -290,9 +290,14 @@ jobs:
       #
       # A failure here does not fail the job by itself: whether it counts is decided by comparing
       # against the baseline below.
+      #
+      # The scenarios run without a time limit of their own, so a command that never returns would
+      # otherwise hold up the job until it is cancelled. The larger suites, such as that of
+      # `entity-command`, take close to half an hour.
       - name: Run the ${{ matrix.package }} tests
         id: tests
         continue-on-error: true
+        timeout-minutes: 35
         env:
           TEST_PACKAGE: 'wp-cli/${{ matrix.package }}'
           WP_VERSION: trunk
@@ -300,15 +305,25 @@ jobs:
           WP_CLI_TEST_JUNIT_DIR: ${{ runner.temp }}/junit/build
         run: composer test
 
+      # Behat writes the JUnit report once a suite has finished, so a run that timed out leaves none
+      # behind. There is nothing to compare such a run against, so the baseline is not run then.
       - name: Run the ${{ matrix.package }} tests against the baseline
         if: ${{ steps.tests.outcome == 'failure' }}
         continue-on-error: true
+        timeout-minutes: 35
         env:
           TEST_PACKAGE: 'wp-cli/${{ matrix.package }}'
           WP_VERSION: trunk
           WP_CLI_TEST_CORE_ZIP: ${{ runner.temp }}/wordpress-baseline/baseline.zip
           WP_CLI_TEST_JUNIT_DIR: ${{ runner.temp }}/junit/baseline
-        run: composer test
+          BUILD_REPORTS: ${{ runner.temp }}/junit/build
+        run: |
+          if ! compgen -G "${BUILD_REPORTS}/*.xml" > /dev/null; then
+            echo "The run against the build being tested produced no results, so there is nothing to compare."
+            exit 0
+          fi
+
+          composer test
 
       # Reads the JUnit reports of both runs. Behat sets a test case's `line` to that of its last step,
       # which every example of a scenario outline shares, so a scenario identifies by its file, that
@@ -356,7 +371,7 @@ jobs:
           baseline, _ = read_run(sys.argv[2])
 
           if not candidate:
-              print('::error::The run against the build being tested produced no results.')
+              print('::error::The run against the build being tested produced no results. It may have timed out, in which case its log ends with the last scenarios that finished.')
               sys.exit(1)
 
           broken = sorted(failing(candidate) - failing(baseline))
