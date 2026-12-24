@@ -205,24 +205,24 @@ jobs:
       - name: Change ImageMagick policy to allow pdf->png conversion
         run: sudo sed -i 's/^.*policy.*coder.*none.*PDF.*//' /etc/ImageMagick-6/policy.xml
 
-      # Every package's job downloads the same dependencies, all at the same time, which GitHub
-      # sometimes answers with HTTP 429. Keeping Composer's downloads between runs avoids most of
-      # them. Nothing is locked, so the cache starts over every week to pick up new releases.
+      # This date is used to ensure that the Composer cache is cleared at least once every week.
+      # http://man7.org/linux/man-pages/man1/date.1.html
+      - name: "Get last Monday's date"
+        id: get-date
+        run: echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
+
       - name: Get the Composer cache directory
         id: composer-cache
-        run: echo "dir=$(composer config cache-files-dir)" >> "${GITHUB_OUTPUT}"
+        run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
 
-      - name: Get the current week
-        id: week
-        run: echo "value=$(date -u +%Y-%W)" >> "${GITHUB_OUTPUT}"
-
+      # `ramsey/composer-install` cannot be used here, as it does not support `composer require`.
       - name: Cache Composer downloads
         uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
         with:
           path: ${{ steps.composer-cache.outputs.dir }}
-          key: wp-cli-tests-composer-${{ runner.os }}-${{ steps.week.outputs.value }}-${{ matrix.package }}
+          key: ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-wp-cli-tests-composer-${{ matrix.package }}
           restore-keys: |
-            wp-cli-tests-composer-${{ runner.os }}-${{ steps.week.outputs.value }}-
+            ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-wp-cli-tests-composer-
 
       # Installing `wp-cli/wp-cli-tests` from its main branch pulls in `WP_CLI_TEST_CORE_ZIP`, which
       # is what lets the test suites install WordPress from the build instead of from WordPress.org.
@@ -233,24 +233,14 @@ jobs:
       #
       # TODO: Drop the `wp-cli/wp-cli-tests` constraint once wp-cli/wp-cli-tests 5.2.3 is released.
       - name: Install the WP-CLI test suites
+        # All packages download the same dependencies at the same time, which GitHub can answer with
+        # HTTP 429. Composer caches each download, so a retry only fetches the missing ones.
+        uses: $/.github/actions/run-with-retry
+        with:
+          command: composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"
         env:
           COMPOSER_ROOT_VERSION: dev-main
           PACKAGE: ${{ matrix.package }}
-        # A download that is turned away with HTTP 429 is retried after a pause. The packages that did
-        # download are in Composer's cache by then, so a retry only fetches the ones that are missing.
-        run: |
-          for ATTEMPT in 1 2 3; do
-            if composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"; then
-              exit 0
-            fi
-
-            if [ "${ATTEMPT}" -lt 3 ]; then
-              echo "::warning::Installing the test suites failed, retrying in $(( ATTEMPT * 30 )) seconds."
-              sleep $(( ATTEMPT * 30 ))
-            fi
-          done
-
-          exit 1
 
       - name: Prepare the test database
         run: composer prepare-tests
@@ -285,6 +275,12 @@ jobs:
           name: wordpress-baseline
           path: ${{ runner.temp }}/wordpress-baseline
 
+      - name: Download Akismet
+        uses: $/.github/actions/download-with-retry
+        with:
+          url: https://downloads.wordpress.org/plugin/akismet.latest-stable.zip
+          output: akismet.zip
+
       # The release packages on WordPress.org bundle Akismet, but builds of this repository do not.
       # Many WP-CLI scenarios rely on it being installed, so it is added to both builds.
       #
@@ -295,18 +291,18 @@ jobs:
           BUILD_ARCHIVE: ${{ steps.build.outputs.archive }}
           BASELINE_ARCHIVE: ${{ runner.temp }}/wordpress-baseline/baseline.zip
         run: |
-          curl -sSfL --retry 3 -o "${RUNNER_TEMP}/akismet.zip" https://downloads.wordpress.org/plugin/akismet.zip
-
           for ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do
             VERSION_FILE="$( zipinfo -1 "${ARCHIVE}" | grep 'wp-includes/version\.php$' )"
             ROOT="${VERSION_FILE%wp-includes/version.php}"
             STAGING="$( mktemp -d )"
 
             mkdir -p "${STAGING}/${ROOT}wp-content/plugins"
-            unzip -q "${RUNNER_TEMP}/akismet.zip" -d "${STAGING}/${ROOT}wp-content/plugins"
+            unzip -q akismet.zip -d "${STAGING}/${ROOT}wp-content/plugins"
             ( cd "${STAGING}" && zip -q -r "${ARCHIVE}" . )
             rm -rf "${STAGING}"
           done
+
+          rm akismet.zip
 
       - name: Check the test environment
         env:
