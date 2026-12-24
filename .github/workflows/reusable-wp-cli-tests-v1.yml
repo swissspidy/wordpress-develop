@@ -294,6 +294,9 @@ jobs:
       # The scenarios run without a time limit of their own, so a command that never returns would
       # otherwise hold up the job until it is cancelled. The larger suites, such as that of
       # `entity-command`, take close to half an hour.
+      #
+      # When the job is re-run with debug logging, every step is printed as soon as it has finished,
+      # instead of a line every 70 steps, so the log of a run that hangs shows where it got to.
       - name: Run the ${{ matrix.package }} tests
         id: tests
         continue-on-error: true
@@ -303,6 +306,7 @@ jobs:
           WP_VERSION: trunk
           WP_CLI_TEST_CORE_ZIP: ${{ steps.build.outputs.archive }}
           WP_CLI_TEST_JUNIT_DIR: ${{ runner.temp }}/junit/build
+          WP_CLI_TEST_FORMAT: ${{ runner.debug && 'pretty' || '' }}
         run: composer test
 
       # Behat writes the JUnit report once a suite has finished, so a run that timed out leaves none
@@ -316,6 +320,7 @@ jobs:
           WP_VERSION: trunk
           WP_CLI_TEST_CORE_ZIP: ${{ runner.temp }}/wordpress-baseline/baseline.zip
           WP_CLI_TEST_JUNIT_DIR: ${{ runner.temp }}/junit/baseline
+          WP_CLI_TEST_FORMAT: ${{ runner.debug && 'pretty' || '' }}
           BUILD_REPORTS: ${{ runner.temp }}/junit/build
         run: |
           if ! compgen -G "${BUILD_REPORTS}/*.xml" > /dev/null; then
