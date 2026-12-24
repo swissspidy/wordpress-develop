@@ -205,6 +205,25 @@ jobs:
       - name: Change ImageMagick policy to allow pdf->png conversion
         run: sudo sed -i 's/^.*policy.*coder.*none.*PDF.*//' /etc/ImageMagick-6/policy.xml
 
+      # Every package's job downloads the same dependencies, all at the same time, which GitHub
+      # sometimes answers with HTTP 429. Keeping Composer's downloads between runs avoids most of
+      # them. Nothing is locked, so the cache starts over every week to pick up new releases.
+      - name: Get the Composer cache directory
+        id: composer-cache
+        run: echo "dir=$(composer config cache-files-dir)" >> "${GITHUB_OUTPUT}"
+
+      - name: Get the current week
+        id: week
+        run: echo "value=$(date -u +%Y-%W)" >> "${GITHUB_OUTPUT}"
+
+      - name: Cache Composer downloads
+        uses: actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae # v5.0.5
+        with:
+          path: ${{ steps.composer-cache.outputs.dir }}
+          key: wp-cli-tests-composer-${{ runner.os }}-${{ steps.week.outputs.value }}-${{ matrix.package }}
+          restore-keys: |
+            wp-cli-tests-composer-${{ runner.os }}-${{ steps.week.outputs.value }}-
+
       # Installing `wp-cli/wp-cli-tests` from its main branch pulls in `WP_CLI_TEST_CORE_ZIP`, which
       # is what lets the test suites install WordPress from the build instead of from WordPress.org.
       #
@@ -217,7 +236,21 @@ jobs:
         env:
           COMPOSER_ROOT_VERSION: dev-main
           PACKAGE: ${{ matrix.package }}
-        run: composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"
+        # A download that is turned away with HTTP 429 is retried after a pause. The packages that did
+        # download are in Composer's cache by then, so a retry only fetches the ones that are missing.
+        run: |
+          for ATTEMPT in 1 2 3; do
+            if composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"; then
+              exit 0
+            fi
+
+            if [ "${ATTEMPT}" -lt 3 ]; then
+              echo "::warning::Installing the test suites failed, retrying in $(( ATTEMPT * 30 )) seconds."
+              sleep $(( ATTEMPT * 30 ))
+            fi
+          done
+
+          exit 1
 
       - name: Prepare the test database
         run: composer prepare-tests
