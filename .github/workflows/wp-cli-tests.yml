@@ -12,7 +12,10 @@
 # Some scenarios fail against any development build, for reasons that have nothing to do with the
 # change being tested: the build does not ship the plugins a release does, and WordPress.org knows
 # no checksums for its version. So when the tests fail, they are run again against a build of trunk,
-# and only the scenarios that fail against the build being tested but not against trunk count.
+# and only the scenarios that fail against the build being tested but not against trunk count. The
+# others are reported as warnings.
+#
+# Pushes to trunk are not compared against anything, so there every failing scenario counts.
 #
 # The test suites themselves are not defined here. They come from https://github.com/wp-cli/automated-tests,
 # which already knows how to run the functional tests of every bundled WP-CLI package, so that how to
@@ -50,7 +53,9 @@ on:
 
 # Cancels all previous workflow runs that have not completed.
 concurrency:
-  group: ${{ github.workflow }}-${{ inputs.run-id || github.ref }}
+  # The concurrency group contains the workflow name and the pull request number for pull requests
+  # or the commit hash for any other events.
+  group: ${{ github.workflow }}-${{ inputs.run-id || github.event_name == 'pull_request' && github.event.pull_request.number || github.sha }}
   cancel-in-progress: true
 
 # Disable permissions for all available scopes by default.
