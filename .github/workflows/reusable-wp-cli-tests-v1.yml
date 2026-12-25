@@ -199,15 +199,31 @@ jobs:
           coverage: none
           tools: composer
 
-      # Ghostscript is needed by the tests of `media-command`, and the MySQL client by the test
-      # framework itself, which shells out to it to create the test database and to detect the
-      # version of the database server.
-      - name: Install Ghostscript and the MySQL client
+      # Only the tests of `media-command` need Ghostscript. The test framework itself needs the MySQL
+      # client, to create the test database and to detect the version of the database server, but the
+      # runner image already includes it.
+      - name: Install missing system dependencies
+        timeout-minutes: 10
+        env:
+          PACKAGE: ${{ matrix.package }}
         run: |
-          sudo apt-get update
-          sudo apt-get install ghostscript mysql-client -y
+          MISSING=()
+
+          if [ "${PACKAGE}" = "media-command" ] && ! command -v gs > /dev/null; then
+            MISSING+=( ghostscript )
+          fi
+
+          if ! command -v mysql > /dev/null; then
+            MISSING+=( mysql-client )
+          fi
+
+          if [ "${#MISSING[@]}" -gt 0 ]; then
+            sudo apt-get update
+            sudo apt-get install -y "${MISSING[@]}"
+          fi
 
       - name: Change ImageMagick policy to allow pdf->png conversion
+        if: ${{ matrix.package == 'media-command' }}
         run: sudo sed -i 's/^.*policy.*coder.*none.*PDF.*//' /etc/ImageMagick-6/policy.xml
 
       # This date is used to ensure that the Composer cache is cleared at least once every week.
