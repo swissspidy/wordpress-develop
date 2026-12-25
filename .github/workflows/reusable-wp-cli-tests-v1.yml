@@ -229,20 +229,15 @@ jobs:
           restore-keys: |
             ${{ runner.os }}-date-${{ steps.get-date.outputs.date }}-wp-cli-tests-composer-
 
-      # Installing `wp-cli/wp-cli-tests` from its main branch pulls in `WP_CLI_TEST_CORE_ZIP`, which
-      # is what lets the test suites install WordPress from the build instead of from WordPress.org.
-      #
-      # The package under test is installed from its main branch too. Otherwise it would come in as a
+      # The package under test is installed from its main branch. Otherwise it would come in as a
       # dependency of `wp-cli/wp-cli-bundle`, which requires every command at its latest release, so
       # fixes to a package's tests would only take effect here once that package is released.
-      #
-      # TODO: Drop the `wp-cli/wp-cli-tests` constraint once wp-cli/wp-cli-tests 5.2.3 is released.
       - name: Install the WP-CLI test suites
         # All packages download the same dependencies at the same time, which GitHub can answer with
         # HTTP 429. Composer caches each download, so a retry only fetches the missing ones.
         uses: $/.github/actions/run-with-retry
         with:
-          command: composer require --no-interaction --no-progress "wp-cli/wp-cli-tests:dev-main" "wp-cli/${PACKAGE}:dev-main"
+          command: composer require --no-interaction --no-progress "wp-cli/${PACKAGE}:dev-main"
         env:
           COMPOSER_ROOT_VERSION: dev-main
           PACKAGE: ${{ matrix.package }}
