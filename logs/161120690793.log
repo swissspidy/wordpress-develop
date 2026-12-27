@@ -1,0 +1,2176 @@
+﻿2026-12-27T12:14:31.2168251Z Current runner version: '2.338.2'
+2026-12-27T12:14:31.2189715Z ##[group]Runner Image Provisioner
+2026-12-27T12:14:31.2190458Z Hosted Compute Agent
+2026-12-27T12:14:31.2190989Z Version: 20261111.635
+2026-12-27T12:14:31.2191537Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-27T12:14:31.2192380Z Build Date: 2026-11-11T01:49:01Z
+2026-12-27T12:14:31.2192978Z Worker ID: {2c052453-dc77-4087-8158-3e58ed4b82fd}
+2026-12-27T12:14:31.2193595Z Region: eastus2
+2026-12-27T12:14:31.2194052Z Cloud: Azure
+2026-12-27T12:14:31.2194489Z ##[endgroup]
+2026-12-27T12:14:31.2195720Z ##[group]Operating System
+2026-12-27T12:14:31.2196264Z Ubuntu
+2026-12-27T12:14:31.2196754Z 24.04.5
+2026-12-27T12:14:31.2197262Z LTS
+2026-12-27T12:14:31.2197716Z ##[endgroup]
+2026-12-27T12:14:31.2198190Z ##[group]Runner Image
+2026-12-27T12:14:31.2198729Z Image: ubuntu-24.04
+2026-12-27T12:14:31.2199233Z Version: 20261129.29.1
+2026-12-27T12:14:31.2200261Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-27T12:14:31.2201788Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-27T12:14:31.2202711Z ##[endgroup]
+2026-12-27T12:14:31.2203754Z ##[group]GITHUB_TOKEN Permissions
+2026-12-27T12:14:31.2205507Z Actions: read
+2026-12-27T12:14:31.2206072Z Contents: read
+2026-12-27T12:14:31.2206572Z Metadata: read
+2026-12-27T12:14:31.2207057Z ##[endgroup]
+2026-12-27T12:14:31.2208744Z Secret source: Actions
+2026-12-27T12:14:31.2209578Z Cache mode: write
+2026-12-27T12:14:31.2210162Z Prepare workflow directory
+2026-12-27T12:14:31.2664732Z Prepare all required actions
+2026-12-27T12:14:31.2708004Z Getting action download info
+2026-12-27T12:14:31.5788237Z Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+2026-12-27T12:14:31.6960668Z Download action repository 'shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240' (SHA:f3e473d116dcccaddc5834248c87452386958240)
+2026-12-27T12:14:31.8313928Z Download action repository 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae' (SHA:27d5ce7f107fe9357f9df03efb73ab90386fccae)
+2026-12-27T12:14:32.0465153Z Download action repository 'swissspidy/wordpress-develop@e344fcd6a6d57f99b0494039c32304ddc9c4d218' (SHA:e344fcd6a6d57f99b0494039c32304ddc9c4d218)
+2026-12-27T12:14:38.9940368Z Download action repository 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c' (SHA:3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+2026-12-27T12:14:39.3050755Z Uses: swissspidy/wordpress-develop/.github/workflows/reusable-wp-cli-tests-v1.yml@refs/pull/96/merge (e344fcd6a6d57f99b0494039c32304ddc9c4d218)
+2026-12-27T12:14:39.3054193Z ##[group] Inputs
+2026-12-27T12:14:39.3054456Z   run-id: 
+2026-12-27T12:14:39.3054660Z   baseline-ref: 
+2026-12-27T12:14:39.3054876Z   php-version: 
+2026-12-27T12:14:39.3055093Z   packages: 
+2026-12-27T12:14:39.3055300Z ##[endgroup]
+2026-12-27T12:14:39.3055591Z Complete job name: WP-CLI tests / checksum-command / PHP 8.5
+2026-12-27T12:14:39.3528290Z ##[group]Checking docker version
+2026-12-27T12:14:39.3538563Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-27T12:14:39.4161199Z '1.48'
+2026-12-27T12:14:39.4174931Z Docker daemon API version: '1.48'
+2026-12-27T12:14:39.4175340Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-27T12:14:39.4325278Z '1.48'
+2026-12-27T12:14:39.4338920Z Docker client API version: '1.48'
+2026-12-27T12:14:39.4343616Z ##[endgroup]
+2026-12-27T12:14:39.4345426Z ##[group]Clean up resources from previous jobs
+2026-12-27T12:14:39.4349478Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=2bc63e"
+2026-12-27T12:14:39.4485617Z ##[command]/usr/bin/docker network prune --force --filter "label=2bc63e"
+2026-12-27T12:14:39.4613351Z ##[endgroup]
+2026-12-27T12:14:39.4613639Z ##[group]Create local container network
+2026-12-27T12:14:39.4621299Z ##[command]/usr/bin/docker network create --label 2bc63e github_network_e8b451cb7fb74cab897fdbf8b2638057
+2026-12-27T12:14:39.5318568Z 479bfa20195f5130cbfd9bf27affd7c11fee4c546ba50cabd7b89b3d95f5357f
+2026-12-27T12:14:39.5337425Z ##[endgroup]
+2026-12-27T12:14:39.5357034Z ##[group]Starting database service container
+2026-12-27T12:14:39.5375245Z ##[command]/usr/bin/docker pull mysql:8.0
+2026-12-27T12:14:39.8332754Z 8.0: Pulling from library/mysql
+2026-12-27T12:14:39.9173365Z edf85873f64e: Pulling fs layer
+2026-12-27T12:14:39.9173813Z 6ef6c7b50a93: Pulling fs layer
+2026-12-27T12:14:39.9174118Z e3e5d1ac74c1: Pulling fs layer
+2026-12-27T12:14:39.9174392Z 0d74d296605b: Pulling fs layer
+2026-12-27T12:14:39.9174671Z 297d04cfe470: Pulling fs layer
+2026-12-27T12:14:39.9174961Z 4c8a3e0d4e4b: Pulling fs layer
+2026-12-27T12:14:39.9175260Z a63160a5eda1: Pulling fs layer
+2026-12-27T12:14:39.9175549Z 7534d1db9f8d: Pulling fs layer
+2026-12-27T12:14:39.9175834Z 49ec2dab01d9: Pulling fs layer
+2026-12-27T12:14:39.9176115Z ab24264a27e9: Pulling fs layer
+2026-12-27T12:14:39.9176396Z 96d30d9fbee8: Pulling fs layer
+2026-12-27T12:14:39.9176744Z a63160a5eda1: Waiting
+2026-12-27T12:14:39.9176999Z 7534d1db9f8d: Waiting
+2026-12-27T12:14:39.9177247Z 49ec2dab01d9: Waiting
+2026-12-27T12:14:39.9177486Z ab24264a27e9: Waiting
+2026-12-27T12:14:39.9177729Z 96d30d9fbee8: Waiting
+2026-12-27T12:14:39.9178027Z 297d04cfe470: Waiting
+2026-12-27T12:14:39.9178267Z 4c8a3e0d4e4b: Waiting
+2026-12-27T12:14:39.9178513Z 0d74d296605b: Waiting
+2026-12-27T12:14:39.9722981Z 6ef6c7b50a93: Verifying Checksum
+2026-12-27T12:14:39.9723326Z 6ef6c7b50a93: Download complete
+2026-12-27T12:14:39.9945598Z e3e5d1ac74c1: Download complete
+2026-12-27T12:14:40.0449833Z 297d04cfe470: Download complete
+2026-12-27T12:14:40.0604174Z 0d74d296605b: Verifying Checksum
+2026-12-27T12:14:40.0604578Z 0d74d296605b: Download complete
+2026-12-27T12:14:40.0970726Z 4c8a3e0d4e4b: Verifying Checksum
+2026-12-27T12:14:40.0971451Z 4c8a3e0d4e4b: Download complete
+2026-12-27T12:14:40.1126771Z edf85873f64e: Verifying Checksum
+2026-12-27T12:14:40.1127164Z edf85873f64e: Download complete
+2026-12-27T12:14:40.1493482Z 7534d1db9f8d: Verifying Checksum
+2026-12-27T12:14:40.1494162Z 7534d1db9f8d: Download complete
+2026-12-27T12:14:40.2029068Z ab24264a27e9: Verifying Checksum
+2026-12-27T12:14:40.2030227Z ab24264a27e9: Download complete
+2026-12-27T12:14:40.2545628Z 96d30d9fbee8: Verifying Checksum
+2026-12-27T12:14:40.2547509Z 96d30d9fbee8: Download complete
+2026-12-27T12:14:40.2858397Z a63160a5eda1: Verifying Checksum
+2026-12-27T12:14:40.2858841Z a63160a5eda1: Download complete
+2026-12-27T12:14:40.5277668Z 49ec2dab01d9: Verifying Checksum
+2026-12-27T12:14:40.5278641Z 49ec2dab01d9: Download complete
+2026-12-27T12:14:41.2299440Z edf85873f64e: Pull complete
+2026-12-27T12:14:43.1362517Z 6ef6c7b50a93: Pull complete
+2026-12-27T12:14:43.1618409Z e3e5d1ac74c1: Pull complete
+2026-12-27T12:14:43.3936480Z 0d74d296605b: Pull complete
+2026-12-27T12:14:43.4029823Z 297d04cfe470: Pull complete
+2026-12-27T12:14:43.4093414Z 4c8a3e0d4e4b: Pull complete
+2026-12-27T12:14:44.6770217Z a63160a5eda1: Pull complete
+2026-12-27T12:14:44.6910248Z 7534d1db9f8d: Pull complete
+2026-12-27T12:14:52.8172707Z 49ec2dab01d9: Pull complete
+2026-12-27T12:14:52.8328431Z ab24264a27e9: Pull complete
+2026-12-27T12:14:52.8646379Z 96d30d9fbee8: Pull complete
+2026-12-27T12:14:52.8685938Z Digest: sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+2026-12-27T12:14:52.8699311Z Status: Downloaded newer image for mysql:8.0
+2026-12-27T12:14:52.8705569Z docker.io/library/mysql:8.0
+2026-12-27T12:14:52.8742129Z ##[command]/usr/bin/docker create --name c4533671712749859907992199d2136c_mysql80_313adc --label 2bc63e --network github_network_e8b451cb7fb74cab897fdbf8b2638057 --network-alias database -p 3306:3306 --health-cmd="mysqladmin ping" --health-interval="30s" --health-timeout="10s" --health-retries="5" -e MYSQL_ROOT_PASSWORD="root" -e GITHUB_ACTIONS=true -e CI=true mysql:8.0
+2026-12-27T12:14:52.8990537Z c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:52.9015539Z ##[command]/usr/bin/docker start c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:53.0699155Z c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:53.0721016Z ##[command]/usr/bin/docker ps --all --filter id=c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-27T12:14:53.0849888Z c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257 Up Less than a second (health: starting)
+2026-12-27T12:14:53.0869694Z ##[command]/usr/bin/docker port c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:53.1000904Z 3306/tcp -> 0.0.0.0:3306
+2026-12-27T12:14:53.1013097Z 3306/tcp -> [::]:3306
+2026-12-27T12:14:53.1050879Z ##[endgroup]
+2026-12-27T12:14:53.1058579Z ##[group]Waiting for all services to be ready
+2026-12-27T12:14:53.1069708Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:53.1212342Z starting
+2026-12-27T12:14:53.1234801Z database service is starting, waiting 2 seconds before checking again.
+2026-12-27T12:14:55.1244791Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:55.1375299Z starting
+2026-12-27T12:14:55.1389303Z database service is starting, waiting 4 seconds before checking again.
+2026-12-27T12:14:59.2756668Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:14:59.2891083Z starting
+2026-12-27T12:14:59.2905055Z database service is starting, waiting 8 seconds before checking again.
+2026-12-27T12:15:07.8459228Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:15:07.8585445Z starting
+2026-12-27T12:15:07.8599467Z database service is starting, waiting 17 seconds before checking again.
+2026-12-27T12:15:25.2870941Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:15:25.2996304Z healthy
+2026-12-27T12:15:25.3012044Z database service is healthy.
+2026-12-27T12:15:25.3012645Z ##[endgroup]
+2026-12-27T12:15:25.3240174Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-27T12:15:25.3240734Z with:
+2026-12-27T12:15:25.3240923Z   repository: wp-cli/automated-tests
+2026-12-27T12:15:25.3241142Z   ref: main
+2026-12-27T12:15:25.3241307Z   show-progress: false
+2026-12-27T12:15:25.3241496Z   persist-credentials: false
+2026-12-27T12:15:25.3243953Z   token: ***
+2026-12-27T12:15:25.3244139Z   ssh-strict: true
+2026-12-27T12:15:25.3244314Z   ssh-user: git
+2026-12-27T12:15:25.3244473Z   clean: true
+2026-12-27T12:15:25.3244665Z   sparse-checkout-cone-mode: true
+2026-12-27T12:15:25.3244879Z   fetch-depth: 1
+2026-12-27T12:15:25.3245043Z   fetch-tags: false
+2026-12-27T12:15:25.3245205Z   lfs: false
+2026-12-27T12:15:25.3245357Z   submodules: false
+2026-12-27T12:15:25.3245526Z   set-safe-directory: true
+2026-12-27T12:15:25.3245727Z   allow-unsafe-pr-checkout: false
+2026-12-27T12:15:25.3246120Z env:
+2026-12-27T12:15:25.3249037Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:25.3252080Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:25.3252283Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:25.3252660Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:25.3252854Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:25.3253066Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:25.3253390Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:25.3253628Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:25.3253829Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:25.3254000Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:25.3254172Z ##[endgroup]
+2026-12-27T12:15:25.5210546Z Syncing repository: wp-cli/automated-tests
+2026-12-27T12:15:25.5212195Z ##[group]Getting Git version info
+2026-12-27T12:15:25.5212745Z Working directory is '/home/runner/work/wordpress-develop/wordpress-develop'
+2026-12-27T12:15:25.5213523Z [command]/usr/bin/git version
+2026-12-27T12:15:25.5283852Z git version 2.56.1
+2026-12-27T12:15:25.5302910Z ##[endgroup]
+2026-12-27T12:15:25.5309885Z Temporarily overriding HOME='/home/runner/work/_temp/dab34d3f-c84e-4869-bc14-0d73e8a2ca9d' before making global git config changes
+2026-12-27T12:15:25.5311009Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T12:15:25.5315643Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-27T12:15:25.5354310Z Deleting the contents of '/home/runner/work/wordpress-develop/wordpress-develop'
+2026-12-27T12:15:25.5356946Z ##[group]Determining repository object format
+2026-12-27T12:15:25.7677276Z ##[endgroup]
+2026-12-27T12:15:25.7678080Z ##[group]Initializing the repository
+2026-12-27T12:15:25.7685534Z [command]/usr/bin/git init /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-27T12:15:25.7802644Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-27T12:15:25.7814052Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-27T12:15:25.7814738Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-27T12:15:25.7815229Z hint: call:
+2026-12-27T12:15:25.7815508Z hint:
+2026-12-27T12:15:25.7815888Z hint: 	git config --global init.defaultBranch <name>
+2026-12-27T12:15:25.7816295Z hint:
+2026-12-27T12:15:25.7816662Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-27T12:15:25.7817357Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-27T12:15:25.7817836Z hint:
+2026-12-27T12:15:25.7818083Z hint: 	git branch -m <name>
+2026-12-27T12:15:25.7818360Z hint:
+2026-12-27T12:15:25.7819100Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-27T12:15:25.7819920Z Initialized empty Git repository in /home/runner/work/wordpress-develop/wordpress-develop/.git/
+2026-12-27T12:15:25.7845977Z [command]/usr/bin/git remote add origin https://github.com/wp-cli/automated-tests
+2026-12-27T12:15:25.7889141Z ##[endgroup]
+2026-12-27T12:15:25.7889636Z ##[group]Disabling automatic garbage collection
+2026-12-27T12:15:25.7892342Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-27T12:15:25.7934221Z ##[endgroup]
+2026-12-27T12:15:25.7934748Z ##[group]Setting up auth
+2026-12-27T12:15:25.7935368Z Removing SSH command configuration
+2026-12-27T12:15:25.7947821Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T12:15:25.7995993Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T12:15:25.8339504Z Removing HTTP extra header
+2026-12-27T12:15:25.8344439Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T12:15:25.8387499Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T12:15:25.8590952Z Removing includeIf entries pointing to credentials config files
+2026-12-27T12:15:25.8595676Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T12:15:25.8635622Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T12:15:25.8875266Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-27T12:15:25.8920181Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:25.8961212Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:25.9002372Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:25.9045096Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:25.9084581Z ##[endgroup]
+2026-12-27T12:15:25.9084993Z ##[group]Fetching the repository
+2026-12-27T12:15:25.9092135Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-27T12:15:26.2075105Z From https://github.com/wp-cli/automated-tests
+2026-12-27T12:15:26.2075815Z  * [new branch]      main       -> origin/main
+2026-12-27T12:15:26.2080673Z ##[endgroup]
+2026-12-27T12:15:26.2081178Z ##[group]Determining the checkout info
+2026-12-27T12:15:26.2087819Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-27T12:15:26.2138986Z   origin/main
+2026-12-27T12:15:26.2143087Z ##[endgroup]
+2026-12-27T12:15:26.2147654Z [command]/usr/bin/git sparse-checkout disable
+2026-12-27T12:15:26.2210303Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-27T12:15:26.2254842Z ##[group]Checking out the ref
+2026-12-27T12:15:26.2258925Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-27T12:15:26.2326050Z Switched to a new branch 'main'
+2026-12-27T12:15:26.2331356Z branch 'main' set up to track 'origin/main'.
+2026-12-27T12:15:26.2336594Z ##[endgroup]
+2026-12-27T12:15:26.2386983Z [command]/usr/bin/git log -1 --format=%H
+2026-12-27T12:15:26.2424967Z d94e782d2ff1e11ae59d0927e404e5164c75017d
+2026-12-27T12:15:26.2431127Z ##[group]Removing auth
+2026-12-27T12:15:26.2431568Z Removing SSH command configuration
+2026-12-27T12:15:26.2435398Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T12:15:26.2478910Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T12:15:26.2704950Z Removing HTTP extra header
+2026-12-27T12:15:26.2709496Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T12:15:26.2759535Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T12:15:26.2966241Z Removing includeIf entries pointing to credentials config files
+2026-12-27T12:15:26.2969799Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T12:15:26.3013626Z includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path
+2026-12-27T12:15:26.3014405Z includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path
+2026-12-27T12:15:26.3015330Z includeif.gitdir:/github/workspace/.git.path
+2026-12-27T12:15:26.3015754Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T12:15:26.3022071Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path
+2026-12-27T12:15:26.3055464Z /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3063063Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3105955Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path
+2026-12-27T12:15:26.3142102Z /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3149650Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3191876Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-27T12:15:26.3236176Z /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3242363Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3285527Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-27T12:15:26.3319718Z /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3326731Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config
+2026-12-27T12:15:26.3369539Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T12:15:26.3587687Z Removing credentials config '/home/runner/work/_temp/git-credentials-a5fcd488-cf3c-47c6-b9fb-653a6893c140.config'
+2026-12-27T12:15:26.3597626Z ##[endgroup]
+2026-12-27T12:15:26.3796717Z ##[group]Run shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+2026-12-27T12:15:26.3797051Z with:
+2026-12-27T12:15:26.3797213Z   php-version: 8.5
+2026-12-27T12:15:26.3797456Z   extensions: gd, imagick, mysql, zip, pdo_sqlite, exif, fileinfo
+2026-12-27T12:15:26.3797729Z   coverage: none
+2026-12-27T12:15:26.3797895Z   tools: composer
+2026-12-27T12:15:26.3798064Z   ini-file: production
+2026-12-27T12:15:26.3800273Z   github-token: ***
+2026-12-27T12:15:26.3800443Z env:
+2026-12-27T12:15:26.3803537Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:26.3806496Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:26.3806699Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:26.3806901Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:26.3807186Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:26.3807397Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:26.3807597Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:26.3807795Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:26.3808001Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:26.3808178Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:26.3808351Z ##[endgroup]
+2026-12-27T12:15:26.4182796Z [command]/usr/bin/bash /home/runner/work/_actions/shivammathur/setup-php/f3e473d116dcccaddc5834248c87452386958240/src/scripts/run.sh
+2026-12-27T12:15:26.4541945Z 
+2026-12-27T12:15:26.4542756Z [90;1m==> [0m[37;1mSetup PHP[0m
+2026-12-27T12:15:27.7190970Z [32;1m✓ [0m[34;1mPHP [0m[90;1mInstalled PHP 8.5.14[0m
+2026-12-27T12:15:27.7193408Z 
+2026-12-27T12:15:27.7193709Z [90;1m==> [0m[37;1mSetup Extensions[0m
+2026-12-27T12:15:27.7660205Z [32;1m✓ [0m[34;1mgd [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7686810Z [32;1m✓ [0m[34;1mimagick [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7714706Z [32;1m✓ [0m[34;1mmysql [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7739065Z [32;1m✓ [0m[34;1mzip [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7753130Z [32;1m✓ [0m[34;1mpdo_sqlite [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7780539Z [32;1m✓ [0m[34;1mexif [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7807555Z [32;1m✓ [0m[34;1mfileinfo [0m[90;1mEnabled[0m
+2026-12-27T12:15:27.7807852Z 
+2026-12-27T12:15:27.7808079Z [90;1m==> [0m[37;1mSetup Tools[0m
+2026-12-27T12:15:28.0359587Z [32;1m✓ [0m[34;1mcomposer [0m[90;1mAdded composer 2.11.4[0m
+2026-12-27T12:15:28.0360381Z 
+2026-12-27T12:15:28.0362789Z [90;1m==> [0m[37;1mSetup Coverage[0m
+2026-12-27T12:15:28.2456512Z [32;1m✓ [0m[34;1mnone [0m[90;1mDisabled Xdebug and PCOV[0m
+2026-12-27T12:15:28.2456975Z 
+2026-12-27T12:15:28.2457204Z [90;1m==> [0m[37;1mSponsor setup-php[0m
+2026-12-27T12:15:28.2457760Z [32;1m✓ [0m[34;1msetup-php [0m[90;1mhttps://setup-php.com/sponsor[0m
+2026-12-27T12:15:28.2626740Z ##[group]Run MISSING=()
+2026-12-27T12:15:28.2626997Z [36;1mMISSING=()[0m
+2026-12-27T12:15:28.2627183Z [36;1m[0m
+2026-12-27T12:15:28.2627449Z [36;1mif [ "${PACKAGE}" = "media-command" ] && ! command -v gs > /dev/null; then[0m
+2026-12-27T12:15:28.2627788Z [36;1m  MISSING+=( ghostscript )[0m
+2026-12-27T12:15:28.2627999Z [36;1mfi[0m
+2026-12-27T12:15:28.2628149Z [36;1m[0m
+2026-12-27T12:15:28.2628334Z [36;1mif ! command -v mysql > /dev/null; then[0m
+2026-12-27T12:15:28.2628581Z [36;1m  MISSING+=( mysql-client )[0m
+2026-12-27T12:15:28.2628801Z [36;1mfi[0m
+2026-12-27T12:15:28.2628948Z [36;1m[0m
+2026-12-27T12:15:28.2629110Z [36;1mif [ "${#MISSING[@]}" -gt 0 ]; then[0m
+2026-12-27T12:15:28.2629335Z [36;1m  sudo apt-get update[0m
+2026-12-27T12:15:28.2629568Z [36;1m  sudo apt-get install -y "${MISSING[@]}"[0m
+2026-12-27T12:15:28.2629813Z [36;1mfi[0m
+2026-12-27T12:15:28.2672931Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:15:28.2673147Z env:
+2026-12-27T12:15:28.2676103Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:28.2679075Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:28.2679286Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:28.2679491Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:28.2679684Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:28.2679883Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:28.2680076Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:28.2680284Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:28.2680498Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:28.2680680Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:28.2680862Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:28.2681056Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:28.2681243Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:28.2681428Z   PACKAGE: checksum-command
+2026-12-27T12:15:28.2681612Z ##[endgroup]
+2026-12-27T12:15:28.2785280Z ##[group]Run echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
+2026-12-27T12:15:28.2785714Z [36;1mecho "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"[0m
+2026-12-27T12:15:28.2818234Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:15:28.2818435Z env:
+2026-12-27T12:15:28.2821321Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:28.2824420Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:28.2824622Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:28.2824814Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:28.2825039Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:28.2825242Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:28.2825439Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:28.2825633Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:28.2825836Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:28.2826017Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:28.2826194Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:28.2826390Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:28.2826580Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:28.2826744Z ##[endgroup]
+2026-12-27T12:15:28.2924791Z ##[group]Run echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+2026-12-27T12:15:28.2925204Z [36;1mecho "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"[0m
+2026-12-27T12:15:28.2957347Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:15:28.2957546Z env:
+2026-12-27T12:15:28.2960440Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:28.2963609Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:28.2963811Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:28.2964004Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:28.2964229Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:28.2964437Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:28.2964634Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:28.2964833Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:28.2965060Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:28.2965293Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:28.2965475Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:28.2965667Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:28.2965849Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:28.2966016Z ##[endgroup]
+2026-12-27T12:15:28.4327249Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-27T12:15:28.4343322Z with:
+2026-12-27T12:15:28.4343564Z   path: /home/runner/.cache/composer/files
+2026-12-27T12:15:28.4343931Z   key: Linux-date-2026-12-21-wp-cli-tests-composer-8.5-checksum-command
+2026-12-27T12:15:28.4344363Z   restore-keys: Linux-date-2026-12-21-wp-cli-tests-composer-
+
+2026-12-27T12:15:28.4344680Z   enableCrossOsArchive: false
+2026-12-27T12:15:28.4344895Z   fail-on-cache-miss: false
+2026-12-27T12:15:28.4345086Z   lookup-only: false
+2026-12-27T12:15:28.4345259Z   save-always: false
+2026-12-27T12:15:28.4345435Z env:
+2026-12-27T12:15:28.4348336Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:28.4351444Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:28.4351648Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:28.4352066Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:28.4352316Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:28.4352515Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:28.4352710Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:28.4352910Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:28.4353109Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:28.4353281Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:28.4353457Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:28.4353649Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:28.4353828Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:28.4353995Z ##[endgroup]
+2026-12-27T12:15:28.6116455Z Cache hit for restore-key: Linux-date-2026-12-21-wp-cli-tests-composer-extension-command
+2026-12-27T12:15:28.9485807Z Received 44329347 of 44329347 (100.0%), 157.7 MBs/sec
+2026-12-27T12:15:28.9486417Z Cache Size: ~42 MB (44329347 B)
+2026-12-27T12:15:28.9507525Z [command]/usr/bin/tar -xf /home/runner/work/_temp/c8e3b8c0-c842-42f6-9dc3-3a8fd6a36cfb/cache.tzst -P -C /home/runner/work/wordpress-develop/wordpress-develop --use-compress-program unzstd
+2026-12-27T12:15:29.0176208Z Cache restored successfully
+2026-12-27T12:15:29.0313803Z Cache restored from key: Linux-date-2026-12-21-wp-cli-tests-composer-extension-command
+2026-12-27T12:15:29.0489023Z ##[group]Run swissspidy/wordpress-develop/.github/actions/run-with-retry@e344fcd6a6d57f99b0494039c32304ddc9c4d218
+2026-12-27T12:15:29.0489479Z with:
+2026-12-27T12:15:29.0489944Z   command: composer require --no-interaction --no-progress "wp-cli/${PACKAGE}:dev-main"
+2026-12-27T12:15:29.0490296Z env:
+2026-12-27T12:15:29.0493892Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:29.0496878Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:29.0497094Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:29.0497340Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:29.0497543Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:29.0497747Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:29.0497950Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:29.0498159Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:29.0498365Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:29.0498544Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:29.0498729Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:29.0498941Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:29.0499134Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:29.0499312Z   COMPOSER_ROOT_VERSION: dev-main
+2026-12-27T12:15:29.0499515Z   PACKAGE: checksum-command
+2026-12-27T12:15:29.0499713Z ##[endgroup]
+2026-12-27T12:15:29.0546033Z ##[start-action display=Run the command;id=__self.__run]
+2026-12-27T12:15:29.0567695Z ##[group]Run for (( attempt = 1; attempt <= MAX_ATTEMPTS; attempt++ )); do
+2026-12-27T12:15:29.0568124Z [36;1mfor (( attempt = 1; attempt <= MAX_ATTEMPTS; attempt++ )); do[0m
+2026-12-27T12:15:29.0568451Z [36;1m  if bash -eo pipefail -c "$COMMAND"; then[0m
+2026-12-27T12:15:29.0568708Z [36;1m    exit 0[0m
+2026-12-27T12:15:29.0568880Z [36;1m  fi[0m
+2026-12-27T12:15:29.0569142Z [36;1m  echo "::warning::Command failed on attempt $attempt of $MAX_ATTEMPTS."[0m
+2026-12-27T12:15:29.0569469Z [36;1m  if (( attempt < MAX_ATTEMPTS )); then[0m
+2026-12-27T12:15:29.0569715Z [36;1m    sleep $(( attempt * 10 ))[0m
+2026-12-27T12:15:29.0569926Z [36;1m  fi[0m
+2026-12-27T12:15:29.0570084Z [36;1mdone[0m
+2026-12-27T12:15:29.0570238Z [36;1mexit 1[0m
+2026-12-27T12:15:29.0610194Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T12:15:29.0610468Z env:
+2026-12-27T12:15:29.0613742Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:15:29.0616680Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:15:29.0616886Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:15:29.0617094Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:15:29.0617295Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:15:29.0617503Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:15:29.0617704Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:15:29.0617921Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:15:29.0618130Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:15:29.0618307Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:15:29.0618495Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:15:29.0618697Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:15:29.0618890Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:15:29.0619075Z   COMPOSER_ROOT_VERSION: dev-main
+2026-12-27T12:15:29.0619280Z   PACKAGE: checksum-command
+2026-12-27T12:15:29.0619749Z   COMMAND: composer require --no-interaction --no-progress "wp-cli/${PACKAGE}:dev-main"
+2026-12-27T12:15:29.0620095Z   MAX_ATTEMPTS: 3
+2026-12-27T12:15:29.0620265Z ##[endgroup]
+2026-12-27T12:15:29.1844571Z ./composer.json has been updated
+2026-12-27T12:15:29.1933337Z Running composer update wp-cli/checksum-command
+2026-12-27T12:15:29.1971004Z Loading composer repositories with package information
+2026-12-27T12:15:31.1169986Z Updating dependencies
+2026-12-27T12:15:31.1495489Z Package operations: 117 installs, 0 updates, 0 removals
+2026-12-27T12:15:31.1658014Z   - Downloading phpunit/php-code-coverage (12.5.11)
+2026-12-27T12:15:31.1674410Z   - Downloading sebastian/global-state (8.0.5)
+2026-12-27T12:15:31.1749856Z   - Syncing wp-cli/mustangostang-spyc (0.6.9) into cache
+2026-12-27T12:15:31.5373717Z   - Syncing wp-cli/php-cli-tools (v0.13.5) into cache
+2026-12-27T12:15:31.8289981Z   - Syncing wp-cli/wp-cli (dev-main 5303581) into cache
+2026-12-27T12:15:33.6356988Z   - Syncing wp-cli/package-command (dev-main 4de5602) into cache
+2026-12-27T12:15:34.3229829Z   - Syncing wp-cli/widget-command (v3.0.3) into cache
+2026-12-27T12:15:35.0651071Z   - Syncing wp-cli/super-admin-command (v3.0.2) into cache
+2026-12-27T12:15:35.6384721Z   - Syncing wp-cli/site-health-command (v1.0.3) into cache
+2026-12-27T12:15:35.7971658Z   - Syncing wp-cli/shell-command (v3.0.1) into cache
+2026-12-27T12:15:37.0434174Z   - Syncing wp-cli/server-command (v3.0.2) into cache
+2026-12-27T12:15:37.3877297Z   - Syncing wp-cli/search-replace-command (v3.1.1) into cache
+2026-12-27T12:15:38.1049439Z   - Syncing wp-cli/scaffold-command (v3.0.5) into cache
+2026-12-27T12:15:38.8068692Z   - Syncing wp-cli/role-command (v3.0.3) into cache
+2026-12-27T12:15:39.4094426Z   - Syncing wp-cli/rewrite-command (v3.0.1) into cache
+2026-12-27T12:15:40.0249402Z   - Syncing wp-cli/media-command (v3.1.3) into cache
+2026-12-27T12:15:40.8326101Z   - Syncing wp-cli/maintenance-mode-command (v3.0.1) into cache
+2026-12-27T12:15:41.0037629Z   - Syncing wp-cli/language-command (v3.0.4) into cache
+2026-12-27T12:15:41.6191612Z   - Syncing wp-cli/import-command (v3.0.4) into cache
+2026-12-27T12:15:42.1722446Z   - Syncing wp-cli/i18n-command (v3.1.1) into cache
+2026-12-27T12:15:42.5189303Z   - Syncing wp-cli/extension-command (v3.2.0) into cache
+2026-12-27T12:15:43.2587507Z   - Syncing wp-cli/export-command (v3.0.4) into cache
+2026-12-27T12:15:43.8781374Z   - Syncing wp-cli/eval-command (v3.0.1) into cache
+2026-12-27T12:15:44.4328833Z   - Syncing wp-cli/entity-command (v3.0.7) into cache
+2026-12-27T12:15:45.2922048Z   - Syncing wp-cli/embed-command (v3.0.2) into cache
+2026-12-27T12:15:45.4920505Z   - Syncing wp-cli/db-command (v3.1.1) into cache
+2026-12-27T12:15:46.3557398Z   - Syncing wp-cli/cron-command (v3.0.3) into cache
+2026-12-27T12:15:47.1558178Z   - Syncing wp-cli/core-command (v3.0.4) into cache
+2026-12-27T12:15:47.8837935Z   - Syncing wp-cli/wp-config-transformer (v1.4.9) into cache
+2026-12-27T12:15:48.1031811Z   - Syncing wp-cli/config-command (v3.0.3) into cache
+2026-12-27T12:15:48.7383271Z   - Syncing wp-cli/checksum-command (dev-main 259018f) into cache
+2026-12-27T12:15:49.4338716Z   - Syncing wp-cli/cache-command (v3.0.2) into cache
+2026-12-27T12:15:50.0207882Z   - Syncing wp-cli/block-command (v1.0.5) into cache
+2026-12-27T12:15:50.2126636Z   - Syncing wp-cli/ai-command (v1.1.0) into cache
+2026-12-27T12:15:50.4171576Z   - Syncing wp-cli/ability-command (v1.0.5) into cache
+2026-12-27T12:15:50.6008685Z   - Syncing wp-cli/wp-cli-bundle (dev-main 841eead) into cache
+2026-12-27T12:15:51.9893649Z   - Downloading phpunit/phpunit (12.5.51)
+2026-12-27T12:15:51.9931635Z   - Syncing wp-cli/wp-cli-tests (v5.7.3) into cache
+2026-12-27T12:15:53.2585544Z   - Installing squizlabs/php_codesniffer (3.13.6): Extracting archive
+2026-12-27T12:15:53.5768922Z   - Installing dealerdirect/phpcodesniffer-composer-installer (v1.2.1): Extracting archive
+2026-12-27T12:15:53.5831227Z   - Installing phpstan/phpstan (2.4.1): Extracting archive
+2026-12-27T12:15:54.2047188Z   - Installing phpstan/extension-installer (1.4.4): Extracting archive
+2026-12-27T12:15:54.2106692Z   - Installing behat/gherkin (v4.19.0): Extracting archive
+2026-12-27T12:15:54.2111543Z   - Installing composer/semver (3.6.2): Extracting archive
+2026-12-27T12:15:54.2116682Z   - Installing psr/log (3.0.2): Extracting archive
+2026-12-27T12:15:54.2131235Z   - Installing composer/pcre (3.4.0): Extracting archive
+2026-12-27T12:15:54.2182388Z   - Installing composer/xdebug-handler (3.1.1): Extracting archive
+2026-12-27T12:15:54.2192806Z   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+2026-12-27T12:15:54.2232441Z   - Installing cucumber/tag-expressions (v11.2.0): Extracting archive
+2026-12-27T12:15:54.2235191Z   - Installing eftec/bladeone (3.52): Extracting archive
+2026-12-27T12:15:54.2235826Z   - Installing gettext/languages (2.12.2): Extracting archive
+2026-12-27T12:15:54.2236301Z   - Installing nikic/php-parser (v5.10.0): Extracting archive
+2026-12-27T12:15:54.2236769Z   - Installing gettext/gettext (v5.8.0): Extracting archive
+2026-12-27T12:15:54.2237274Z   - Installing gettext/php-scanner (v2.1.1): Extracting archive
+2026-12-27T12:15:54.2237741Z   - Installing mck89/peast (v1.18.4): Extracting archive
+2026-12-27T12:15:54.2238214Z   - Installing mustache/mustache (v3.2.0): Extracting archive
+2026-12-27T12:15:54.2238667Z   - Installing nb/oxymel (v0.1.0): Extracting archive
+2026-12-27T12:15:54.2239099Z   - Installing phar-io/version (3.2.1): Extracting archive
+2026-12-27T12:15:54.2239543Z   - Installing phar-io/manifest (2.0.4): Extracting archive
+2026-12-27T12:15:54.2240109Z   - Installing php-parallel-lint/php-console-color (v1.0.1): Extracting archive
+2026-12-27T12:15:54.2240721Z   - Installing php-stubs/wordpress-stubs (v7.2.0): Extracting archive
+2026-12-27T12:15:54.2241276Z   - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+2026-12-27T12:15:54.2241968Z   - Installing theseer/tokenizer (2.0.1): Extracting archive
+2026-12-27T12:15:54.2242441Z   - Installing sebastian/version (6.0.2): Extracting archive
+2026-12-27T12:15:54.2242938Z   - Installing sebastian/lines-of-code (4.0.1): Extracting archive
+2026-12-27T12:15:54.2243453Z   - Installing sebastian/environment (8.1.2): Extracting archive
+2026-12-27T12:15:54.2243961Z   - Installing sebastian/complexity (5.0.1): Extracting archive
+2026-12-27T12:15:54.2254785Z   - Installing phpunit/php-text-template (5.0.1): Extracting archive
+2026-12-27T12:15:54.2256399Z   - Installing phpunit/php-code-coverage (12.5.11): Extracting archive
+2026-12-27T12:15:54.2258370Z   - Installing phpunit/php-file-iterator (6.0.2): Extracting archive
+2026-12-27T12:15:54.2260312Z   - Installing phpunit/php-invoker (6.0.0): Extracting archive
+2026-12-27T12:15:54.2282506Z   - Installing phpunit/php-timer (8.0.0): Extracting archive
+2026-12-27T12:15:54.2292494Z   - Installing sebastian/cli-parser (4.2.1): Extracting archive
+2026-12-27T12:15:54.2293081Z   - Installing sebastian/recursion-context (7.0.1): Extracting archive
+2026-12-27T12:15:54.2293650Z   - Installing sebastian/exporter (7.0.3): Extracting archive
+2026-12-27T12:15:54.2294139Z   - Installing sebastian/diff (7.0.2): Extracting archive
+2026-12-27T12:15:54.2294622Z   - Installing sebastian/comparator (7.1.9): Extracting archive
+2026-12-27T12:15:54.2295164Z   - Installing sebastian/object-reflector (5.0.0): Extracting archive
+2026-12-27T12:15:54.2295716Z   - Installing sebastian/global-state (8.0.5): Extracting archive
+2026-12-27T12:15:54.2296251Z   - Installing sebastian/object-enumerator (7.0.0): Extracting archive
+2026-12-27T12:15:54.2296754Z   - Installing sebastian/type (6.0.4): Extracting archive
+2026-12-27T12:15:54.2297269Z   - Installing staabm/side-effects-detector (1.0.6): Extracting archive
+2026-12-27T12:15:54.2297850Z   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+2026-12-27T12:15:54.2298451Z   - Installing symfony/deprecation-contracts (v3.8.1): Extracting archive
+2026-12-27T12:15:54.2299010Z   - Installing symfony/filesystem (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2299740Z   - Installing symfony/config (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2300306Z   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+2026-12-27T12:15:54.2300953Z   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+2026-12-27T12:15:54.2301488Z   - Installing symfony/string (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2302085Z   - Installing psr/container (2.0.2): Extracting archive
+2026-12-27T12:15:54.2302582Z   - Installing symfony/service-contracts (v3.8.1): Extracting archive
+2026-12-27T12:15:54.2303138Z   - Installing symfony/polyfill-php85 (v1.44.0): Extracting archive
+2026-12-27T12:15:54.2303642Z   - Installing symfony/console (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2304200Z   - Installing symfony/polyfill-deepclone (v1.44.1): Extracting archive
+2026-12-27T12:15:54.2304757Z   - Installing symfony/var-exporter (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2305318Z   - Installing symfony/dependency-injection (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2305881Z   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+2026-12-27T12:15:54.2306460Z   - Installing symfony/event-dispatcher-contracts (v3.8.1): Extracting archive
+2026-12-27T12:15:54.2307075Z   - Installing symfony/event-dispatcher (v8.2.1): Extracting archive
+2026-12-27T12:15:54.2307595Z   - Installing symfony/finder (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2308119Z   - Installing symfony/translation-contracts (v3.8.1): Extracting archive
+2026-12-27T12:15:54.2308675Z   - Installing symfony/translation (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2310278Z   - Installing symfony/yaml (v8.2.2): Extracting archive
+2026-12-27T12:15:54.2314907Z   - Installing wp-cli/mustangostang-spyc (0.6.9): Cloning e3e20fe4ee from cache
+2026-12-27T12:15:54.2845804Z   - Installing wp-cli/php-cli-tools (v0.13.5): Cloning e25338e743 from cache
+2026-12-27T12:15:54.3552779Z   - Installing wp-cli/wp-cli (dev-main 5303581): Cloning 5303581c46 from cache
+2026-12-27T12:15:54.9373279Z   - Installing wp-cli/package-command (dev-main 4de5602): Cloning 4de5602656 from cache
+2026-12-27T12:15:55.2228532Z   - Installing wp-cli/widget-command (v3.0.3): Cloning 4183ba2a64 from cache
+2026-12-27T12:15:55.4996592Z   - Installing wp-cli/super-admin-command (v3.0.2): Cloning 8f75b04721 from cache
+2026-12-27T12:15:55.7686444Z   - Installing wp-cli/site-health-command (v1.0.3): Cloning 674ae35987 from cache
+2026-12-27T12:15:55.8040026Z   - Installing wp-cli/shell-command (v3.0.1): Cloning 430257db05 from cache
+2026-12-27T12:15:56.0607196Z   - Installing wp-cli/server-command (v3.0.2): Cloning 8d7810da7e from cache
+2026-12-27T12:15:56.1047746Z   - Installing wp-cli/search-replace-command (v3.1.1): Cloning fb478ade0d from cache
+2026-12-27T12:15:56.3850943Z   - Installing wp-cli/scaffold-command (v3.0.5): Cloning f438937d71 from cache
+2026-12-27T12:15:56.7013565Z   - Installing wp-cli/role-command (v3.0.3): Cloning 18dde67ba6 from cache
+2026-12-27T12:15:56.9629039Z   - Installing wp-cli/rewrite-command (v3.0.1): Cloning 98ae93005e from cache
+2026-12-27T12:15:57.2168713Z   - Installing wp-cli/media-command (v3.1.3): Cloning fa5c14bd28 from cache
+2026-12-27T12:15:57.5221327Z   - Installing wp-cli/maintenance-mode-command (v3.0.1): Cloning 55eeb228ce from cache
+2026-12-27T12:15:57.5790243Z   - Installing wp-cli/language-command (v3.0.4): Cloning 64b0ac21f7 from cache
+2026-12-27T12:15:57.8669302Z   - Installing wp-cli/import-command (v3.0.4): Cloning 0cf05c9088 from cache
+2026-12-27T12:15:58.1254666Z   - Installing wp-cli/i18n-command (v3.1.1): Cloning ad49736f50 from cache
+2026-12-27T12:15:58.2239177Z   - Installing wp-cli/extension-command (v3.2.0): Cloning 2098b3f759 from cache
+2026-12-27T12:15:58.5765173Z   - Installing wp-cli/export-command (v3.0.4): Cloning db7aca234f from cache
+2026-12-27T12:15:58.8430004Z   - Installing wp-cli/eval-command (v3.0.1): Cloning 80fd654e5f from cache
+2026-12-27T12:15:59.0993986Z   - Installing wp-cli/entity-command (v3.0.7): Cloning 45f740e0d4 from cache
+2026-12-27T12:15:59.5939127Z   - Installing wp-cli/embed-command (v3.0.2): Cloning 3a05a8a14f from cache
+2026-12-27T12:15:59.6558487Z   - Installing wp-cli/db-command (v3.1.1): Cloning 427f277a48 from cache
+2026-12-27T12:15:59.9482130Z   - Installing wp-cli/cron-command (v3.0.3): Cloning 3d2a1ea264 from cache
+2026-12-27T12:16:00.3860504Z   - Installing wp-cli/core-command (v3.0.4): Cloning 331cc74bb0 from cache
+2026-12-27T12:16:00.6880288Z   - Installing wp-cli/wp-config-transformer (v1.4.9): Cloning 8083e79501 from cache
+2026-12-27T12:16:00.7366073Z   - Installing wp-cli/config-command (v3.0.3): Cloning 845bd59090 from cache
+2026-12-27T12:16:01.0216831Z   - Installing wp-cli/checksum-command (dev-main 259018f): Cloning 259018fb30 from cache
+2026-12-27T12:16:01.3057232Z   - Installing wp-cli/cache-command (v3.0.2): Cloning acbbabc062 from cache
+2026-12-27T12:16:01.5706060Z   - Installing wp-cli/block-command (v1.0.5): Cloning 21934706f3 from cache
+2026-12-27T12:16:01.6085488Z   - Installing wp-cli/ai-command (v1.1.0): Cloning 1f49364e9c from cache
+2026-12-27T12:16:01.6507388Z   - Installing wp-cli/ability-command (v1.0.5): Cloning 65484cd651 from cache
+2026-12-27T12:16:01.6903246Z   - Installing wp-cli/wp-cli-bundle (dev-main 841eead): Cloning 841eead983 from cache
+2026-12-27T12:16:02.1260682Z   - Installing phpunit/phpunit (12.5.51): Extracting archive
+2026-12-27T12:16:02.1262371Z   - Installing yoast/phpunit-polyfills (4.0.0): Extracting archive
+2026-12-27T12:16:02.1264170Z   - Installing phpcsstandards/phpcsutils (1.2.3): Extracting archive
+2026-12-27T12:16:02.1265873Z   - Installing phpcsstandards/phpcsextra (1.5.1): Extracting archive
+2026-12-27T12:16:02.1267620Z   - Installing wp-coding-standards/wpcs (dev-develop 6ece984): Extracting archive
+2026-12-27T12:16:02.1269418Z   - Installing szepeviktor/phpstan-wordpress (v2.0.5): Extracting archive
+2026-12-27T12:16:02.1271171Z   - Installing swissspidy/phpstan-no-private (v1.0.0): Extracting archive
+2026-12-27T12:16:02.1273119Z   - Installing slevomat/coding-standard (8.22.1): Extracting archive
+2026-12-27T12:16:02.1274878Z   - Installing phpstan/phpstan-strict-rules (2.1.3): Extracting archive
+2026-12-27T12:16:02.1276641Z   - Installing phpstan/phpstan-phpunit (2.1.11): Extracting archive
+2026-12-27T12:16:02.1278373Z   - Installing phpstan/phpstan-deprecation-rules (2.0.7): Extracting archive
+2026-12-27T12:16:02.1280135Z   - Installing phpcompatibility/php-compatibility (10.0.0-alpha2): Extracting archive
+2026-12-27T12:16:02.1282061Z   - Installing php-parallel-lint/php-parallel-lint (v1.4.0): Extracting archive
+2026-12-27T12:16:02.1283820Z   - Installing php-parallel-lint/php-console-highlighter (v1.0.0): Extracting archive
+2026-12-27T12:16:02.1285552Z   - Installing wp-hooks/wordpress-core (1.14.0): Extracting archive
+2026-12-27T12:16:02.1287304Z   - Installing johnbillion/wp-compat (3.2.0): Extracting archive
+2026-12-27T12:16:02.1288971Z   - Installing behat/behat (v4.1.1): Extracting archive
+2026-12-27T12:16:02.1292469Z   - Installing wp-cli/wp-cli-tests (v5.7.3): Cloning bf53e3a560 from cache
+2026-12-27T12:16:03.3414583Z 7 package suggestions were added by new dependencies, use `composer suggest` to see details.
+2026-12-27T12:16:03.3426753Z Generating autoload files
+2026-12-27T12:16:03.5137121Z 59 packages you are using are looking for funding.
+2026-12-27T12:16:03.5137486Z Use the `composer fund` command to find out more!
+2026-12-27T12:16:03.8421043Z PHP CodeSniffer Config installed_paths set to ../../phpcompatibility/php-compatibility,../../phpcsstandards/phpcsextra,../../phpcsstandards/phpcsutils,../../slevomat/coding-standard,../../wp-cli/wp-cli-tests,../../wp-coding-standards/wpcs
+2026-12-27T12:16:03.8426038Z phpstan/extension-installer: Extensions installed
+2026-12-27T12:16:03.8426488Z > composer/pcre: installed
+2026-12-27T12:16:03.8426799Z > johnbillion/wp-compat: installed
+2026-12-27T12:16:03.8427173Z > phpstan/phpstan-deprecation-rules: installed
+2026-12-27T12:16:03.8427567Z > phpstan/phpstan-phpunit: installed
+2026-12-27T12:16:03.8427928Z > phpstan/phpstan-strict-rules: installed
+2026-12-27T12:16:03.8428591Z > swissspidy/phpstan-no-private: installed
+2026-12-27T12:16:03.8428978Z > szepeviktor/phpstan-wordpress: installed
+2026-12-27T12:16:03.8429330Z > wp-cli/wp-cli-tests: installed
+2026-12-27T12:16:03.8637430Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=34809]
+2026-12-27T12:16:03.8667745Z ##[group]Run composer prepare-tests
+2026-12-27T12:16:03.8668021Z [36;1mcomposer prepare-tests[0m
+2026-12-27T12:16:03.8705577Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:16:03.8705789Z env:
+2026-12-27T12:16:03.8708904Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:03.8712039Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:03.8712246Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:03.8712451Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:03.8712661Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:03.8712906Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:03.8713113Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:03.8713317Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:03.8713525Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:03.8713718Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:03.8713906Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:03.8714116Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:03.8714313Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:03.8714490Z ##[endgroup]
+2026-12-27T12:16:04.0065763Z Connecting to custom host: [0;34m127.0.0.1[0m on port [0;34m3306[0m
+2026-12-27T12:16:04.0066384Z Connecting with custom root user: [0;34mroot[0m
+2026-12-27T12:16:04.0066875Z Connecting with custom root password: [0;34mroot[0m
+2026-12-27T12:16:04.0067215Z Using custom test database: [0;34mwp_cli_test[0m
+2026-12-27T12:16:04.0067509Z Using custom test user: [0;34mwp_cli_test[0m
+2026-12-27T12:16:04.0067801Z Using custom test password: [0;34mpassword1[0m
+2026-12-27T12:16:04.0068046Z Detecting database version...
+2026-12-27T12:16:04.1360228Z Detected MySQL at version 8.0
+2026-12-27T12:16:04.1360533Z Checking if database is ready...
+2026-12-27T12:16:04.1603337Z + mysql -e CREATE DATABASE IF NOT EXISTS `wp_cli_test`; -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-27T12:16:04.1626293Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-27T12:16:04.2033814Z + mysql -e CREATE USER IF NOT EXISTS `wp_cli_test`@'%' IDENTIFIED WITH caching_sha2_password BY 'password1' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-27T12:16:04.2061902Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-27T12:16:04.2306164Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-27T12:16:04.2330019Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-27T12:16:04.2533173Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test_scaffold`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-27T12:16:04.2556214Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-27T12:16:04.2761586Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test\_%`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-27T12:16:04.2786942Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-27T12:16:04.2989013Z Successfully prepared the database for running tests.
+2026-12-27T12:16:04.2989509Z This command does not have to be run again.
+2026-12-27T12:16:04.3137456Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-27T12:16:04.3137823Z with:
+2026-12-27T12:16:04.3138010Z   pattern: wordpress-develop
+2026-12-27T12:16:04.3138212Z   merge-multiple: true
+2026-12-27T12:16:04.3138434Z   path: /home/runner/work/_temp/wordpress-build
+2026-12-27T12:16:04.3138669Z   run-id: 52106667247
+2026-12-27T12:16:04.3141408Z   github-token: ***
+2026-12-27T12:16:04.3141639Z   repository: swissspidy/wordpress-develop
+2026-12-27T12:16:04.3142139Z   skip-decompress: false
+2026-12-27T12:16:04.3142333Z   digest-mismatch: error
+2026-12-27T12:16:04.3142508Z env:
+2026-12-27T12:16:04.3145453Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:04.3148419Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:04.3148627Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:04.3148840Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:04.3149044Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:04.3149251Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:04.3149458Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:04.3149664Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:04.3149882Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:04.3150065Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:04.3150252Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:04.3150454Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:04.3150661Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:04.3150833Z ##[endgroup]
+2026-12-27T12:16:04.4241090Z Fetching artifact list for workflow run 52106667247 in repository swissspidy/wordpress-develop
+2026-12-27T12:16:04.6398001Z Found 2 artifact(s)
+2026-12-27T12:16:04.6399132Z Filtering artifacts by pattern 'wordpress-develop'
+2026-12-27T12:16:04.6413141Z Preparing to download the following artifacts:
+2026-12-27T12:16:04.6414523Z - wordpress-develop (ID: 17974239282, Size: 69459568, Expected Digest: sha256:4574eead8ced38a63a44680b55098c2a9c8320fa830779b5b6aa03e800313e38)
+2026-12-27T12:16:04.6425602Z Downloading artifact '17974239282' from 'swissspidy/wordpress-develop'
+2026-12-27T12:16:04.8343601Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/da7360aa-ea0d-8bca-9146-e4032bb52595/workflow-job-run-fd71c41c-9343-5315-acd9-08435c090586/artifacts/24fba495106f8f0b19ce43165c2c69434b2badb56cea4f49ac0aad1ac442bfa9.zip
+2026-12-27T12:16:04.8344822Z Starting download of artifact to: /home/runner/work/_temp/wordpress-build
+2026-12-27T12:16:04.9155683Z (node:4350) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-27T12:16:04.9157303Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T12:16:05.7154645Z SHA256 digest of downloaded artifact is 4574eead8ced38a63a44680b55098c2a9c8320fa830779b5b6aa03e800313e38
+2026-12-27T12:16:05.7155527Z Artifact download completed successfully.
+2026-12-27T12:16:05.7156057Z Total of 1 artifact(s) downloaded
+2026-12-27T12:16:05.7159440Z Download artifact has finished successfully
+2026-12-27T12:16:05.7287691Z ##[group]Run ARCHIVE="$( find "${RUNNER_TEMP}/wordpress-build" -maxdepth 1 -name '*.zip' | head -n 1 )"
+2026-12-27T12:16:05.7288446Z [36;1mARCHIVE="$( find "${RUNNER_TEMP}/wordpress-build" -maxdepth 1 -name '*.zip' | head -n 1 )"[0m
+2026-12-27T12:16:05.7289013Z [36;1m[0m
+2026-12-27T12:16:05.7289300Z [36;1mif [ -z "${ARCHIVE}" ]; then[0m
+2026-12-27T12:16:05.7289783Z [36;1m  echo "::error::No WordPress archive found in the downloaded artifact."[0m
+2026-12-27T12:16:05.7290203Z [36;1m  exit 1[0m
+2026-12-27T12:16:05.7290565Z [36;1mfi[0m
+2026-12-27T12:16:05.7290877Z [36;1m[0m
+2026-12-27T12:16:05.7291189Z [36;1mecho "archive=${ARCHIVE}" >> "${GITHUB_OUTPUT}"[0m
+2026-12-27T12:16:05.7329922Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:16:05.7330271Z env:
+2026-12-27T12:16:05.7333659Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:05.7336773Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:05.7337098Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:05.7337477Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:05.7337793Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:05.7338190Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:05.7338519Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:05.7338845Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:05.7339219Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:05.7339560Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:05.7339896Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:05.7340250Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:05.7340540Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:05.7340924Z ##[endgroup]
+2026-12-27T12:16:05.7461229Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-27T12:16:05.7461561Z with:
+2026-12-27T12:16:05.7461935Z   name: wordpress-baseline
+2026-12-27T12:16:05.7462174Z   path: /home/runner/work/_temp/wordpress-baseline
+2026-12-27T12:16:05.7462451Z   merge-multiple: false
+2026-12-27T12:16:05.7462659Z   repository: swissspidy/wordpress-develop
+2026-12-27T12:16:05.7462885Z   run-id: 52106667247
+2026-12-27T12:16:05.7463067Z   skip-decompress: false
+2026-12-27T12:16:05.7463256Z   digest-mismatch: error
+2026-12-27T12:16:05.7463436Z env:
+2026-12-27T12:16:05.7466357Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:05.7469320Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:05.7469527Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:05.7469736Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:05.7470117Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:05.7470325Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:05.7470529Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:05.7470739Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:05.7470949Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:05.7471205Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:05.7471398Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:05.7471613Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:05.7472051Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:05.7472233Z ##[endgroup]
+2026-12-27T12:16:05.8654456Z Downloading single artifact
+2026-12-27T12:16:05.9791913Z Preparing to download the following artifacts:
+2026-12-27T12:16:05.9792837Z - wordpress-baseline (ID: 17974889013, Size: 69456816, Expected Digest: sha256:12a3a02cfcbfc96b731a16b234d980d98283d7f3ef6cffed714ab3b825c32e11)
+2026-12-27T12:16:06.1956361Z Redirecting to blob download url: https://productionresultssa14.blob.core.windows.net/actions-results/da7360aa-ea0d-8bca-9146-e4032bb52595/workflow-job-run-f868189d-e69d-5d6e-92cd-4415936d7b5f/artifacts/96f552c5b60829e2712d4f320f3a068d7efdd81f45565efb30aa67638ed54e0b.zip
+2026-12-27T12:16:06.1957951Z Starting download of artifact to: /home/runner/work/_temp/wordpress-baseline
+2026-12-27T12:16:06.2897975Z (node:4366) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-27T12:16:06.2899048Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-27T12:16:07.0077076Z SHA256 digest of downloaded artifact is 12a3a02cfcbfc96b731a16b234d980d98283d7f3ef6cffed714ab3b825c32e11
+2026-12-27T12:16:07.0077632Z Artifact download completed successfully.
+2026-12-27T12:16:07.0077897Z Total of 1 artifact(s) downloaded
+2026-12-27T12:16:07.0082320Z Download artifact has finished successfully
+2026-12-27T12:16:07.0262072Z ##[group]Run swissspidy/wordpress-develop/.github/actions/download-with-retry@e344fcd6a6d57f99b0494039c32304ddc9c4d218
+2026-12-27T12:16:07.0262567Z with:
+2026-12-27T12:16:07.0262861Z   url: https://downloads.wordpress.org/plugin/akismet.latest-stable.zip
+2026-12-27T12:16:07.0263173Z   output: akismet.zip
+2026-12-27T12:16:07.0263355Z env:
+2026-12-27T12:16:07.0266249Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:07.0269213Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:07.0269423Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:07.0269668Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:07.0269880Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:07.0270098Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:07.0270312Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:07.0270529Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:07.0270743Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:07.0270934Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:07.0271128Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:07.0271337Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:07.0271548Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:07.0271877Z ##[endgroup]
+2026-12-27T12:16:07.0275480Z ##[start-action display=Download the file;id=__self_2.__run]
+2026-12-27T12:16:07.0290552Z ##[group]Run curl --fail --no-progress-meter --location --retry 5 --retry-all-errors --retry-max-time 600 --connect-timeout 30 --speed-limit 1024 --speed-time 30 --output "$OUTPUT" "$URL"
+2026-12-27T12:16:07.0291541Z [36;1mcurl --fail --no-progress-meter --location --retry 5 --retry-all-errors --retry-max-time 600 --connect-timeout 30 --speed-limit 1024 --speed-time 30 --output "$OUTPUT" "$URL"[0m
+2026-12-27T12:16:07.0330134Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-27T12:16:07.0330424Z env:
+2026-12-27T12:16:07.0333573Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:07.0336564Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:07.0336775Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:07.0336982Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:07.0337180Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:07.0337395Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:07.0337616Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:07.0337837Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:07.0338054Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:07.0338245Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:07.0338429Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:07.0338637Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:07.0338829Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:07.0339107Z   URL: https://downloads.wordpress.org/plugin/akismet.latest-stable.zip
+2026-12-27T12:16:07.0339424Z   OUTPUT: akismet.zip
+2026-12-27T12:16:07.0339609Z ##[endgroup]
+2026-12-27T12:16:07.3342906Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=306]
+2026-12-27T12:16:07.3369341Z ##[group]Run for ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do
+2026-12-27T12:16:07.3369799Z [36;1mfor ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do[0m
+2026-12-27T12:16:07.3370125Z [36;1m  # There is no baseline for pushes to trunk.[0m
+2026-12-27T12:16:07.3370457Z [36;1m  if [ "${ARCHIVE}" = "${BASELINE_ARCHIVE}" ] && [ ! -f "${ARCHIVE}" ]; then[0m
+2026-12-27T12:16:07.3370786Z [36;1m    continue[0m
+2026-12-27T12:16:07.3370966Z [36;1m  fi[0m
+2026-12-27T12:16:07.3371124Z [36;1m[0m
+2026-12-27T12:16:07.3371410Z [36;1m  VERSION_FILE="$( zipinfo -1 "${ARCHIVE}" | grep 'wp-includes/version\.php$' )"[0m
+2026-12-27T12:16:07.3372046Z [36;1m  ROOT="${VERSION_FILE%wp-includes/version.php}"[0m
+2026-12-27T12:16:07.3372454Z [36;1m  STAGING="$( mktemp -d )"[0m
+2026-12-27T12:16:07.3372686Z [36;1m[0m
+2026-12-27T12:16:07.3372898Z [36;1m  mkdir -p "${STAGING}/${ROOT}wp-content/plugins"[0m
+2026-12-27T12:16:07.3373312Z [36;1m  unzip -q akismet.zip -d "${STAGING}/${ROOT}wp-content/plugins"[0m
+2026-12-27T12:16:07.3373706Z [36;1m  ( cd "${STAGING}" && zip -q -r "${ARCHIVE}" . )[0m
+2026-12-27T12:16:07.3373957Z [36;1m  rm -rf "${STAGING}"[0m
+2026-12-27T12:16:07.3374158Z [36;1mdone[0m
+2026-12-27T12:16:07.3374319Z [36;1m[0m
+2026-12-27T12:16:07.3374477Z [36;1mrm akismet.zip[0m
+2026-12-27T12:16:07.3412211Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:16:07.3412428Z env:
+2026-12-27T12:16:07.3415352Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:07.3418330Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:07.3418550Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:07.3418758Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:07.3418967Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:07.3419176Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:07.3419380Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:07.3419593Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:07.3419817Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:07.3420165Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:07.3420353Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:07.3420567Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:07.3420758Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:07.3421020Z   BUILD_ARCHIVE: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-27T12:16:07.3421411Z   BASELINE_ARCHIVE: /home/runner/work/_temp/wordpress-baseline/baseline.zip
+2026-12-27T12:16:07.3421864Z ##[endgroup]
+2026-12-27T12:16:07.5667377Z ##[group]Run composer behat
+2026-12-27T12:16:07.5667641Z [36;1mcomposer behat[0m
+2026-12-27T12:16:07.5706724Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:16:07.5706955Z env:
+2026-12-27T12:16:07.5709865Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:07.5713133Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:07.5713339Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:07.5713547Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:07.5713752Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:07.5714084Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:07.5714298Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:07.5714518Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:07.5714736Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:07.5714918Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:07.5715112Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:07.5715319Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:07.5715516Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:07.5715717Z   TEST_PACKAGE: wp-cli/checksum-command
+2026-12-27T12:16:07.5715938Z   WP_VERSION: trunk
+2026-12-27T12:16:07.5716212Z   WP_CLI_TEST_CORE_ZIP: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-27T12:16:07.5716522Z   WP_CLI_TEST_DEBUG_BEHAT_ENV: 1
+2026-12-27T12:16:07.5716729Z ##[endgroup]
+2026-12-27T12:16:08.2116425Z Vendor folder location: /home/runner/work/wordpress-develop/wordpress-develop/vendor
+2026-12-27T12:16:08.2117302Z Framework folder location: /home/runner/work/wordpress-develop/wordpress-develop/vendor/wp-cli/wp-cli
+2026-12-27T12:16:08.2118138Z WP-CLI binary path: /home/runner/work/wordpress-develop/wordpress-develop/vendor/bin
+2026-12-27T12:16:08.2118690Z Environment:
+2026-12-27T12:16:08.2118953Z    [SHELL_VERBOSITY] => 0
+2026-12-27T12:16:08.2120329Z    [PATH] => /usr/bin:/home/runner/work/wordpress-develop/wordpress-develop/vendor/bin:/home/runner/work/wordpress-develop/wordpress-develop/vendor/bin:/opt/hostedtoolcache/setup-php/tools:/home/runner/.composer/vendor/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-12-27T12:16:08.2121891Z    [BEHAT_RUN] => 1
+2026-12-27T12:16:08.2122099Z    [HOME] => /tmp/wp-cli-home
+2026-12-27T12:16:08.2122342Z    [COMPOSER_HOME] => /tmp/wp-cli-composer-home
+2026-12-27T12:16:08.2122668Z    [TEST_RUN_DIR] => /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-27T12:16:08.2122999Z    [WP_CLI_TRUST_PROJECT_CONFIG] => 1
+2026-12-27T12:16:08.2123225Z    [XDEBUG_MODE] => off
+2026-12-27T12:16:08.2123558Z    [PHP_INI_SCAN_DIR] => /etc/php/8.5/cli/conf.d:/tmp/wp-cli-test-php-config-4300e873
+2026-12-27T12:16:08.2124011Z OS:	Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64
+2026-12-27T12:16:08.2124361Z Shell:	
+2026-12-27T12:16:08.2124528Z PHP binary:	/usr/bin/php
+2026-12-27T12:16:08.2124722Z PHP version:	8.5.14
+2026-12-27T12:16:08.2124950Z PHP memory limit:	-1
+2026-12-27T12:16:08.2125171Z OS virtual memory limit (ulimit -v):	unlimited
+2026-12-27T12:16:08.2125735Z php.ini used:	/etc/php/8.5/cli/php.ini
+2026-12-27T12:16:08.2125970Z MySQL binary:	/usr/bin/mysql
+2026-12-27T12:16:08.2126262Z MySQL version:	mysql  Ver 8.0.46-0ubuntu0.24.04.5 for Linux on x86_64 ((Ubuntu))
+2026-12-27T12:16:08.2126567Z SQL modes:	
+2026-12-27T12:16:08.2126908Z WP-CLI root dir:	/home/runner/work/wordpress-develop/wordpress-develop/vendor/wp-cli/wp-cli
+2026-12-27T12:16:08.2127589Z WP-CLI vendor dir:	/home/runner/work/wordpress-develop/wordpress-develop/vendor
+2026-12-27T12:16:08.2127956Z WP_CLI phar path:	
+2026-12-27T12:16:08.2128156Z WP-CLI packages dir:	
+2026-12-27T12:16:08.2128393Z WP-CLI cache dir:	/tmp/wp-cli-home/.wp-cli/cache
+2026-12-27T12:16:08.2128659Z WP-CLI global config:	
+2026-12-27T12:16:08.2128839Z WP-CLI project config:	
+2026-12-27T12:16:08.2129036Z WP-CLI version:	3.1.0-alpha
+2026-12-27T12:16:08.2129162Z 
+2026-12-27T12:16:08.2345134Z ##[group]Run composer test
+2026-12-27T12:16:08.2345510Z [36;1mcomposer test[0m
+2026-12-27T12:16:08.2399565Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:16:08.2399890Z env:
+2026-12-27T12:16:08.2405739Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:16:08.2411500Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:16:08.2411978Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:16:08.2412312Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:16:08.2412642Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:16:08.2413029Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:16:08.2413375Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:16:08.2413691Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:16:08.2414010Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:16:08.2414280Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:16:08.2414559Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:16:08.2414869Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:16:08.2415188Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:16:08.2415492Z   TEST_PACKAGE: wp-cli/checksum-command
+2026-12-27T12:16:08.2415835Z   WP_VERSION: trunk
+2026-12-27T12:16:08.2416317Z   WP_CLI_TEST_CORE_ZIP: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-27T12:16:08.2416896Z   WP_CLI_TEST_JUNIT_DIR: /home/runner/work/_temp/junit/build
+2026-12-27T12:16:08.2417318Z   WP_CLI_TEST_FORMAT: 
+2026-12-27T12:16:08.2417619Z ##[endgroup]
+2026-12-27T12:16:08.3774217Z Running source package tests...
+2026-12-27T12:16:08.3811369Z Writing JUnit reports to /home/runner/work/_temp/junit/build
+2026-12-27T12:16:08.3812466Z Testing package wp-cli/checksum-command...
+2026-12-27T12:16:08.5583262Z Not running 1 of 30 scenarios:
+2026-12-27T12:16:08.5583566Z   Not part of this configuration:
+2026-12-27T12:16:08.5584069Z     @less-than-wp-6.9, as WordPress trunk is used: vendor/wp-cli/checksum-command/features/checksum-plugin.feature:215
+2026-12-27T12:16:25.9210110Z .F---...F-----...F--------................F-------...F--.......F------ 70
+2026-12-27T12:16:33.7646144Z ------..F--....F--....F-....F----------------....F--.................. 140
+2026-12-27T12:16:48.5033000Z ...................................................F.................. 210
+2026-12-27T12:16:56.0197026Z .......F--........................F-..F--.........
+2026-12-27T12:16:56.0197537Z 
+2026-12-27T12:16:56.0197888Z --- Failed steps:
+2026-12-27T12:16:56.0198317Z 
+2026-12-27T12:16:56.0198856Z 001 Scenario: Verify core checksums # vendor/wp-cli/checksum-command/features/checksum-core.feature:4
+2026-12-27T12:16:56.0200049Z       When I run `wp core update`   # vendor/wp-cli/checksum-command/features/checksum-core.feature:7
+2026-12-27T12:16:56.0200639Z         $ wp core update
+2026-12-27T12:16:56.0200971Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:16:56.0202008Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:16:56.0202585Z         Unpacking the update...
+2026-12-27T12:16:56.0202894Z         Cleaning up files...
+2026-12-27T12:16:56.0203197Z         No old files were removed.
+2026-12-27T12:16:56.0203546Z         Success: WordPress updated successfully.
+2026-12-27T12:16:56.0203893Z         
+2026-12-27T12:16:56.0204596Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:16:56.0205569Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.4-6b31018902d7f7.72785141/
+2026-12-27T12:16:56.0206107Z         run time: 3.9451110363007
+2026-12-27T12:16:56.0206445Z         exit status: 0
+2026-12-27T12:16:56.0206706Z         
+2026-12-27T12:16:56.0207782Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:16:56.0208584Z 
+2026-12-27T12:16:56.0208965Z 002 Scenario: Core checksums don't verify # vendor/wp-cli/checksum-command/features/checksum-core.feature:16
+2026-12-27T12:16:56.0209773Z       Then STDERR should be:              # vendor/wp-cli/checksum-command/features/checksum-core.feature:21
+2026-12-27T12:16:56.0210321Z         $ wp core verify-checksums
+2026-12-27T12:16:56.0210619Z         
+2026-12-27T12:16:56.0210906Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0211479Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.16-6b31018f4cd460.02070479/
+2026-12-27T12:16:56.0212189Z         run time: 0.097570896148682
+2026-12-27T12:16:56.0212526Z         exit status: 1
+2026-12-27T12:16:56.0212774Z         
+2026-12-27T12:16:56.0213064Z         Output does not exactly match expected string:
+2026-12-27T12:16:56.0213512Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:16:56.0214088Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:16:56.0214511Z         
+2026-12-27T12:16:56.0214736Z         --- Expected
+2026-12-27T12:16:56.0214989Z         +++ Actual
+2026-12-27T12:16:56.0215250Z         @@ @@
+2026-12-27T12:16:56.0215603Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:16:56.0216142Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:16:56.0216724Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0217099Z          (Exception)
+2026-12-27T12:16:56.0217260Z 
+2026-12-27T12:16:56.0217768Z 003 Scenario: Core checksums don't verify because wp-cli.yml is present # vendor/wp-cli/checksum-command/features/checksum-core.feature:38
+2026-12-27T12:16:56.0218737Z       Then STDERR should be:                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:47
+2026-12-27T12:16:56.0219322Z         $ wp core verify-checksums
+2026-12-27T12:16:56.0219629Z         
+2026-12-27T12:16:56.0219907Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0220562Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.38-6b31019051eed3.18640299/
+2026-12-27T12:16:56.0221132Z         run time: 0.095516920089722
+2026-12-27T12:16:56.0221480Z         exit status: 1
+2026-12-27T12:16:56.0222217Z         
+2026-12-27T12:16:56.0222522Z         Output does not exactly match expected string:
+2026-12-27T12:16:56.0222927Z         Warning: File should not exist: wp-cli.yml
+2026-12-27T12:16:56.0223268Z         
+2026-12-27T12:16:56.0223494Z         --- Expected
+2026-12-27T12:16:56.0223751Z         +++ Actual
+2026-12-27T12:16:56.0224003Z         @@ @@
+2026-12-27T12:16:56.0224275Z         -Warning: File should not exist: wp-cli.yml
+2026-12-27T12:16:56.0224749Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0225109Z          (Exception)
+2026-12-27T12:16:56.0225263Z 
+2026-12-27T12:16:56.0226033Z 004 Scenario: Verify core checksums with extra files # vendor/wp-cli/checksum-command/features/checksum-core.feature:107
+2026-12-27T12:16:56.0226920Z       When I run `wp core update`                    # vendor/wp-cli/checksum-command/features/checksum-core.feature:110
+2026-12-27T12:16:56.0227472Z         $ wp core update
+2026-12-27T12:16:56.0227796Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:16:56.0228600Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:16:56.0229150Z         Unpacking the update...
+2026-12-27T12:16:56.0229462Z         Cleaning up files...
+2026-12-27T12:16:56.0229750Z         No old files were removed.
+2026-12-27T12:16:56.0230098Z         Success: WordPress updated successfully.
+2026-12-27T12:16:56.0230439Z         
+2026-12-27T12:16:56.0231247Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:16:56.0232374Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.107-6b310192efe955.67396021/
+2026-12-27T12:16:56.0232892Z         run time: 3.4896779060364
+2026-12-27T12:16:56.0233184Z         exit status: 0
+2026-12-27T12:16:56.0233424Z         
+2026-12-27T12:16:56.0234230Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:16:56.0235027Z 
+2026-12-27T12:16:56.0235660Z 005 Scenario: Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root # vendor/wp-cli/checksum-command/features/checksum-core.feature:130
+2026-12-27T12:16:56.0236796Z       Then STDERR should be:                                                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:139
+2026-12-27T12:16:56.0237652Z         $ wp core verify-checksums
+2026-12-27T12:16:56.0237951Z         
+2026-12-27T12:16:56.0238238Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0238809Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.130-6b31019738fe76.08418135/
+2026-12-27T12:16:56.0239313Z         run time: 0.092981100082397
+2026-12-27T12:16:56.0239611Z         exit status: 1
+2026-12-27T12:16:56.0239852Z         
+2026-12-27T12:16:56.0240119Z         Output does not exactly match expected string:
+2026-12-27T12:16:56.0240541Z         Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:16:56.0240885Z         
+2026-12-27T12:16:56.0241114Z         --- Expected
+2026-12-27T12:16:56.0241363Z         +++ Actual
+2026-12-27T12:16:56.0241593Z         @@ @@
+2026-12-27T12:16:56.0242026Z         -Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:16:56.0242448Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0242805Z          (Exception)
+2026-12-27T12:16:56.0242989Z 
+2026-12-27T12:16:56.0243699Z 006 Scenario: Verify core checksums when extra files are included in WordPress root and --include-root is passed # vendor/wp-cli/checksum-command/features/checksum-core.feature:149
+2026-12-27T12:16:56.0245063Z       Then STDERR should contain:                                                                                # vendor/wp-cli/checksum-command/features/checksum-core.feature:177
+2026-12-27T12:16:56.0245845Z         $ wp core verify-checksums --include-root
+2026-12-27T12:16:56.0246232Z         
+2026-12-27T12:16:56.0246546Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0247195Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.149-6b31019800de80.07776512/
+2026-12-27T12:16:56.0247792Z         run time: 0.09318208694458
+2026-12-27T12:16:56.0248123Z         exit status: 1
+2026-12-27T12:16:56.0248397Z         
+2026-12-27T12:16:56.0248676Z         Output does not contain expected string:
+2026-12-27T12:16:56.0249181Z         Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:16:56.0249847Z         
+2026-12-27T12:16:56.0250097Z         --- Expected
+2026-12-27T12:16:56.0250369Z         +++ Actual
+2026-12-27T12:16:56.0250621Z         @@ @@
+2026-12-27T12:16:56.0251022Z         -Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:16:56.0251574Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0252099Z          (Exception)
+2026-12-27T12:16:56.0252276Z 
+2026-12-27T12:16:56.0252813Z 007 Scenario: Verify core checksums with a plugin that has wp-admin # vendor/wp-cli/checksum-command/features/checksum-core.feature:222
+2026-12-27T12:16:56.0253955Z       When I run `wp core verify-checksums`                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:229
+2026-12-27T12:16:56.0254609Z         $ wp core verify-checksums
+2026-12-27T12:16:56.0254958Z         
+2026-12-27T12:16:56.0255402Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0256034Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.222-6b31019a2a04f2.93631011/
+2026-12-27T12:16:56.0256636Z         run time: 0.093966007232666
+2026-12-27T12:16:56.0256972Z         exit status: 1
+2026-12-27T12:16:56.0257240Z         
+2026-12-27T12:16:56.0258035Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:16:56.0258828Z 
+2026-12-27T12:16:56.0259359Z 008 Scenario: Verify core checksums with excluded files # vendor/wp-cli/checksum-command/features/checksum-core.feature:236
+2026-12-27T12:16:56.0260387Z       Then STDERR should be empty                       # vendor/wp-cli/checksum-command/features/checksum-core.feature:246
+2026-12-27T12:16:56.0261246Z         $ wp core verify-checksums --exclude='readme.html,wp-includes/some-filename.php'
+2026-12-27T12:16:56.0261943Z         
+2026-12-27T12:16:56.0262229Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0262867Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.236-6b31019ae75a88.57908264/
+2026-12-27T12:16:56.0263373Z         run time: 0.092535972595215
+2026-12-27T12:16:56.0263683Z         exit status: 1 (Exception)
+2026-12-27T12:16:56.0263907Z 
+2026-12-27T12:16:56.0264464Z 009 Scenario: Verify core checksums with missing excluded file # vendor/wp-cli/checksum-command/features/checksum-core.feature:253
+2026-12-27T12:16:56.0265560Z       Then STDERR should be:                                   # vendor/wp-cli/checksum-command/features/checksum-core.feature:263
+2026-12-27T12:16:56.0266380Z         $ wp core verify-checksums --exclude='wp-includes/some-filename.php'
+2026-12-27T12:16:56.0266904Z         
+2026-12-27T12:16:56.0267215Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0267844Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.253-6b31019bb710e9.75057838/
+2026-12-27T12:16:56.0268464Z         run time: 0.091738939285278
+2026-12-27T12:16:56.0268836Z         exit status: 1
+2026-12-27T12:16:56.0269407Z         
+2026-12-27T12:16:56.0269732Z         Output does not exactly match expected string:
+2026-12-27T12:16:56.0270298Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:16:56.0270894Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:16:56.0271371Z         
+2026-12-27T12:16:56.0271655Z         --- Expected
+2026-12-27T12:16:56.0272058Z         +++ Actual
+2026-12-27T12:16:56.0272287Z         @@ @@
+2026-12-27T12:16:56.0272642Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:16:56.0273248Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:16:56.0273738Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0274098Z          (Exception)
+2026-12-27T12:16:56.0274300Z 
+2026-12-27T12:16:56.0274835Z 010 Scenario: Core checksums verify with format parameter # vendor/wp-cli/checksum-command/features/checksum-core.feature:270
+2026-12-27T12:16:56.0276799Z       Then STDOUT should be a table containing rows:      # vendor/wp-cli/checksum-command/features/checksum-core.feature:279
+2026-12-27T12:16:56.0277511Z         --- Expected
+2026-12-27T12:16:56.0277820Z         +++ Actual
+2026-12-27T12:16:56.0278373Z         @@ @@
+2026-12-27T12:16:56.0278694Z         -file	message
+2026-12-27T12:16:56.0279159Z         -wp-includes/functions.php	File doesn't verify against checksum
+2026-12-27T12:16:56.0279736Z         -wp-includes/test.log	File should not exist
+2026-12-27T12:16:56.0280155Z          (Exception)
+2026-12-27T12:16:56.0280337Z 
+2026-12-27T12:16:56.0280908Z 011 Scenario: Verify core checksums with excluded files containing spaces # vendor/wp-cli/checksum-command/features/checksum-core.feature:322
+2026-12-27T12:16:56.0282221Z       Then STDERR should be empty                                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:332
+2026-12-27T12:16:56.0283008Z         $ wp core verify-checksums --exclude='readme.html, wp-includes/some-filename.php'
+2026-12-27T12:16:56.0283510Z         
+2026-12-27T12:16:56.0283837Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:16:56.0284393Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.322-6b31019d54cdb6.71408971/
+2026-12-27T12:16:56.0284911Z         run time: 0.093590021133423
+2026-12-27T12:16:56.0285241Z         exit status: 1 (Exception)
+2026-12-27T12:16:56.0285457Z 
+2026-12-27T12:16:56.0285946Z 012 Scenario: Ensure a plugin cannot filter itself out of the checks # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:139
+2026-12-27T12:16:56.0286972Z       Then STDOUT should contain:                                    # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170
+2026-12-27T12:16:56.0287658Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:16:56.0288025Z         
+2026-12-27T12:16:56.0288332Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:16:56.0288934Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.139-6b3101a9b473f7.84191810/
+2026-12-27T12:16:56.0289472Z         run time: 0.59583306312561
+2026-12-27T12:16:56.0289756Z         exit status: 1
+2026-12-27T12:16:56.0290041Z         
+2026-12-27T12:16:56.0290328Z         Output does not contain expected string:
+2026-12-27T12:16:56.0290850Z         "plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:16:56.0291331Z         
+2026-12-27T12:16:56.0291550Z         --- Expected
+2026-12-27T12:16:56.0291913Z         +++ Actual
+2026-12-27T12:16:56.0292155Z         @@ @@
+2026-12-27T12:16:56.0292570Z         -"plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:16:56.0293066Z          (Exception)
+2026-12-27T12:16:56.0293212Z 
+2026-12-27T12:16:56.0293708Z 013 Scenario: Verifies plugin directory when main file is missing # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:224
+2026-12-27T12:16:56.0315746Z       Then STDOUT should contain:                                 # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:249
+2026-12-27T12:16:56.0316539Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:16:56.0316947Z         
+2026-12-27T12:16:56.0317622Z         Warning: Could not determine the version of plugin duplicate-post from its files. Assuming the current stable version (4.7) from WordPress.org.
+2026-12-27T12:16:56.0318465Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:16:56.0319326Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.224-6b3101af7946d3.20807917/
+2026-12-27T12:16:56.0319866Z         run time: 0.22958517074585
+2026-12-27T12:16:56.0320233Z         exit status: 1
+2026-12-27T12:16:56.0320490Z         
+2026-12-27T12:16:56.0320754Z         Output does not contain expected string:
+2026-12-27T12:16:56.0321136Z         "plugin_name":"duplicate-post"
+2026-12-27T12:16:56.0321441Z         
+2026-12-27T12:16:56.0321661Z         --- Expected
+2026-12-27T12:16:56.0322269Z         +++ Actual
+2026-12-27T12:16:56.0322511Z         @@ @@
+2026-12-27T12:16:56.0322767Z         -"plugin_name":"duplicate-post"
+2026-12-27T12:16:56.0323102Z          (Exception)
+2026-12-27T12:16:56.0323264Z 
+2026-12-27T12:16:56.0323728Z 014 Scenario: Modified must-use plugin doesn't verify # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:297
+2026-12-27T12:16:56.0324665Z       Then STDOUT should contain:                     # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:309
+2026-12-27T12:16:56.0325308Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:16:56.0325675Z         
+2026-12-27T12:16:56.0325988Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:16:56.0326719Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.297-6b3101b3c65e66.39332123/
+2026-12-27T12:16:56.0327265Z         run time: 0.22130012512207
+2026-12-27T12:16:56.0327550Z         exit status: 1
+2026-12-27T12:16:56.0327798Z         
+2026-12-27T12:16:56.0328062Z         Output does not contain expected string:
+2026-12-27T12:16:56.0328642Z         "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:16:56.0329185Z         
+2026-12-27T12:16:56.0329406Z         --- Expected
+2026-12-27T12:16:56.0329659Z         +++ Actual
+2026-12-27T12:16:56.0329903Z         @@ @@
+2026-12-27T12:16:56.0330365Z         -"plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:16:56.0330941Z          (Exception)
+2026-12-27T12:16:56.0331095Z 
+2026-12-27T12:16:56.0331661Z 015 Scenario: Single-file must-use plugin without checksums shows warning # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:315
+2026-12-27T12:16:56.0333775Z       When I run `wp plugin verify-checksums --all 2>&1`                  # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:326
+2026-12-27T12:16:56.0334484Z         $ wp plugin verify-checksums --all 2>&1
+2026-12-27T12:16:56.0334930Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:16:56.0335334Z         
+2026-12-27T12:16:56.0335769Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.315-6b3101b5610a36.19381834/
+2026-12-27T12:16:56.0336298Z         run time: 0.34663105010986
+2026-12-27T12:16:56.0336599Z         exit status: 1
+2026-12-27T12:16:56.0336857Z         
+2026-12-27T12:16:56.0337586Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:16:56.0338284Z 
+2026-12-27T12:16:56.0338409Z 29 scenarios (14 passed, 15 failed)
+2026-12-27T12:16:56.0338749Z 260 steps (180 passed, 15 failed, 65 skipped)
+2026-12-27T12:16:56.0339094Z 0m47.24s (14.70Mb)
+2026-12-27T12:16:56.2064718Z Not running 1 of 30 scenarios:
+2026-12-27T12:16:56.2065087Z   Not part of this configuration:
+2026-12-27T12:16:56.2065769Z     @less-than-wp-6.9, as WordPress trunk is used: vendor/wp-cli/checksum-command/features/checksum-plugin.feature:215
+2026-12-27T12:17:09.8878386Z .F---...F-----...F--------.F-------...F--.......F------------..F--.... 70
+2026-12-27T12:17:16.7154375Z F--....F-....F----------------....F--.......F...........F--.......F-.. 140
+2026-12-27T12:17:17.0689665Z F--
+2026-12-27T12:17:17.0689834Z 
+2026-12-27T12:17:17.0689950Z --- Failed steps:
+2026-12-27T12:17:17.0690160Z 
+2026-12-27T12:17:17.0690510Z 001 Scenario: Verify core checksums # vendor/wp-cli/checksum-command/features/checksum-core.feature:4
+2026-12-27T12:17:17.0691257Z       When I run `wp core update`   # vendor/wp-cli/checksum-command/features/checksum-core.feature:7
+2026-12-27T12:17:17.0691908Z         $ wp core update
+2026-12-27T12:17:17.0692199Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:17:17.0692861Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:17:17.0693359Z         Unpacking the update...
+2026-12-27T12:17:17.0693901Z         Cleaning up files...
+2026-12-27T12:17:17.0694163Z         No old files were removed.
+2026-12-27T12:17:17.0694462Z         Success: WordPress updated successfully.
+2026-12-27T12:17:17.0694775Z         
+2026-12-27T12:17:17.0695345Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:17:17.0696175Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.4-6b3101b89309d0.93444488/
+2026-12-27T12:17:17.0696713Z         run time: 3.3050961494446
+2026-12-27T12:17:17.0696976Z         exit status: 0
+2026-12-27T12:17:17.0697204Z         
+2026-12-27T12:17:17.0698112Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:17.0698844Z 
+2026-12-27T12:17:17.0699194Z 002 Scenario: Core checksums don't verify # vendor/wp-cli/checksum-command/features/checksum-core.feature:16
+2026-12-27T12:17:17.0699947Z       Then STDERR should be:              # vendor/wp-cli/checksum-command/features/checksum-core.feature:21
+2026-12-27T12:17:17.0700452Z         $ wp core verify-checksums
+2026-12-27T12:17:17.0700743Z         
+2026-12-27T12:17:17.0701013Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0701548Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.16-6b3101bd7d73a3.77107839/
+2026-12-27T12:17:17.0702316Z         run time: 0.093256235122681
+2026-12-27T12:17:17.0702596Z         exit status: 1
+2026-12-27T12:17:17.0702844Z         
+2026-12-27T12:17:17.0703103Z         Output does not exactly match expected string:
+2026-12-27T12:17:17.0703537Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:17.0704053Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:17.0704450Z         
+2026-12-27T12:17:17.0704659Z         --- Expected
+2026-12-27T12:17:17.0704913Z         +++ Actual
+2026-12-27T12:17:17.0705134Z         @@ @@
+2026-12-27T12:17:17.0705463Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:17.0705976Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:17.0706533Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0706901Z          (Exception)
+2026-12-27T12:17:17.0707056Z 
+2026-12-27T12:17:17.0707566Z 003 Scenario: Core checksums don't verify because wp-cli.yml is present # vendor/wp-cli/checksum-command/features/checksum-core.feature:38
+2026-12-27T12:17:17.0708563Z       Then STDERR should be:                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:47
+2026-12-27T12:17:17.0709161Z         $ wp core verify-checksums
+2026-12-27T12:17:17.0709458Z         
+2026-12-27T12:17:17.0709729Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0710268Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.38-6b3101be4894e8.15705192/
+2026-12-27T12:17:17.0710759Z         run time: 0.091733932495117
+2026-12-27T12:17:17.0711047Z         exit status: 1
+2026-12-27T12:17:17.0711275Z         
+2026-12-27T12:17:17.0711523Z         Output does not exactly match expected string:
+2026-12-27T12:17:17.0712021Z         Warning: File should not exist: wp-cli.yml
+2026-12-27T12:17:17.0712313Z         
+2026-12-27T12:17:17.0712517Z         --- Expected
+2026-12-27T12:17:17.0712751Z         +++ Actual
+2026-12-27T12:17:17.0712974Z         @@ @@
+2026-12-27T12:17:17.0713230Z         -Warning: File should not exist: wp-cli.yml
+2026-12-27T12:17:17.0713614Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0713929Z          (Exception)
+2026-12-27T12:17:17.0714072Z 
+2026-12-27T12:17:17.0714461Z 004 Scenario: Verify core checksums with extra files # vendor/wp-cli/checksum-command/features/checksum-core.feature:107
+2026-12-27T12:17:17.0715253Z       When I run `wp core update`                    # vendor/wp-cli/checksum-command/features/checksum-core.feature:110
+2026-12-27T12:17:17.0715971Z         $ wp core update
+2026-12-27T12:17:17.0716250Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:17:17.0716758Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:17:17.0717241Z         Unpacking the update...
+2026-12-27T12:17:17.0717520Z         Cleaning up files...
+2026-12-27T12:17:17.0717810Z         No old files were removed.
+2026-12-27T12:17:17.0718153Z         Success: WordPress updated successfully.
+2026-12-27T12:17:17.0718484Z         
+2026-12-27T12:17:17.0719223Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:17:17.0720333Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.107-6b3101bf12d8b2.95451166/
+2026-12-27T12:17:17.0720854Z         run time: 3.1653180122375
+2026-12-27T12:17:17.0721211Z         exit status: 0
+2026-12-27T12:17:17.0721481Z         
+2026-12-27T12:17:17.0722480Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:17.0723291Z 
+2026-12-27T12:17:17.0723994Z 005 Scenario: Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root # vendor/wp-cli/checksum-command/features/checksum-core.feature:130
+2026-12-27T12:17:17.0725178Z       Then STDERR should be:                                                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:139
+2026-12-27T12:17:17.0725884Z         $ wp core verify-checksums
+2026-12-27T12:17:17.0726198Z         
+2026-12-27T12:17:17.0726502Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0727011Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.130-6b3101c2df2ae8.65818143/
+2026-12-27T12:17:17.0727486Z         run time: 0.092376947402954
+2026-12-27T12:17:17.0727752Z         exit status: 1
+2026-12-27T12:17:17.0727966Z         
+2026-12-27T12:17:17.0728234Z         Output does not exactly match expected string:
+2026-12-27T12:17:17.0728651Z         Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:17:17.0728976Z         
+2026-12-27T12:17:17.0729193Z         --- Expected
+2026-12-27T12:17:17.0729424Z         +++ Actual
+2026-12-27T12:17:17.0729671Z         @@ @@
+2026-12-27T12:17:17.0729969Z         -Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:17:17.0730384Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0730790Z          (Exception)
+2026-12-27T12:17:17.0730959Z 
+2026-12-27T12:17:17.0731855Z 006 Scenario: Verify core checksums when extra files are included in WordPress root and --include-root is passed # vendor/wp-cli/checksum-command/features/checksum-core.feature:149
+2026-12-27T12:17:17.0733219Z       Then STDERR should contain:                                                                                # vendor/wp-cli/checksum-command/features/checksum-core.feature:177
+2026-12-27T12:17:17.0733949Z         $ wp core verify-checksums --include-root
+2026-12-27T12:17:17.0734269Z         
+2026-12-27T12:17:17.0734542Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0735106Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.149-6b3101c3a5fd20.22340465/
+2026-12-27T12:17:17.0735663Z         run time: 0.09246301651001
+2026-12-27T12:17:17.0735941Z         exit status: 1
+2026-12-27T12:17:17.0736182Z         
+2026-12-27T12:17:17.0736465Z         Output does not contain expected string:
+2026-12-27T12:17:17.0736924Z         Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:17:17.0737358Z         
+2026-12-27T12:17:17.0737604Z         --- Expected
+2026-12-27T12:17:17.0737843Z         +++ Actual
+2026-12-27T12:17:17.0738127Z         @@ @@
+2026-12-27T12:17:17.0738651Z         -Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:17:17.0739092Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0739453Z          (Exception)
+2026-12-27T12:17:17.0739591Z 
+2026-12-27T12:17:17.0740056Z 007 Scenario: Verify core checksums with a plugin that has wp-admin # vendor/wp-cli/checksum-command/features/checksum-core.feature:222
+2026-12-27T12:17:17.0740995Z       When I run `wp core verify-checksums`                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:229
+2026-12-27T12:17:17.0741586Z         $ wp core verify-checksums
+2026-12-27T12:17:17.0742019Z         
+2026-12-27T12:17:17.0742294Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0742840Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.222-6b3101c46bcd24.66455581/
+2026-12-27T12:17:17.0743512Z         run time: 0.093541145324707
+2026-12-27T12:17:17.0743806Z         exit status: 1
+2026-12-27T12:17:17.0744037Z         
+2026-12-27T12:17:17.0744730Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:17.0745394Z 
+2026-12-27T12:17:17.0745824Z 008 Scenario: Verify core checksums with excluded files # vendor/wp-cli/checksum-command/features/checksum-core.feature:236
+2026-12-27T12:17:17.0746701Z       Then STDERR should be empty                       # vendor/wp-cli/checksum-command/features/checksum-core.feature:246
+2026-12-27T12:17:17.0747401Z         $ wp core verify-checksums --exclude='readme.html,wp-includes/some-filename.php'
+2026-12-27T12:17:17.0747864Z         
+2026-12-27T12:17:17.0748138Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0748674Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.236-6b3101c5368030.59315075/
+2026-12-27T12:17:17.0749187Z         run time: 0.094023942947388
+2026-12-27T12:17:17.0749509Z         exit status: 1 (Exception)
+2026-12-27T12:17:17.0749725Z 
+2026-12-27T12:17:17.0750191Z 009 Scenario: Verify core checksums with missing excluded file # vendor/wp-cli/checksum-command/features/checksum-core.feature:253
+2026-12-27T12:17:17.0751125Z       Then STDERR should be:                                   # vendor/wp-cli/checksum-command/features/checksum-core.feature:263
+2026-12-27T12:17:17.0751983Z         $ wp core verify-checksums --exclude='wp-includes/some-filename.php'
+2026-12-27T12:17:17.0752459Z         
+2026-12-27T12:17:17.0752737Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0753294Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.253-6b3101c5f3f0c7.59889634/
+2026-12-27T12:17:17.0753811Z         run time: 0.093142032623291
+2026-12-27T12:17:17.0754103Z         exit status: 1
+2026-12-27T12:17:17.0754357Z         
+2026-12-27T12:17:17.0754626Z         Output does not exactly match expected string:
+2026-12-27T12:17:17.0755066Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:17.0755609Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:17.0756014Z         
+2026-12-27T12:17:17.0756222Z         --- Expected
+2026-12-27T12:17:17.0756474Z         +++ Actual
+2026-12-27T12:17:17.0756696Z         @@ @@
+2026-12-27T12:17:17.0757029Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:17.0757576Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:17.0758079Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0758444Z          (Exception)
+2026-12-27T12:17:17.0758597Z 
+2026-12-27T12:17:17.0759094Z 010 Scenario: Core checksums verify with format parameter # vendor/wp-cli/checksum-command/features/checksum-core.feature:270
+2026-12-27T12:17:17.0760159Z       Then STDOUT should be a table containing rows:      # vendor/wp-cli/checksum-command/features/checksum-core.feature:279
+2026-12-27T12:17:17.0760828Z         --- Expected
+2026-12-27T12:17:17.0761292Z         +++ Actual
+2026-12-27T12:17:17.0761551Z         @@ @@
+2026-12-27T12:17:17.0762008Z         -file	message
+2026-12-27T12:17:17.0762398Z         -wp-includes/functions.php	File doesn't verify against checksum
+2026-12-27T12:17:17.0762919Z         -wp-includes/test.log	File should not exist
+2026-12-27T12:17:17.0763321Z          (Exception)
+2026-12-27T12:17:17.0763479Z 
+2026-12-27T12:17:17.0764047Z 011 Scenario: Verify core checksums with excluded files containing spaces # vendor/wp-cli/checksum-command/features/checksum-core.feature:322
+2026-12-27T12:17:17.0765174Z       Then STDERR should be empty                                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:332
+2026-12-27T12:17:17.0766061Z         $ wp core verify-checksums --exclude='readme.html, wp-includes/some-filename.php'
+2026-12-27T12:17:17.0766842Z         
+2026-12-27T12:17:17.0767179Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:17.0767801Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.322-6b3101c786f4d3.40220897/
+2026-12-27T12:17:17.0768367Z         run time: 0.094878911972046
+2026-12-27T12:17:17.0768723Z         exit status: 1 (Exception)
+2026-12-27T12:17:17.0768961Z 
+2026-12-27T12:17:17.0769512Z 012 Scenario: Ensure a plugin cannot filter itself out of the checks # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:139
+2026-12-27T12:17:17.0770626Z       Then STDOUT should contain:                                    # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170
+2026-12-27T12:17:17.0771370Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:17.0771903Z         
+2026-12-27T12:17:17.0772246Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:17.0772907Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.139-6b3101c851e8e6.12687705/
+2026-12-27T12:17:17.0773497Z         run time: 0.21800994873047
+2026-12-27T12:17:17.0773823Z         exit status: 1
+2026-12-27T12:17:17.0774108Z         
+2026-12-27T12:17:17.0774409Z         Output does not contain expected string:
+2026-12-27T12:17:17.0774941Z         "plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:17:17.0775496Z         
+2026-12-27T12:17:17.0775721Z         --- Expected
+2026-12-27T12:17:17.0776001Z         +++ Actual
+2026-12-27T12:17:17.0776277Z         @@ @@
+2026-12-27T12:17:17.0776706Z         -"plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:17:17.0777245Z          (Exception)
+2026-12-27T12:17:17.0777426Z 
+2026-12-27T12:17:17.0777982Z 013 Scenario: Verifies plugin directory when main file is missing # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:224
+2026-12-27T12:17:17.0779066Z       Then STDOUT should contain:                                 # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:249
+2026-12-27T12:17:17.0779768Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:17.0780187Z         
+2026-12-27T12:17:17.0780871Z         Warning: Could not determine the version of plugin duplicate-post from its files. Assuming the current stable version (4.7) from WordPress.org.
+2026-12-27T12:17:17.0781951Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:17.0782577Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.224-6b3101c9770a79.63763432/
+2026-12-27T12:17:17.0783150Z         run time: 0.22938013076782
+2026-12-27T12:17:17.0783474Z         exit status: 1
+2026-12-27T12:17:17.0783777Z         
+2026-12-27T12:17:17.0784059Z         Output does not contain expected string:
+2026-12-27T12:17:17.0784478Z         "plugin_name":"duplicate-post"
+2026-12-27T12:17:17.0784828Z         
+2026-12-27T12:17:17.0785075Z         --- Expected
+2026-12-27T12:17:17.0785368Z         +++ Actual
+2026-12-27T12:17:17.0785629Z         @@ @@
+2026-12-27T12:17:17.0785861Z         -"plugin_name":"duplicate-post"
+2026-12-27T12:17:17.0786330Z          (Exception)
+2026-12-27T12:17:17.0786473Z 
+2026-12-27T12:17:17.0786950Z 014 Scenario: Modified must-use plugin doesn't verify # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:297
+2026-12-27T12:17:17.0787989Z       Then STDOUT should contain:                     # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:309
+2026-12-27T12:17:17.0788726Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:17.0789102Z         
+2026-12-27T12:17:17.0789458Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:17.0790164Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.297-6b3101cb015d09.81493864/
+2026-12-27T12:17:17.0790764Z         run time: 0.21649289131165
+2026-12-27T12:17:17.0791080Z         exit status: 1
+2026-12-27T12:17:17.0791355Z         
+2026-12-27T12:17:17.0791981Z         Output does not contain expected string:
+2026-12-27T12:17:17.0792662Z         "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:17:17.0793299Z         
+2026-12-27T12:17:17.0793538Z         --- Expected
+2026-12-27T12:17:17.0793826Z         +++ Actual
+2026-12-27T12:17:17.0794086Z         @@ @@
+2026-12-27T12:17:17.0794619Z         -"plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:17:17.0795257Z          (Exception)
+2026-12-27T12:17:17.0795429Z 
+2026-12-27T12:17:17.0796003Z 015 Scenario: Single-file must-use plugin without checksums shows warning # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:315
+2026-12-27T12:17:17.0797191Z       When I run `wp plugin verify-checksums --all 2>&1`                  # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:326
+2026-12-27T12:17:17.0797919Z         $ wp plugin verify-checksums --all 2>&1
+2026-12-27T12:17:17.0798449Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:17.0798852Z         
+2026-12-27T12:17:17.0799243Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.315-6b3101cc4e32d1.64118708/
+2026-12-27T12:17:17.0799776Z         run time: 0.34982204437256
+2026-12-27T12:17:17.0800074Z         exit status: 1
+2026-12-27T12:17:17.0800355Z         
+2026-12-27T12:17:17.0801165Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:17.0802116Z 
+2026-12-27T12:17:17.0802224Z 15 scenarios (15 failed)
+2026-12-27T12:17:17.0802566Z 143 steps (63 passed, 15 failed, 65 skipped)
+2026-12-27T12:17:17.0802946Z 0m20.65s (14.77Mb)
+2026-12-27T12:17:17.0841033Z Packages with failed tests: :wp-cli/checksum-command
+2026-12-27T12:17:17.0848423Z Script run-test-suite handling the test event returned with error code 1
+2026-12-27T12:17:17.0971584Z ##[error]Process completed with exit code 1.
+2026-12-27T12:17:17.1026041Z ##[group]Run if ! compgen -G "${BUILD_REPORTS}/*.xml" > /dev/null; then
+2026-12-27T12:17:17.1026473Z [36;1mif ! compgen -G "${BUILD_REPORTS}/*.xml" > /dev/null; then[0m
+2026-12-27T12:17:17.1026922Z [36;1m  echo "The run against the build being tested produced no results, so there is nothing to compare."[0m
+2026-12-27T12:17:17.1027304Z [36;1m  exit 0[0m
+2026-12-27T12:17:17.1027482Z [36;1mfi[0m
+2026-12-27T12:17:17.1027650Z [36;1m[0m
+2026-12-27T12:17:17.1027811Z [36;1mcomposer test[0m
+2026-12-27T12:17:17.1066395Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:17:17.1066632Z env:
+2026-12-27T12:17:17.1069597Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:17:17.1072934Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:17:17.1073157Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:17:17.1073371Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:17:17.1073579Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:17:17.1073804Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:17:17.1074012Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:17:17.1074217Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:17:17.1074441Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:17:17.1074623Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:17:17.1074817Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:17:17.1075020Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:17:17.1075211Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:17:17.1075413Z   TEST_PACKAGE: wp-cli/checksum-command
+2026-12-27T12:17:17.1075637Z   WP_VERSION: trunk
+2026-12-27T12:17:17.1075918Z   WP_CLI_TEST_CORE_ZIP: /home/runner/work/_temp/wordpress-baseline/baseline.zip
+2026-12-27T12:17:17.1076295Z   WP_CLI_TEST_JUNIT_DIR: /home/runner/work/_temp/junit/baseline
+2026-12-27T12:17:17.1076601Z   WP_CLI_TEST_FORMAT: 
+2026-12-27T12:17:17.1076825Z   BUILD_REPORTS: /home/runner/work/_temp/junit/build
+2026-12-27T12:17:17.1077069Z ##[endgroup]
+2026-12-27T12:17:17.2432242Z Running source package tests...
+2026-12-27T12:17:17.2467565Z Writing JUnit reports to /home/runner/work/_temp/junit/baseline
+2026-12-27T12:17:17.2468085Z Testing package wp-cli/checksum-command...
+2026-12-27T12:17:17.4229936Z Not running 1 of 30 scenarios:
+2026-12-27T12:17:17.4230298Z   Not part of this configuration:
+2026-12-27T12:17:17.4230775Z     @less-than-wp-6.9, as WordPress trunk is used: vendor/wp-cli/checksum-command/features/checksum-plugin.feature:215
+2026-12-27T12:17:31.4663619Z .F---...F-----...F--------................F-------...F--.......F------ 70
+2026-12-27T12:17:38.2174601Z ------..F--....F--....F-....F----------------....F--.................. 140
+2026-12-27T12:17:49.8606029Z ...................................................F.................. 210
+2026-12-27T12:17:57.2686717Z .......F--........................F-..F--.........
+2026-12-27T12:17:57.2687332Z 
+2026-12-27T12:17:57.2687830Z --- Failed steps:
+2026-12-27T12:17:57.2688224Z 
+2026-12-27T12:17:57.2688787Z 001 Scenario: Verify core checksums # vendor/wp-cli/checksum-command/features/checksum-core.feature:4
+2026-12-27T12:17:57.2689658Z       When I run `wp core update`   # vendor/wp-cli/checksum-command/features/checksum-core.feature:7
+2026-12-27T12:17:57.2690154Z         $ wp core update
+2026-12-27T12:17:57.2690518Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:17:57.2691191Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:17:57.2692059Z         Unpacking the update...
+2026-12-27T12:17:57.2692412Z         Cleaning up files...
+2026-12-27T12:17:57.2692761Z         No old files were removed.
+2026-12-27T12:17:57.2693402Z         Success: WordPress updated successfully.
+2026-12-27T12:17:57.2693773Z         
+2026-12-27T12:17:57.2694345Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:17:57.2695104Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.4-6b3101cdcc40f8.22332888/
+2026-12-27T12:17:57.2695577Z         run time: 2.9368999004364
+2026-12-27T12:17:57.2695905Z         exit status: 0
+2026-12-27T12:17:57.2696211Z         
+2026-12-27T12:17:57.2696870Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:57.2697492Z 
+2026-12-27T12:17:57.2697871Z 002 Scenario: Core checksums don't verify # vendor/wp-cli/checksum-command/features/checksum-core.feature:16
+2026-12-27T12:17:57.2698520Z       Then STDERR should be:              # vendor/wp-cli/checksum-command/features/checksum-core.feature:21
+2026-12-27T12:17:57.2699011Z         $ wp core verify-checksums
+2026-12-27T12:17:57.2699335Z         
+2026-12-27T12:17:57.2699814Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2700326Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.16-6b3101d3179fb6.22746667/
+2026-12-27T12:17:57.2700782Z         run time: 0.094264030456543
+2026-12-27T12:17:57.2701122Z         exit status: 1
+2026-12-27T12:17:57.2701423Z         
+2026-12-27T12:17:57.2701910Z         Output does not exactly match expected string:
+2026-12-27T12:17:57.2702523Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:57.2703035Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:57.2703449Z         
+2026-12-27T12:17:57.2703746Z         --- Expected
+2026-12-27T12:17:57.2704007Z         +++ Actual
+2026-12-27T12:17:57.2704228Z         @@ @@
+2026-12-27T12:17:57.2704581Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:57.2705110Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:57.2705606Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2705968Z          (Exception)
+2026-12-27T12:17:57.2706120Z 
+2026-12-27T12:17:57.2706617Z 003 Scenario: Core checksums don't verify because wp-cli.yml is present # vendor/wp-cli/checksum-command/features/checksum-core.feature:38
+2026-12-27T12:17:57.2707598Z       Then STDERR should be:                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:47
+2026-12-27T12:17:57.2708115Z         $ wp core verify-checksums
+2026-12-27T12:17:57.2708418Z         
+2026-12-27T12:17:57.2708688Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2709194Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.38-6b3101d400d294.77809776/
+2026-12-27T12:17:57.2709659Z         run time: 0.092522144317627
+2026-12-27T12:17:57.2709943Z         exit status: 1
+2026-12-27T12:17:57.2710168Z         
+2026-12-27T12:17:57.2710421Z         Output does not exactly match expected string:
+2026-12-27T12:17:57.2710778Z         Warning: File should not exist: wp-cli.yml
+2026-12-27T12:17:57.2711115Z         
+2026-12-27T12:17:57.2711340Z         --- Expected
+2026-12-27T12:17:57.2712033Z         +++ Actual
+2026-12-27T12:17:57.2712263Z         @@ @@
+2026-12-27T12:17:57.2712510Z         -Warning: File should not exist: wp-cli.yml
+2026-12-27T12:17:57.2712913Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2713294Z          (Exception)
+2026-12-27T12:17:57.2713452Z 
+2026-12-27T12:17:57.2713909Z 004 Scenario: Verify core checksums with extra files # vendor/wp-cli/checksum-command/features/checksum-core.feature:107
+2026-12-27T12:17:57.2714816Z       When I run `wp core update`                    # vendor/wp-cli/checksum-command/features/checksum-core.feature:110
+2026-12-27T12:17:57.2715351Z         $ wp core update
+2026-12-27T12:17:57.2715873Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:17:57.2716486Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:17:57.2717046Z         Unpacking the update...
+2026-12-27T12:17:57.2717365Z         Cleaning up files...
+2026-12-27T12:17:57.2717672Z         No old files were removed.
+2026-12-27T12:17:57.2718022Z         Success: WordPress updated successfully.
+2026-12-27T12:17:57.2718379Z         
+2026-12-27T12:17:57.2719047Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:17:57.2720014Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.107-6b3101d5cea0d7.07722090/
+2026-12-27T12:17:57.2720597Z         run time: 3.503585100174
+2026-12-27T12:17:57.2720898Z         exit status: 0
+2026-12-27T12:17:57.2721164Z         
+2026-12-27T12:17:57.2722154Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:57.2723185Z 
+2026-12-27T12:17:57.2723912Z 005 Scenario: Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root # vendor/wp-cli/checksum-command/features/checksum-core.feature:130
+2026-12-27T12:17:57.2725147Z       Then STDERR should be:                                                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:139
+2026-12-27T12:17:57.2725823Z         $ wp core verify-checksums
+2026-12-27T12:17:57.2726132Z         
+2026-12-27T12:17:57.2726430Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2727012Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.130-6b3101da1042e2.83797748/
+2026-12-27T12:17:57.2727582Z         run time: 0.092355012893677
+2026-12-27T12:17:57.2727915Z         exit status: 1
+2026-12-27T12:17:57.2728180Z         
+2026-12-27T12:17:57.2728465Z         Output does not exactly match expected string:
+2026-12-27T12:17:57.2728914Z         Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:17:57.2729288Z         
+2026-12-27T12:17:57.2729512Z         --- Expected
+2026-12-27T12:17:57.2729771Z         +++ Actual
+2026-12-27T12:17:57.2730011Z         @@ @@
+2026-12-27T12:17:57.2730319Z         -Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:17:57.2730779Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2731098Z          (Exception)
+2026-12-27T12:17:57.2731235Z 
+2026-12-27T12:17:57.2732413Z 006 Scenario: Verify core checksums when extra files are included in WordPress root and --include-root is passed # vendor/wp-cli/checksum-command/features/checksum-core.feature:149
+2026-12-27T12:17:57.2733690Z       Then STDERR should contain:                                                                                # vendor/wp-cli/checksum-command/features/checksum-core.feature:177
+2026-12-27T12:17:57.2734429Z         $ wp core verify-checksums --include-root
+2026-12-27T12:17:57.2734782Z         
+2026-12-27T12:17:57.2735073Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2735686Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.149-6b3101dac80ba8.33934988/
+2026-12-27T12:17:57.2736252Z         run time: 0.092178821563721
+2026-12-27T12:17:57.2736582Z         exit status: 1
+2026-12-27T12:17:57.2736840Z         
+2026-12-27T12:17:57.2737110Z         Output does not contain expected string:
+2026-12-27T12:17:57.2737595Z         Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:17:57.2738028Z         
+2026-12-27T12:17:57.2738254Z         --- Expected
+2026-12-27T12:17:57.2738553Z         +++ Actual
+2026-12-27T12:17:57.2738800Z         @@ @@
+2026-12-27T12:17:57.2739161Z         -Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:17:57.2739643Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2740143Z          (Exception)
+2026-12-27T12:17:57.2740291Z 
+2026-12-27T12:17:57.2740787Z 007 Scenario: Verify core checksums with a plugin that has wp-admin # vendor/wp-cli/checksum-command/features/checksum-core.feature:222
+2026-12-27T12:17:57.2741973Z       When I run `wp core verify-checksums`                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:229
+2026-12-27T12:17:57.2742621Z         $ wp core verify-checksums
+2026-12-27T12:17:57.2742931Z         
+2026-12-27T12:17:57.2743216Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2743802Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.222-6b3101db8c8439.87845278/
+2026-12-27T12:17:57.2744335Z         run time: 0.091767072677612
+2026-12-27T12:17:57.2763060Z         exit status: 1
+2026-12-27T12:17:57.2763302Z         
+2026-12-27T12:17:57.2763852Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:57.2764359Z 
+2026-12-27T12:17:57.2764677Z 008 Scenario: Verify core checksums with excluded files # vendor/wp-cli/checksum-command/features/checksum-core.feature:236
+2026-12-27T12:17:57.2765782Z       Then STDERR should be empty                       # vendor/wp-cli/checksum-command/features/checksum-core.feature:246
+2026-12-27T12:17:57.2766357Z         $ wp core verify-checksums --exclude='readme.html,wp-includes/some-filename.php'
+2026-12-27T12:17:57.2766729Z         
+2026-12-27T12:17:57.2766961Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2767370Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.236-6b3101dc580186.63177964/
+2026-12-27T12:17:57.2767750Z         run time: 0.091125011444092
+2026-12-27T12:17:57.2767971Z         exit status: 1 (Exception)
+2026-12-27T12:17:57.2768131Z 
+2026-12-27T12:17:57.2768446Z 009 Scenario: Verify core checksums with missing excluded file # vendor/wp-cli/checksum-command/features/checksum-core.feature:253
+2026-12-27T12:17:57.2769096Z       Then STDERR should be:                                   # vendor/wp-cli/checksum-command/features/checksum-core.feature:263
+2026-12-27T12:17:57.2769570Z         $ wp core verify-checksums --exclude='wp-includes/some-filename.php'
+2026-12-27T12:17:57.2769880Z         
+2026-12-27T12:17:57.2770094Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2770479Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.253-6b3101dd1f4d08.77108556/
+2026-12-27T12:17:57.2770836Z         run time: 0.091626882553101
+2026-12-27T12:17:57.2771039Z         exit status: 1
+2026-12-27T12:17:57.2771234Z         
+2026-12-27T12:17:57.2771430Z         Output does not exactly match expected string:
+2026-12-27T12:17:57.2771902Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:57.2772365Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:57.2772658Z         
+2026-12-27T12:17:57.2772823Z         --- Expected
+2026-12-27T12:17:57.2773018Z         +++ Actual
+2026-12-27T12:17:57.2773194Z         @@ @@
+2026-12-27T12:17:57.2773430Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:17:57.2773780Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:17:57.2774118Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2774389Z          (Exception)
+2026-12-27T12:17:57.2774491Z 
+2026-12-27T12:17:57.2774796Z 010 Scenario: Core checksums verify with format parameter # vendor/wp-cli/checksum-command/features/checksum-core.feature:270
+2026-12-27T12:17:57.2775458Z       Then STDOUT should be a table containing rows:      # vendor/wp-cli/checksum-command/features/checksum-core.feature:279
+2026-12-27T12:17:57.2775865Z         --- Expected
+2026-12-27T12:17:57.2776026Z         +++ Actual
+2026-12-27T12:17:57.2776207Z         @@ @@
+2026-12-27T12:17:57.2776382Z         -file	message
+2026-12-27T12:17:57.2776777Z         -wp-includes/functions.php	File doesn't verify against checksum
+2026-12-27T12:17:57.2777121Z         -wp-includes/test.log	File should not exist
+2026-12-27T12:17:57.2777406Z          (Exception)
+2026-12-27T12:17:57.2777512Z 
+2026-12-27T12:17:57.2777871Z 011 Scenario: Verify core checksums with excluded files containing spaces # vendor/wp-cli/checksum-command/features/checksum-core.feature:322
+2026-12-27T12:17:57.2778558Z       Then STDERR should be empty                                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:332
+2026-12-27T12:17:57.2779091Z         $ wp core verify-checksums --exclude='readme.html, wp-includes/some-filename.php'
+2026-12-27T12:17:57.2779407Z         
+2026-12-27T12:17:57.2779596Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:17:57.2779953Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.322-6b3101de9c2215.71407364/
+2026-12-27T12:17:57.2780278Z         run time: 0.092117071151733
+2026-12-27T12:17:57.2780511Z         exit status: 1 (Exception)
+2026-12-27T12:17:57.2780647Z 
+2026-12-27T12:17:57.2781010Z 012 Scenario: Ensure a plugin cannot filter itself out of the checks # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:139
+2026-12-27T12:17:57.2782015Z       Then STDOUT should contain:                                    # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170
+2026-12-27T12:17:57.2782602Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:57.2782893Z         
+2026-12-27T12:17:57.2783135Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:57.2783584Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.139-6b3101e8db6bf1.38419933/
+2026-12-27T12:17:57.2783977Z         run time: 0.21849179267883
+2026-12-27T12:17:57.2784192Z         exit status: 1
+2026-12-27T12:17:57.2784381Z         
+2026-12-27T12:17:57.2784585Z         Output does not contain expected string:
+2026-12-27T12:17:57.2784960Z         "plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:17:57.2785299Z         
+2026-12-27T12:17:57.2785476Z         --- Expected
+2026-12-27T12:17:57.2785662Z         +++ Actual
+2026-12-27T12:17:57.2785834Z         @@ @@
+2026-12-27T12:17:57.2786129Z         -"plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:17:57.2786525Z          (Exception)
+2026-12-27T12:17:57.2786634Z 
+2026-12-27T12:17:57.2787004Z 013 Scenario: Verifies plugin directory when main file is missing # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:224
+2026-12-27T12:17:57.2787688Z       Then STDOUT should contain:                                 # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:249
+2026-12-27T12:17:57.2788192Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:57.2788465Z         
+2026-12-27T12:17:57.2788919Z         Warning: Could not determine the version of plugin duplicate-post from its files. Assuming the current stable version (4.7) from WordPress.org.
+2026-12-27T12:17:57.2789517Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:57.2790087Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.224-6b3101ecd16195.40864972/
+2026-12-27T12:17:57.2790484Z         run time: 0.23798799514771
+2026-12-27T12:17:57.2790710Z         exit status: 1
+2026-12-27T12:17:57.2790881Z         
+2026-12-27T12:17:57.2791083Z         Output does not contain expected string:
+2026-12-27T12:17:57.2791331Z         "plugin_name":"duplicate-post"
+2026-12-27T12:17:57.2791565Z         
+2026-12-27T12:17:57.2791977Z         --- Expected
+2026-12-27T12:17:57.2792248Z         +++ Actual
+2026-12-27T12:17:57.2792501Z         @@ @@
+2026-12-27T12:17:57.2792685Z         -"plugin_name":"duplicate-post"
+2026-12-27T12:17:57.2792899Z          (Exception)
+2026-12-27T12:17:57.2793001Z 
+2026-12-27T12:17:57.2794996Z 014 Scenario: Modified must-use plugin doesn't verify # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:297
+2026-12-27T12:17:57.2795780Z       Then STDOUT should contain:                     # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:309
+2026-12-27T12:17:57.2796263Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:17:57.2796526Z         
+2026-12-27T12:17:57.2796768Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:57.2797219Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.297-6b3101f14a4b46.49390516/
+2026-12-27T12:17:57.2797580Z         run time: 0.216304063797
+2026-12-27T12:17:57.2797791Z         exit status: 1
+2026-12-27T12:17:57.2797982Z         
+2026-12-27T12:17:57.2798183Z         Output does not contain expected string:
+2026-12-27T12:17:57.2798610Z         "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:17:57.2799000Z         
+2026-12-27T12:17:57.2799172Z         --- Expected
+2026-12-27T12:17:57.2799360Z         +++ Actual
+2026-12-27T12:17:57.2799544Z         @@ @@
+2026-12-27T12:17:57.2799883Z         -"plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:17:57.2800427Z          (Exception)
+2026-12-27T12:17:57.2800561Z 
+2026-12-27T12:17:57.2800937Z 015 Scenario: Single-file must-use plugin without checksums shows warning # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:315
+2026-12-27T12:17:57.2801856Z       When I run `wp plugin verify-checksums --all 2>&1`                  # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:326
+2026-12-27T12:17:57.2802399Z         $ wp plugin verify-checksums --all 2>&1
+2026-12-27T12:17:57.2802703Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:17:57.2802970Z         
+2026-12-27T12:17:57.2803295Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.315-6b3101f29d2792.69104649/
+2026-12-27T12:17:57.2803646Z         run time: 0.36144208908081
+2026-12-27T12:17:57.2803855Z         exit status: 1
+2026-12-27T12:17:57.2804025Z         
+2026-12-27T12:17:57.2804500Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:17:57.2804954Z 
+2026-12-27T12:17:57.2805036Z 29 scenarios (14 passed, 15 failed)
+2026-12-27T12:17:57.2805278Z 260 steps (180 passed, 15 failed, 65 skipped)
+2026-12-27T12:17:57.2805525Z 0m39.62s (14.86Mb)
+2026-12-27T12:17:57.4558099Z Not running 1 of 30 scenarios:
+2026-12-27T12:17:57.4558430Z   Not part of this configuration:
+2026-12-27T12:17:57.4558883Z     @less-than-wp-6.9, as WordPress trunk is used: vendor/wp-cli/checksum-command/features/checksum-plugin.feature:215
+2026-12-27T12:18:11.0565505Z .F---...F-----...F--------.F-------...F--.......F------------..F--.... 70
+2026-12-27T12:18:18.2108333Z F--....F-....F----------------....F--.......F...........F--.......F-.. 140
+2026-12-27T12:18:18.5751908Z F--
+2026-12-27T12:18:18.5752198Z 
+2026-12-27T12:18:18.5754104Z --- Failed steps:
+2026-12-27T12:18:18.5754690Z 
+2026-12-27T12:18:18.5755129Z 001 Scenario: Verify core checksums # vendor/wp-cli/checksum-command/features/checksum-core.feature:4
+2026-12-27T12:18:18.5756007Z       When I run `wp core update`   # vendor/wp-cli/checksum-command/features/checksum-core.feature:7
+2026-12-27T12:18:18.5756613Z         $ wp core update
+2026-12-27T12:18:18.5756978Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:18:18.5757646Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:18:18.5758213Z         Unpacking the update...
+2026-12-27T12:18:18.5758522Z         Cleaning up files...
+2026-12-27T12:18:18.5758835Z         No old files were removed.
+2026-12-27T12:18:18.5759126Z         Success: WordPress updated successfully.
+2026-12-27T12:18:18.5759365Z         
+2026-12-27T12:18:18.5760025Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:18:18.5760630Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.4-6b3101f5d0c004.99739395/
+2026-12-27T12:18:18.5760982Z         run time: 3.3407828807831
+2026-12-27T12:18:18.5761190Z         exit status: 0
+2026-12-27T12:18:18.5761371Z         
+2026-12-27T12:18:18.5762429Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:18:18.5763115Z 
+2026-12-27T12:18:18.5763375Z 002 Scenario: Core checksums don't verify # vendor/wp-cli/checksum-command/features/checksum-core.feature:16
+2026-12-27T12:18:18.5763884Z       Then STDERR should be:              # vendor/wp-cli/checksum-command/features/checksum-core.feature:21
+2026-12-27T12:18:18.5764237Z         $ wp core verify-checksums
+2026-12-27T12:18:18.5764444Z         
+2026-12-27T12:18:18.5764651Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5765023Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.16-6b3101fac31782.75642115/
+2026-12-27T12:18:18.5765542Z         run time: 0.095499038696289
+2026-12-27T12:18:18.5765753Z         exit status: 1
+2026-12-27T12:18:18.5765939Z         
+2026-12-27T12:18:18.5766129Z         Output does not exactly match expected string:
+2026-12-27T12:18:18.5766429Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:18:18.5766772Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:18:18.5767046Z         
+2026-12-27T12:18:18.5767214Z         --- Expected
+2026-12-27T12:18:18.5767396Z         +++ Actual
+2026-12-27T12:18:18.5767560Z         @@ @@
+2026-12-27T12:18:18.5767795Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:18:18.5768131Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:18:18.5768450Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5768709Z          (Exception)
+2026-12-27T12:18:18.5768822Z 
+2026-12-27T12:18:18.5769136Z 003 Scenario: Core checksums don't verify because wp-cli.yml is present # vendor/wp-cli/checksum-command/features/checksum-core.feature:38
+2026-12-27T12:18:18.5769748Z       Then STDERR should be:                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:47
+2026-12-27T12:18:18.5770125Z         $ wp core verify-checksums
+2026-12-27T12:18:18.5770325Z         
+2026-12-27T12:18:18.5770532Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5770909Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.38-6b3101fb8b51e9.39550550/
+2026-12-27T12:18:18.5771262Z         run time: 0.092902183532715
+2026-12-27T12:18:18.5771467Z         exit status: 1
+2026-12-27T12:18:18.5771640Z         
+2026-12-27T12:18:18.5771983Z         Output does not exactly match expected string:
+2026-12-27T12:18:18.5772262Z         Warning: File should not exist: wp-cli.yml
+2026-12-27T12:18:18.5772502Z         
+2026-12-27T12:18:18.5772659Z         --- Expected
+2026-12-27T12:18:18.5772838Z         +++ Actual
+2026-12-27T12:18:18.5773002Z         @@ @@
+2026-12-27T12:18:18.5773193Z         -Warning: File should not exist: wp-cli.yml
+2026-12-27T12:18:18.5773463Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5773713Z          (Exception)
+2026-12-27T12:18:18.5773811Z 
+2026-12-27T12:18:18.5774103Z 004 Scenario: Verify core checksums with extra files # vendor/wp-cli/checksum-command/features/checksum-core.feature:107
+2026-12-27T12:18:18.5774669Z       When I run `wp core update`                    # vendor/wp-cli/checksum-command/features/checksum-core.feature:110
+2026-12-27T12:18:18.5775024Z         $ wp core update
+2026-12-27T12:18:18.5775237Z         Updating to version 7.3-alpha-66136 (en_US)...
+2026-12-27T12:18:18.5775616Z         Downloading update from https://wordpress.org/nightly-builds/wordpress-latest.zip...
+2026-12-27T12:18:18.5776101Z         Unpacking the update...
+2026-12-27T12:18:18.5776325Z         Cleaning up files...
+2026-12-27T12:18:18.5776540Z         No old files were removed.
+2026-12-27T12:18:18.5776776Z         Success: WordPress updated successfully.
+2026-12-27T12:18:18.5777011Z         
+2026-12-27T12:18:18.5777426Z         Warning: Could not retrieve WordPress core checksums; skipping checksum-based cleanup. Files listed in $_old_files were still cleaned up.
+2026-12-27T12:18:18.5778024Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.107-6b3101fc502237.68132456/
+2026-12-27T12:18:18.5778363Z         run time: 3.0598440170288
+2026-12-27T12:18:18.5778564Z         exit status: 0
+2026-12-27T12:18:18.5778743Z         
+2026-12-27T12:18:18.5779270Z         The command unexpectedly produced STDERR output. If you expect a non-zero exit status or STDERR output, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:18:18.5779758Z 
+2026-12-27T12:18:18.5780159Z 005 Scenario: Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root # vendor/wp-cli/checksum-command/features/checksum-core.feature:130
+2026-12-27T12:18:18.5781033Z       Then STDERR should be:                                                                            # vendor/wp-cli/checksum-command/features/checksum-core.feature:139
+2026-12-27T12:18:18.5781644Z         $ wp core verify-checksums
+2026-12-27T12:18:18.5782065Z         
+2026-12-27T12:18:18.5782367Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5782932Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.130-6b31020012d466.77180082/
+2026-12-27T12:18:18.5783609Z         run time: 0.095234155654907
+2026-12-27T12:18:18.5783816Z         exit status: 1
+2026-12-27T12:18:18.5783980Z         
+2026-12-27T12:18:18.5784172Z         Output does not exactly match expected string:
+2026-12-27T12:18:18.5784449Z         Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:18:18.5784689Z         
+2026-12-27T12:18:18.5784859Z         --- Expected
+2026-12-27T12:18:18.5785035Z         +++ Actual
+2026-12-27T12:18:18.5785208Z         @@ @@
+2026-12-27T12:18:18.5785413Z         -Warning: File should not exist: wp-extra-file.php
+2026-12-27T12:18:18.5785716Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5785959Z          (Exception)
+2026-12-27T12:18:18.5786058Z 
+2026-12-27T12:18:18.5786488Z 006 Scenario: Verify core checksums when extra files are included in WordPress root and --include-root is passed # vendor/wp-cli/checksum-command/features/checksum-core.feature:149
+2026-12-27T12:18:18.5787253Z       Then STDERR should contain:                                                                                # vendor/wp-cli/checksum-command/features/checksum-core.feature:177
+2026-12-27T12:18:18.5787714Z         $ wp core verify-checksums --include-root
+2026-12-27T12:18:18.5787944Z         
+2026-12-27T12:18:18.5788137Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5788501Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.149-6b310200ce4311.70180742/
+2026-12-27T12:18:18.5788835Z         run time: 0.091561079025269
+2026-12-27T12:18:18.5789032Z         exit status: 1
+2026-12-27T12:18:18.5789198Z         
+2026-12-27T12:18:18.5789381Z         Output does not contain expected string:
+2026-12-27T12:18:18.5789698Z         Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:18:18.5789969Z         
+2026-12-27T12:18:18.5790131Z         --- Expected
+2026-12-27T12:18:18.5790299Z         +++ Actual
+2026-12-27T12:18:18.5790464Z         @@ @@
+2026-12-27T12:18:18.5790696Z         -Warning: File should not exist: unknown-folder/unknown-file.php
+2026-12-27T12:18:18.5791009Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5791253Z          (Exception)
+2026-12-27T12:18:18.5791350Z 
+2026-12-27T12:18:18.5791959Z 007 Scenario: Verify core checksums with a plugin that has wp-admin # vendor/wp-cli/checksum-command/features/checksum-core.feature:222
+2026-12-27T12:18:18.5792616Z       When I run `wp core verify-checksums`                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:229
+2026-12-27T12:18:18.5793022Z         $ wp core verify-checksums
+2026-12-27T12:18:18.5793225Z         
+2026-12-27T12:18:18.5793429Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5793785Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.222-6b31020193d2b9.78477161/
+2026-12-27T12:18:18.5794115Z         run time: 0.092855930328369
+2026-12-27T12:18:18.5794311Z         exit status: 1
+2026-12-27T12:18:18.5794504Z         
+2026-12-27T12:18:18.5795015Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:18:18.5795631Z 
+2026-12-27T12:18:18.5795951Z 008 Scenario: Verify core checksums with excluded files # vendor/wp-cli/checksum-command/features/checksum-core.feature:236
+2026-12-27T12:18:18.5796573Z       Then STDERR should be empty                       # vendor/wp-cli/checksum-command/features/checksum-core.feature:246
+2026-12-27T12:18:18.5797182Z         $ wp core verify-checksums --exclude='readme.html,wp-includes/some-filename.php'
+2026-12-27T12:18:18.5797507Z         
+2026-12-27T12:18:18.5797704Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5798055Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.236-6b3102026102b0.23611728/
+2026-12-27T12:18:18.5798404Z         run time: 0.092902898788452
+2026-12-27T12:18:18.5798690Z         exit status: 1 (Exception)
+2026-12-27T12:18:18.5798858Z 
+2026-12-27T12:18:18.5799170Z 009 Scenario: Verify core checksums with missing excluded file # vendor/wp-cli/checksum-command/features/checksum-core.feature:253
+2026-12-27T12:18:18.5799753Z       Then STDERR should be:                                   # vendor/wp-cli/checksum-command/features/checksum-core.feature:263
+2026-12-27T12:18:18.5800198Z         $ wp core verify-checksums --exclude='wp-includes/some-filename.php'
+2026-12-27T12:18:18.5800494Z         
+2026-12-27T12:18:18.5800675Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5801039Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.253-6b3102032a5a39.80996845/
+2026-12-27T12:18:18.5801385Z         run time: 0.093832015991211
+2026-12-27T12:18:18.5801581Z         exit status: 1
+2026-12-27T12:18:18.5801925Z         
+2026-12-27T12:18:18.5802111Z         Output does not exactly match expected string:
+2026-12-27T12:18:18.5802412Z         Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:18:18.5802750Z         Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:18:18.5803018Z         
+2026-12-27T12:18:18.5803179Z         --- Expected
+2026-12-27T12:18:18.5803348Z         +++ Actual
+2026-12-27T12:18:18.5803507Z         @@ @@
+2026-12-27T12:18:18.5803739Z         -Warning: File doesn't verify against checksum: readme.html
+2026-12-27T12:18:18.5804072Z         -Error: WordPress installation doesn't verify against checksums.
+2026-12-27T12:18:18.5804391Z         +Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5804631Z          (Exception)
+2026-12-27T12:18:18.5804735Z 
+2026-12-27T12:18:18.5805018Z 010 Scenario: Core checksums verify with format parameter # vendor/wp-cli/checksum-command/features/checksum-core.feature:270
+2026-12-27T12:18:18.5805626Z       Then STDOUT should be a table containing rows:      # vendor/wp-cli/checksum-command/features/checksum-core.feature:279
+2026-12-27T12:18:18.5806013Z         --- Expected
+2026-12-27T12:18:18.5806182Z         +++ Actual
+2026-12-27T12:18:18.5806355Z         @@ @@
+2026-12-27T12:18:18.5806519Z         -file	message
+2026-12-27T12:18:18.5806796Z         -wp-includes/functions.php	File doesn't verify against checksum
+2026-12-27T12:18:18.5807108Z         -wp-includes/test.log	File should not exist
+2026-12-27T12:18:18.5807471Z          (Exception)
+2026-12-27T12:18:18.5807570Z 
+2026-12-27T12:18:18.5807902Z 011 Scenario: Verify core checksums with excluded files containing spaces # vendor/wp-cli/checksum-command/features/checksum-core.feature:322
+2026-12-27T12:18:18.5808544Z       Then STDERR should be empty                                         # vendor/wp-cli/checksum-command/features/checksum-core.feature:332
+2026-12-27T12:18:18.5809033Z         $ wp core verify-checksums --exclude='readme.html, wp-includes/some-filename.php'
+2026-12-27T12:18:18.5809341Z         
+2026-12-27T12:18:18.5809534Z         Error: Couldn't get checksums from WordPress.org.
+2026-12-27T12:18:18.5809879Z         cwd: /tmp/wp-cli-test-run-checksum-core.feature.322-6b310204acbce8.73778462/
+2026-12-27T12:18:18.5810200Z         run time: 0.092487096786499
+2026-12-27T12:18:18.5810414Z         exit status: 1 (Exception)
+2026-12-27T12:18:18.5810544Z 
+2026-12-27T12:18:18.5810868Z 012 Scenario: Ensure a plugin cannot filter itself out of the checks # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:139
+2026-12-27T12:18:18.5811497Z       Then STDOUT should contain:                                    # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170
+2026-12-27T12:18:18.5812314Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:18:18.5812556Z         
+2026-12-27T12:18:18.5812786Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:18:18.5813177Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.139-6b31020573a212.17278015/
+2026-12-27T12:18:18.5813522Z         run time: 0.52437114715576
+2026-12-27T12:18:18.5813722Z         exit status: 1
+2026-12-27T12:18:18.5813888Z         
+2026-12-27T12:18:18.5814082Z         Output does not contain expected string:
+2026-12-27T12:18:18.5814434Z         "plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:18:18.5814760Z         
+2026-12-27T12:18:18.5814918Z         --- Expected
+2026-12-27T12:18:18.5815097Z         +++ Actual
+2026-12-27T12:18:18.5815295Z         @@ @@
+2026-12-27T12:18:18.5815575Z         -"plugin_name":"debug-bar","file":"debug-bar.php","message":"Checksum does not match"
+2026-12-27T12:18:18.5815921Z          (Exception)
+2026-12-27T12:18:18.5816030Z 
+2026-12-27T12:18:18.5816366Z 013 Scenario: Verifies plugin directory when main file is missing # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:224
+2026-12-27T12:18:18.5817039Z       Then STDOUT should contain:                                 # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:249
+2026-12-27T12:18:18.5817484Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:18:18.5817739Z         
+2026-12-27T12:18:18.5818191Z         Warning: Could not determine the version of plugin duplicate-post from its files. Assuming the current stable version (4.7) from WordPress.org.
+2026-12-27T12:18:18.5818758Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:18:18.5819181Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.224-6b310206e5c9f6.96833451/
+2026-12-27T12:18:18.5819550Z         run time: 0.22668814659119
+2026-12-27T12:18:18.5819771Z         exit status: 1
+2026-12-27T12:18:18.5819954Z         
+2026-12-27T12:18:18.5820156Z         Output does not contain expected string:
+2026-12-27T12:18:18.5820425Z         "plugin_name":"duplicate-post"
+2026-12-27T12:18:18.5820658Z         
+2026-12-27T12:18:18.5820808Z         --- Expected
+2026-12-27T12:18:18.5820997Z         +++ Actual
+2026-12-27T12:18:18.5821188Z         @@ @@
+2026-12-27T12:18:18.5821365Z         -"plugin_name":"duplicate-post"
+2026-12-27T12:18:18.5821598Z          (Exception)
+2026-12-27T12:18:18.5821873Z 
+2026-12-27T12:18:18.5822246Z 014 Scenario: Modified must-use plugin doesn't verify # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:297
+2026-12-27T12:18:18.5822897Z       Then STDOUT should contain:                     # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:309
+2026-12-27T12:18:18.5823485Z         $ wp plugin verify-checksums --all --format=json
+2026-12-27T12:18:18.5823881Z         
+2026-12-27T12:18:18.5824127Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:18:18.5824552Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.297-6b3102086f5765.13319613/
+2026-12-27T12:18:18.5824924Z         run time: 0.21483302116394
+2026-12-27T12:18:18.5825128Z         exit status: 1
+2026-12-27T12:18:18.5825315Z         
+2026-12-27T12:18:18.5825496Z         Output does not contain expected string:
+2026-12-27T12:18:18.5825916Z         "plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:18:18.5826287Z         
+2026-12-27T12:18:18.5826446Z         --- Expected
+2026-12-27T12:18:18.5826634Z         +++ Actual
+2026-12-27T12:18:18.5826814Z         @@ @@
+2026-12-27T12:18:18.5827266Z         -"plugin_name":"duplicate-post","file":"duplicate-post.php","message":"Checksum does not match"
+2026-12-27T12:18:18.5827662Z          (Exception)
+2026-12-27T12:18:18.5827797Z 
+2026-12-27T12:18:18.5828166Z 015 Scenario: Single-file must-use plugin without checksums shows warning # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:315
+2026-12-27T12:18:18.5829064Z       When I run `wp plugin verify-checksums --all 2>&1`                  # vendor/wp-cli/checksum-command/features/checksum-plugin.feature:326
+2026-12-27T12:18:18.5829564Z         $ wp plugin verify-checksums --all 2>&1
+2026-12-27T12:18:18.5829899Z         Error: Couldn't get hello.php checksum from WordPress.org.
+2026-12-27T12:18:18.5830161Z         
+2026-12-27T12:18:18.5830444Z         cwd: /tmp/wp-cli-test-run-checksum-plugin.feature.315-6b310209c27610.20379097/
+2026-12-27T12:18:18.5830828Z         run time: 0.361172914505
+2026-12-27T12:18:18.5831022Z         exit status: 1
+2026-12-27T12:18:18.5831204Z         
+2026-12-27T12:18:18.5831873Z         The command unexpectedly exited with status 1. If you expect a non-zero exit status, use `When I try [...]`. Else, this may be a bug in your code or test. (RuntimeException)
+2026-12-27T12:18:18.5832371Z 
+2026-12-27T12:18:18.5832473Z 15 scenarios (15 failed)
+2026-12-27T12:18:18.5832712Z 143 steps (63 passed, 15 failed, 65 skipped)
+2026-12-27T12:18:18.5832954Z 0m20.91s (14.77Mb)
+2026-12-27T12:18:18.5900996Z Packages with failed tests: :wp-cli/checksum-command
+2026-12-27T12:18:18.5909143Z Script run-test-suite handling the test event returned with error code 1
+2026-12-27T12:18:18.6017592Z ##[error]Process completed with exit code 1.
+2026-12-27T12:18:18.6072972Z ##[group]Run python3 -I - "${BUILD_REPORTS}" "${BASELINE_REPORTS}" <<'PY'
+2026-12-27T12:18:18.6073668Z [36;1mpython3 -I - "${BUILD_REPORTS}" "${BASELINE_REPORTS}" <<'PY'[0m
+2026-12-27T12:18:18.6074111Z [36;1mimport glob, os, sys[0m
+2026-12-27T12:18:18.6074459Z [36;1mimport xml.etree.ElementTree as ET[0m
+2026-12-27T12:18:18.6074813Z [36;1m[0m
+2026-12-27T12:18:18.6075062Z [36;1mFAILED = ('failed', 'undefined')[0m
+2026-12-27T12:18:18.6075399Z [36;1m[0m
+2026-12-27T12:18:18.6075630Z [36;1mdef load(path):[0m
+2026-12-27T12:18:18.6075932Z [36;1m    scenarios = {}[0m
+2026-12-27T12:18:18.6076344Z [36;1m    for case in ET.parse(path).getroot().iter('testcase'):[0m
+2026-12-27T12:18:18.6076829Z [36;1m        key = '%s:%s' % (case.get('file'), case.get('line'))[0m
+2026-12-27T12:18:18.6077386Z [36;1m        failed = case.get('status') in FAILED or case.find('failure') is not None[0m
+2026-12-27T12:18:18.6078197Z [36;1m        scenarios[(key, case.get('name') or '')] = {'failed': failed, 'passed': case.get('status') == 'passed' and not failed}[0m
+2026-12-27T12:18:18.6078824Z [36;1m    return scenarios[0m
+2026-12-27T12:18:18.6079118Z [36;1m[0m
+2026-12-27T12:18:18.6079357Z [36;1mdef read_run(directory):[0m
+2026-12-27T12:18:18.6079681Z [36;1m    scenarios, rerun = {}, {}[0m
+2026-12-27T12:18:18.6080149Z [36;1m    for path in sorted(glob.glob(os.path.join(directory, '*.xml'))):[0m
+2026-12-27T12:18:18.6080637Z [36;1m        scenarios.update(load(path))[0m
+2026-12-27T12:18:18.6081259Z [36;1m    for path in sorted(glob.glob(os.path.join(directory, 'rerun', '*.xml'))):[0m
+2026-12-27T12:18:18.6081906Z [36;1m        rerun.update(load(path))[0m
+2026-12-27T12:18:18.6082395Z [36;1m    # The rerun has the final say: failing and then passing is flaky, not failing.[0m
+2026-12-27T12:18:18.6083151Z [36;1m    flaky = sorted(key for key in rerun if scenarios.get(key, {}).get('failed') and rerun[key]['passed'])[0m
+2026-12-27T12:18:18.6083753Z [36;1m    scenarios.update(rerun)[0m
+2026-12-27T12:18:18.6084095Z [36;1m    return scenarios, flaky[0m
+2026-12-27T12:18:18.6084392Z [36;1m[0m
+2026-12-27T12:18:18.6084635Z [36;1mdef failing(scenarios):[0m
+2026-12-27T12:18:18.6085106Z [36;1m    return {key for key, scenario in scenarios.items() if scenario['failed']}[0m
+2026-12-27T12:18:18.6085574Z [36;1m[0m
+2026-12-27T12:18:18.6085839Z [36;1mdef annotate(level, title, message):[0m
+2026-12-27T12:18:18.6086348Z [36;1m    message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')[0m
+2026-12-27T12:18:18.6086916Z [36;1m    print('::%s title=%s::%s' % (level, title, message))[0m
+2026-12-27T12:18:18.6087490Z [36;1m[0m
+2026-12-27T12:18:18.6087726Z [36;1mdef stop(message):[0m
+2026-12-27T12:18:18.6088097Z [36;1m    annotate('error', 'No usable results', message)[0m
+2026-12-27T12:18:18.6088482Z [36;1m    sys.exit(1)[0m
+2026-12-27T12:18:18.6088748Z [36;1m[0m
+2026-12-27T12:18:18.6089004Z [36;1mdef report(level, title, keys):[0m
+2026-12-27T12:18:18.6089591Z [36;1m    # One annotation for all of them, as GitHub only shows the first ten of each step.[0m
+2026-12-27T12:18:18.6090106Z [36;1m    if keys:[0m
+2026-12-27T12:18:18.6090563Z [36;1m        annotate(level, title, '\n'.join('%s (%s)' % (name, location) for location, name in keys))[0m
+2026-12-27T12:18:18.6091285Z [36;1m        lines.extend(['### %s: %d' % (title, len(keys)), '', '| Scenario | Location |', '| --- | --- |'])[0m
+2026-12-27T12:18:18.6092172Z [36;1m        lines.extend('| %s | `%s` |' % (name.replace('|', '\\|'), location) for location, name in keys)[0m
+2026-12-27T12:18:18.6092730Z [36;1m        lines.append('')[0m
+2026-12-27T12:18:18.6093050Z [36;1m[0m
+2026-12-27T12:18:18.6093367Z [36;1mhas_baseline = os.environ['HAS_BASELINE'] == 'true'[0m
+2026-12-27T12:18:18.6093798Z [36;1mbuild, flaky = read_run(sys.argv[1])[0m
+2026-12-27T12:18:18.6094266Z [36;1mbaseline = read_run(sys.argv[2])[0] if has_baseline else {}[0m
+2026-12-27T12:18:18.6094681Z [36;1m[0m
+2026-12-27T12:18:18.6095097Z [36;1mif not build:[0m
+2026-12-27T12:18:18.6095746Z [36;1m    stop('The test run produced no results. It may have timed out, in which case its log ends with the last scenarios that finished.')[0m
+2026-12-27T12:18:18.6096562Z [36;1mif not any(scenario['passed'] for scenario in build.values()):[0m
+2026-12-27T12:18:18.6097191Z [36;1m    stop('Not a single scenario passed, which points to a broken test environment.')[0m
+2026-12-27T12:18:18.6097695Z [36;1m[0m
+2026-12-27T12:18:18.6097943Z [36;1mfailed = failing(build)[0m
+2026-12-27T12:18:18.6098356Z [36;1mif os.environ['TESTS_OUTCOME'] == 'failure' and not failed:[0m
+2026-12-27T12:18:18.6098942Z [36;1m    stop('The test run failed, but its results contain no failing scenario.')[0m
+2026-12-27T12:18:18.6099481Z [36;1mif failed and has_baseline and not baseline:[0m
+2026-12-27T12:18:18.6100146Z [36;1m    stop('%d scenario(s) failed, but the baseline run produced no results to compare them against.' % len(failed))[0m
+2026-12-27T12:18:18.6100761Z [36;1m[0m
+2026-12-27T12:18:18.6101051Z [36;1mbroken = sorted(failed - failing(baseline))[0m
+2026-12-27T12:18:18.6101473Z [36;1mknown = sorted(failed & failing(baseline))[0m
+2026-12-27T12:18:18.6101990Z [36;1m[0m
+2026-12-27T12:18:18.6102229Z [36;1mlines = [][0m
+2026-12-27T12:18:18.6102732Z [36;1mreport('error', 'Fails only with this build' if has_baseline else 'Failing scenarios', broken)[0m
+2026-12-27T12:18:18.6103386Z [36;1mreport('warning', 'Also fails against the baseline', known)[0m
+2026-12-27T12:18:18.6103914Z [36;1mreport('warning', 'Flaky (passed on the rerun)', flaky)[0m
+2026-12-27T12:18:18.6104333Z [36;1mif not lines:[0m
+2026-12-27T12:18:18.6104658Z [36;1m    lines.append('### All scenarios passed')[0m
+2026-12-27T12:18:18.6105020Z [36;1m[0m
+2026-12-27T12:18:18.6105268Z [36;1msummary = '\n'.join(lines) + '\n'[0m
+2026-12-27T12:18:18.6105607Z [36;1mprint(summary)[0m
+2026-12-27T12:18:18.6105996Z [36;1mwith open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:[0m
+2026-12-27T12:18:18.6106436Z [36;1m    handle.write(summary)[0m
+2026-12-27T12:18:18.6106743Z [36;1m[0m
+2026-12-27T12:18:18.6106988Z [36;1msys.exit(1 if broken else 0)[0m
+2026-12-27T12:18:18.6107299Z [36;1mPY[0m
+2026-12-27T12:18:18.6156994Z shell: /usr/bin/bash -e {0}
+2026-12-27T12:18:18.6157297Z env:
+2026-12-27T12:18:18.6162729Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-27T12:18:18.6168344Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-27T12:18:18.6168648Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-27T12:18:18.6168955Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-27T12:18:18.6169280Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-27T12:18:18.6169601Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-27T12:18:18.6169923Z   WP_CLI_TEST_DBPASS: password1
+2026-12-27T12:18:18.6170233Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-27T12:18:18.6170543Z   MYSQL_HOST: 127.0.0.1
+2026-12-27T12:18:18.6170816Z   MYSQL_TCP_PORT: 3306
+2026-12-27T12:18:18.6171096Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-27T12:18:18.6171399Z   COMPOSER_NO_INTERACTION: 1
+2026-12-27T12:18:18.6171839Z   COMPOSER_NO_AUDIT: 1
+2026-12-27T12:18:18.6172110Z   TESTS_OUTCOME: failure
+2026-12-27T12:18:18.6172385Z   HAS_BASELINE: true
+2026-12-27T12:18:18.6172709Z   BUILD_REPORTS: /home/runner/work/_temp/junit/build
+2026-12-27T12:18:18.6173164Z   BASELINE_REPORTS: /home/runner/work/_temp/junit/baseline
+2026-12-27T12:18:18.6173577Z ##[endgroup]
+2026-12-27T12:18:18.6486588Z ##[warning]Verify core checksums (vendor/wp-cli/checksum-command/features/checksum-core.feature:11)
+Verify core checksums with extra files (vendor/wp-cli/checksum-command/features/checksum-core.feature:128)
+Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root (vendor/wp-cli/checksum-command/features/checksum-core.feature:147)
+Verify core checksums when extra files are included in WordPress root and --include-root is passed (vendor/wp-cli/checksum-command/features/checksum-core.feature:220)
+Verify core checksums with a plugin that has wp-admin (vendor/wp-cli/checksum-command/features/checksum-core.feature:234)
+Verify core checksums with excluded files (vendor/wp-cli/checksum-command/features/checksum-core.feature:251)
+Verify core checksums with missing excluded file (vendor/wp-cli/checksum-command/features/checksum-core.feature:268)
+Core checksums verify with format parameter (vendor/wp-cli/checksum-command/features/checksum-core.feature:320)
+Verify core checksums with excluded files containing spaces (vendor/wp-cli/checksum-command/features/checksum-core.feature:337)
+Core checksums don't verify (vendor/wp-cli/checksum-command/features/checksum-core.feature:36)
+Core checksums don't verify because wp-cli.yml is present (vendor/wp-cli/checksum-command/features/checksum-core.feature:66)
+Ensure a plugin cannot filter itself out of the checks (vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170)
+Verifies plugin directory when main file is missing (vendor/wp-cli/checksum-command/features/checksum-plugin.feature:257)
+Modified must-use plugin doesn't verify (vendor/wp-cli/checksum-command/features/checksum-plugin.feature:313)
+Single-file must-use plugin without checksums shows warning (vendor/wp-cli/checksum-command/features/checksum-plugin.feature:331)
+2026-12-27T12:18:18.6495439Z ### Also fails against the baseline: 15
+2026-12-27T12:18:18.6495608Z 
+2026-12-27T12:18:18.6495697Z | Scenario | Location |
+2026-12-27T12:18:18.6495893Z | --- | --- |
+2026-12-27T12:18:18.6496246Z | Verify core checksums | `vendor/wp-cli/checksum-command/features/checksum-core.feature:11` |
+2026-12-27T12:18:18.6496981Z | Verify core checksums with extra files | `vendor/wp-cli/checksum-command/features/checksum-core.feature:128` |
+2026-12-27T12:18:18.6498070Z | Verify core checksums when extra files prefixed with 'wp-' are included in WordPress root | `vendor/wp-cli/checksum-command/features/checksum-core.feature:147` |
+2026-12-27T12:18:18.6498907Z | Verify core checksums when extra files are included in WordPress root and --include-root is passed | `vendor/wp-cli/checksum-command/features/checksum-core.feature:220` |
+2026-12-27T12:18:18.6499651Z | Verify core checksums with a plugin that has wp-admin | `vendor/wp-cli/checksum-command/features/checksum-core.feature:234` |
+2026-12-27T12:18:18.6500503Z | Verify core checksums with excluded files | `vendor/wp-cli/checksum-command/features/checksum-core.feature:251` |
+2026-12-27T12:18:18.6501100Z | Verify core checksums with missing excluded file | `vendor/wp-cli/checksum-command/features/checksum-core.feature:268` |
+2026-12-27T12:18:18.6501852Z | Core checksums verify with format parameter | `vendor/wp-cli/checksum-command/features/checksum-core.feature:320` |
+2026-12-27T12:18:18.6502504Z | Verify core checksums with excluded files containing spaces | `vendor/wp-cli/checksum-command/features/checksum-core.feature:337` |
+2026-12-27T12:18:18.6503113Z | Core checksums don't verify | `vendor/wp-cli/checksum-command/features/checksum-core.feature:36` |
+2026-12-27T12:18:18.6503692Z | Core checksums don't verify because wp-cli.yml is present | `vendor/wp-cli/checksum-command/features/checksum-core.feature:66` |
+2026-12-27T12:18:18.6504335Z | Ensure a plugin cannot filter itself out of the checks | `vendor/wp-cli/checksum-command/features/checksum-plugin.feature:170` |
+2026-12-27T12:18:18.6504965Z | Verifies plugin directory when main file is missing | `vendor/wp-cli/checksum-command/features/checksum-plugin.feature:257` |
+2026-12-27T12:18:18.6505571Z | Modified must-use plugin doesn't verify | `vendor/wp-cli/checksum-command/features/checksum-plugin.feature:313` |
+2026-12-27T12:18:18.6506342Z | Single-file must-use plugin without checksums shows warning | `vendor/wp-cli/checksum-command/features/checksum-plugin.feature:331` |
+2026-12-27T12:18:18.6506738Z 
+2026-12-27T12:18:18.6506741Z 
+2026-12-27T12:18:18.6611119Z Post job cleanup.
+2026-12-27T12:18:18.7840286Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/wordpress-develop/wordpress-develop --files-from manifest.txt --use-compress-program zstdmt
+2026-12-27T12:18:19.6065511Z Sent 44411548 of 44411548 (100.0%), 65.3 MBs/sec
+2026-12-27T12:18:19.7272878Z Cache saved with key: Linux-date-2026-12-21-wp-cli-tests-composer-8.5-checksum-command
+2026-12-27T12:18:19.7418997Z Post job cleanup.
+2026-12-27T12:18:19.8122861Z [command]/usr/bin/git version
+2026-12-27T12:18:19.8164837Z git version 2.56.1
+2026-12-27T12:18:19.8193274Z Temporarily overriding HOME='/home/runner/work/_temp/f2910781-cba3-47a9-8987-f664e322e302' before making global git config changes
+2026-12-27T12:18:19.8194269Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-27T12:18:19.8197923Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-27T12:18:19.8227019Z Removing SSH command configuration
+2026-12-27T12:18:19.8232259Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-27T12:18:19.8267082Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-27T12:18:19.8513301Z Removing HTTP extra header
+2026-12-27T12:18:19.8517462Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-27T12:18:19.8556317Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-27T12:18:19.8780737Z Removing includeIf entries pointing to credentials config files
+2026-12-27T12:18:19.8787906Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-27T12:18:19.8825630Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-27T12:18:19.9158280Z Print service container logs: c4533671712749859907992199d2136c_mysql80_313adc
+2026-12-27T12:18:19.9162275Z ##[command]/usr/bin/docker logs --details c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:18:19.9293137Z  2026-12-27T12:14:53.328126Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-27T12:18:19.9294764Z  2026-12-27 12:14:53+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-27T12:18:19.9295730Z  2026-12-27T12:14:53.328227Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.0.46) initializing of server in progress as process 80
+2026-12-27T12:18:19.9296612Z  2026-12-27T12:14:53.332304Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-27T12:18:19.9297250Z  2026-12-27T12:14:53.775264Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-27T12:18:19.9297967Z  2026-12-27T12:14:54.442330Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-12-27T12:18:19.9298884Z  2026-12-27T12:14:56.875895Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-27T12:18:19.9299680Z  2026-12-27T12:14:56.877136Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 124
+2026-12-27T12:18:19.9300205Z  2026-12-27T12:14:56.891865Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-27T12:18:19.9300645Z  2026-12-27T12:14:57.036401Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-27T12:18:19.9301106Z  2026-12-27T12:14:57.140373Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-27T12:18:19.9301983Z  2026-12-27T12:14:57.140401Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-27T12:18:19.9302945Z  2026-12-27T12:14:57.141639Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-27T12:18:19.9303775Z  2026-12-27T12:14:57.151472Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-12-27T12:18:19.9304541Z  2026-12-27T12:14:57.151537Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-12-27T12:18:19.9305302Z  Warning: Unable to load '/usr/share/zoneinfo/iso3166.tab' as time zone. Skipping it.
+2026-12-27T12:18:19.9306008Z  Warning: Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it.
+2026-12-27T12:18:19.9306547Z  Warning: Unable to load '/usr/share/zoneinfo/leapseconds' as time zone. Skipping it.
+2026-12-27T12:18:19.9306969Z  Warning: Unable to load '/usr/share/zoneinfo/tzdata.zi' as time zone. Skipping it.
+2026-12-27T12:18:19.9307380Z  Warning: Unable to load '/usr/share/zoneinfo/zone.tab' as time zone. Skipping it.
+2026-12-27T12:18:19.9307794Z  Warning: Unable to load '/usr/share/zoneinfo/zone1970.tab' as time zone. Skipping it.
+2026-12-27T12:18:19.9308317Z  2026-12-27T12:14:58.398433Z 10 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.46).
+2026-12-27T12:18:19.9308982Z  2026-12-27T12:14:59.678946Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+2026-12-27T12:18:19.9309785Z  2026-12-27T12:15:00.619233Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-27T12:18:19.9310738Z  2026-12-27T12:15:00.620545Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-12-27T12:18:19.9311256Z  2026-12-27T12:15:00.624794Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-27T12:18:19.9311857Z  2026-12-27T12:15:00.763465Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-27T12:18:19.9312435Z  2026-12-27T12:15:00.851740Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-27T12:18:19.9313071Z  2026-12-27T12:15:00.851770Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-27T12:18:19.9313960Z  2026-12-27T12:15:00.853109Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-27T12:18:19.9314822Z  2026-12-27T12:15:00.864619Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-27T12:18:19.9315678Z  2026-12-27T12:15:00.864671Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-12-27T12:18:19.9316327Z  2026-12-27 12:14:53+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-27T12:18:19.9316754Z  2026-12-27 12:14:53+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-27T12:18:19.9317168Z  2026-12-27 12:14:53+00:00 [Note] [Entrypoint]: Initializing database files
+2026-12-27T12:18:19.9317511Z  2026-12-27 12:14:56+00:00 [Note] [Entrypoint]: Database files initialized
+2026-12-27T12:18:19.9317862Z  2026-12-27 12:14:56+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-27T12:18:19.9318195Z  2026-12-27 12:14:57+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-12-27T12:18:19.9318529Z  '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-12-27T12:18:19.9318819Z  
+2026-12-27T12:18:19.9319043Z  2026-12-27 12:14:58+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-27T12:18:19.9319380Z  2026-12-27 12:15:00+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-12-27T12:18:19.9319655Z  
+2026-12-27T12:18:19.9319905Z  2026-12-27 12:15:00+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-12-27T12:18:19.9320221Z  
+2026-12-27T12:18:19.9324764Z Stop and remove container: c4533671712749859907992199d2136c_mysql80_313adc
+2026-12-27T12:18:19.9328590Z ##[command]/usr/bin/docker rm --force c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:18:20.1191402Z c6f31088aaee940702faefa1b5924e78480e01f89857159178c3bd47bc6d1257
+2026-12-27T12:18:20.1220577Z Remove container network: github_network_e8b451cb7fb74cab897fdbf8b2638057
+2026-12-27T12:18:20.1224692Z ##[command]/usr/bin/docker network rm github_network_e8b451cb7fb74cab897fdbf8b2638057
+2026-12-27T12:18:20.2005344Z github_network_e8b451cb7fb74cab897fdbf8b2638057
+2026-12-27T12:18:20.2073912Z Cleaning up orphan processes
