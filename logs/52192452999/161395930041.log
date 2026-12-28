@@ -1,0 +1,1190 @@
+﻿2026-12-28T00:08:38.7954117Z Current runner version: '2.338.2'
+2026-12-28T00:08:38.7982276Z ##[group]Runner Image Provisioner
+2026-12-28T00:08:38.7983216Z Hosted Compute Agent
+2026-12-28T00:08:38.7983929Z Version: 20261111.635
+2026-12-28T00:08:38.7984652Z Commit: b8a594ea514ff44cadb5342986c68b1eac6e22ed
+2026-12-28T00:08:38.7985431Z Build Date: 2026-11-11T01:49:01Z
+2026-12-28T00:08:38.7986313Z Worker ID: {4ac622c4-d6e1-4e77-8f30-6cac1d5c4595}
+2026-12-28T00:08:38.7987102Z Region: westcentralus
+2026-12-28T00:08:38.7987784Z Cloud: Azure
+2026-12-28T00:08:38.7988390Z ##[endgroup]
+2026-12-28T00:08:38.7990371Z ##[group]Operating System
+2026-12-28T00:08:38.7991199Z Ubuntu
+2026-12-28T00:08:38.7991776Z 24.04.5
+2026-12-28T00:08:38.7992324Z LTS
+2026-12-28T00:08:38.7992959Z ##[endgroup]
+2026-12-28T00:08:38.7993575Z ##[group]Runner Image
+2026-12-28T00:08:38.7994362Z Image: ubuntu-24.04
+2026-12-28T00:08:38.7994992Z Version: 20261129.29.1
+2026-12-28T00:08:38.7996476Z Included Software: https://github.com/actions/runner-images/blob/ubuntu24/20261129.29/images/ubuntu/Ubuntu2404-Readme.md
+2026-12-28T00:08:38.7998084Z Image Release: https://github.com/actions/runner-images/releases/tag/ubuntu24%2F20261129.29
+2026-12-28T00:08:38.7999444Z ##[endgroup]
+2026-12-28T00:08:38.8000711Z ##[group]GITHUB_TOKEN Permissions
+2026-12-28T00:08:38.8002992Z Actions: read
+2026-12-28T00:08:38.8003687Z Contents: read
+2026-12-28T00:08:38.8004313Z Metadata: read
+2026-12-28T00:08:38.8004989Z ##[endgroup]
+2026-12-28T00:08:38.8007271Z Secret source: Actions
+2026-12-28T00:08:38.8008380Z Cache mode: write
+2026-12-28T00:08:38.8009390Z Prepare workflow directory
+2026-12-28T00:08:38.8632764Z Prepare all required actions
+2026-12-28T00:08:38.8686706Z Getting action download info
+2026-12-28T00:08:39.2821981Z Download action repository 'actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0' (SHA:9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0)
+2026-12-28T00:08:39.3957338Z Download action repository 'shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240' (SHA:f3e473d116dcccaddc5834248c87452386958240)
+2026-12-28T00:08:39.7345260Z Download action repository 'actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae' (SHA:27d5ce7f107fe9357f9df03efb73ab90386fccae)
+2026-12-28T00:08:39.8993968Z Download action repository 'swissspidy/wordpress-develop@835c251fe094d4f84723d427befeaddcb3160c72' (SHA:835c251fe094d4f84723d427befeaddcb3160c72)
+2026-12-28T00:08:44.7237559Z Download action repository 'actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c' (SHA:3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c)
+2026-12-28T00:08:45.3618224Z Uses: swissspidy/wordpress-develop/.github/workflows/reusable-wp-cli-tests-v1.yml@refs/heads/add/wp-cli-tests (835c251fe094d4f84723d427befeaddcb3160c72)
+2026-12-28T00:08:45.3623118Z ##[group] Inputs
+2026-12-28T00:08:45.3623422Z   run-id: 
+2026-12-28T00:08:45.3623642Z   baseline-ref: trunk
+2026-12-28T00:08:45.3623888Z   php-version: 7.4
+2026-12-28T00:08:45.3624114Z   packages: 
+2026-12-28T00:08:45.3624346Z ##[endgroup]
+2026-12-28T00:08:45.3624668Z Complete job name: WP-CLI tests / server-command / PHP 7.4
+2026-12-28T00:08:45.4255812Z ##[group]Checking docker version
+2026-12-28T00:08:45.4269076Z ##[command]/usr/bin/docker version --format '{{.Server.APIVersion}}'
+2026-12-28T00:08:46.4014963Z '1.48'
+2026-12-28T00:08:46.4029811Z Docker daemon API version: '1.48'
+2026-12-28T00:08:46.4030278Z ##[command]/usr/bin/docker version --format '{{.Client.APIVersion}}'
+2026-12-28T00:08:46.4242138Z '1.48'
+2026-12-28T00:08:46.4260989Z Docker client API version: '1.48'
+2026-12-28T00:08:46.4266886Z ##[endgroup]
+2026-12-28T00:08:46.4269628Z ##[group]Clean up resources from previous jobs
+2026-12-28T00:08:46.4275409Z ##[command]/usr/bin/docker ps --all --quiet --no-trunc --filter "label=8055c7"
+2026-12-28T00:08:46.4510155Z ##[command]/usr/bin/docker network prune --force --filter "label=8055c7"
+2026-12-28T00:08:46.4688353Z ##[endgroup]
+2026-12-28T00:08:46.4688941Z ##[group]Create local container network
+2026-12-28T00:08:46.4700476Z ##[command]/usr/bin/docker network create --label 8055c7 github_network_da0d9867c45c43ed8e49709f38bbc40d
+2026-12-28T00:08:46.5313348Z ad6d2943681e75c53f0043a65624a5ddb78f052583fdf763117d7edaabb2751f
+2026-12-28T00:08:46.5343405Z ##[endgroup]
+2026-12-28T00:08:46.5369913Z ##[group]Starting database service container
+2026-12-28T00:08:46.5391939Z ##[command]/usr/bin/docker pull mysql:8.0
+2026-12-28T00:08:47.2697421Z 8.0: Pulling from library/mysql
+2026-12-28T00:08:47.4477039Z edf85873f64e: Pulling fs layer
+2026-12-28T00:08:47.4485853Z 6ef6c7b50a93: Pulling fs layer
+2026-12-28T00:08:47.4486983Z e3e5d1ac74c1: Pulling fs layer
+2026-12-28T00:08:47.4487689Z 0d74d296605b: Pulling fs layer
+2026-12-28T00:08:47.4488163Z 297d04cfe470: Pulling fs layer
+2026-12-28T00:08:47.4488533Z 4c8a3e0d4e4b: Pulling fs layer
+2026-12-28T00:08:47.4489036Z a63160a5eda1: Pulling fs layer
+2026-12-28T00:08:47.4489371Z 7534d1db9f8d: Pulling fs layer
+2026-12-28T00:08:47.4489705Z 49ec2dab01d9: Pulling fs layer
+2026-12-28T00:08:47.4490118Z ab24264a27e9: Pulling fs layer
+2026-12-28T00:08:47.4490453Z 96d30d9fbee8: Pulling fs layer
+2026-12-28T00:08:47.4490906Z 297d04cfe470: Waiting
+2026-12-28T00:08:47.4491224Z 49ec2dab01d9: Waiting
+2026-12-28T00:08:47.4491548Z a63160a5eda1: Waiting
+2026-12-28T00:08:47.4491910Z 7534d1db9f8d: Waiting
+2026-12-28T00:08:47.4492213Z ab24264a27e9: Waiting
+2026-12-28T00:08:47.4492421Z 4c8a3e0d4e4b: Waiting
+2026-12-28T00:08:47.4492620Z 96d30d9fbee8: Waiting
+2026-12-28T00:08:47.4492822Z 0d74d296605b: Waiting
+2026-12-28T00:08:47.6896434Z 6ef6c7b50a93: Verifying Checksum
+2026-12-28T00:08:47.6897312Z 6ef6c7b50a93: Download complete
+2026-12-28T00:08:47.7685775Z e3e5d1ac74c1: Verifying Checksum
+2026-12-28T00:08:47.7686738Z e3e5d1ac74c1: Download complete
+2026-12-28T00:08:47.9400267Z edf85873f64e: Verifying Checksum
+2026-12-28T00:08:47.9419608Z edf85873f64e: Download complete
+2026-12-28T00:08:47.9567791Z 297d04cfe470: Verifying Checksum
+2026-12-28T00:08:47.9568421Z 297d04cfe470: Download complete
+2026-12-28T00:08:48.0170866Z 0d74d296605b: Verifying Checksum
+2026-12-28T00:08:48.0171410Z 0d74d296605b: Download complete
+2026-12-28T00:08:48.1356209Z 4c8a3e0d4e4b: Verifying Checksum
+2026-12-28T00:08:48.1356693Z 4c8a3e0d4e4b: Download complete
+2026-12-28T00:08:48.1998511Z 7534d1db9f8d: Verifying Checksum
+2026-12-28T00:08:48.1999911Z 7534d1db9f8d: Download complete
+2026-12-28T00:08:48.3883242Z ab24264a27e9: Verifying Checksum
+2026-12-28T00:08:48.3901922Z ab24264a27e9: Download complete
+2026-12-28T00:08:48.4281586Z a63160a5eda1: Verifying Checksum
+2026-12-28T00:08:48.4282072Z a63160a5eda1: Download complete
+2026-12-28T00:08:48.5869546Z 96d30d9fbee8: Verifying Checksum
+2026-12-28T00:08:48.5870112Z 96d30d9fbee8: Download complete
+2026-12-28T00:08:48.9078319Z 49ec2dab01d9: Verifying Checksum
+2026-12-28T00:08:48.9079714Z 49ec2dab01d9: Download complete
+2026-12-28T00:08:49.3036583Z edf85873f64e: Pull complete
+2026-12-28T00:08:49.8055260Z 6ef6c7b50a93: Pull complete
+2026-12-28T00:08:49.8474950Z e3e5d1ac74c1: Pull complete
+2026-12-28T00:08:50.0404749Z 0d74d296605b: Pull complete
+2026-12-28T00:08:50.0539979Z 297d04cfe470: Pull complete
+2026-12-28T00:08:50.0612998Z 4c8a3e0d4e4b: Pull complete
+2026-12-28T00:08:50.8502414Z a63160a5eda1: Pull complete
+2026-12-28T00:08:50.8616270Z 7534d1db9f8d: Pull complete
+2026-12-28T00:08:58.8169502Z 49ec2dab01d9: Pull complete
+2026-12-28T00:08:58.8268136Z ab24264a27e9: Pull complete
+2026-12-28T00:08:58.8370376Z 96d30d9fbee8: Pull complete
+2026-12-28T00:08:58.8407694Z Digest: sha256:7dcddc01f13bab2f15cde676d44d01f61fc9f99fe7785e86196dfc07d358ae2b
+2026-12-28T00:08:58.8417717Z Status: Downloaded newer image for mysql:8.0
+2026-12-28T00:08:58.8440478Z docker.io/library/mysql:8.0
+2026-12-28T00:08:58.8483655Z ##[command]/usr/bin/docker create --name 27b1363901ab45f4a4bc5be3eb11b127_mysql80_8fce22 --label 8055c7 --network github_network_da0d9867c45c43ed8e49709f38bbc40d --network-alias database -p 3306:3306 --health-cmd="mysqladmin ping" --health-interval="30s" --health-timeout="10s" --health-retries="5" -e MYSQL_ROOT_PASSWORD="root" -e GITHUB_ACTIONS=true -e CI=true mysql:8.0
+2026-12-28T00:08:58.8777752Z f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:08:58.8809043Z ##[command]/usr/bin/docker start f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:08:59.5878715Z f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:08:59.5905308Z ##[command]/usr/bin/docker ps --all --filter id=f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1 --filter status=running --no-trunc --format "{{.ID}} {{.Status}}"
+2026-12-28T00:08:59.6068239Z f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1 Up Less than a second (health: starting)
+2026-12-28T00:08:59.6096518Z ##[command]/usr/bin/docker port f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:08:59.6272475Z 3306/tcp -> 0.0.0.0:3306
+2026-12-28T00:08:59.6273017Z 3306/tcp -> [::]:3306
+2026-12-28T00:08:59.6330134Z ##[endgroup]
+2026-12-28T00:08:59.6339384Z ##[group]Waiting for all services to be ready
+2026-12-28T00:08:59.6353246Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:08:59.6527324Z starting
+2026-12-28T00:08:59.6558411Z database service is starting, waiting 2 seconds before checking again.
+2026-12-28T00:09:01.6568304Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:09:01.6728845Z starting
+2026-12-28T00:09:01.6748282Z database service is starting, waiting 4 seconds before checking again.
+2026-12-28T00:09:05.9622028Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:09:05.9821450Z starting
+2026-12-28T00:09:05.9824549Z database service is starting, waiting 7 seconds before checking again.
+2026-12-28T00:09:13.6887667Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:09:13.7046136Z starting
+2026-12-28T00:09:13.7065511Z database service is starting, waiting 13 seconds before checking again.
+2026-12-28T00:09:27.5919909Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:09:27.6087547Z starting
+2026-12-28T00:09:27.6107853Z database service is starting, waiting 32 seconds before checking again.
+2026-12-28T00:09:59.6094484Z ##[command]/usr/bin/docker inspect --format="{{if .Config.Healthcheck}}{{print .State.Health.Status}}{{end}}" f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:09:59.6254417Z healthy
+2026-12-28T00:09:59.6278976Z database service is healthy.
+2026-12-28T00:09:59.6279707Z ##[endgroup]
+2026-12-28T00:09:59.6604537Z ##[group]Run actions/checkout@9c091bb21b7c1c1d1991bb908d89e4e9dddfe3e0
+2026-12-28T00:09:59.6605203Z with:
+2026-12-28T00:09:59.6605435Z   repository: wp-cli/automated-tests
+2026-12-28T00:09:59.6605707Z   ref: main
+2026-12-28T00:09:59.6605926Z   show-progress: false
+2026-12-28T00:09:59.6606191Z   persist-credentials: false
+2026-12-28T00:09:59.6609344Z   token: ***
+2026-12-28T00:09:59.6609565Z   ssh-strict: true
+2026-12-28T00:09:59.6609784Z   ssh-user: git
+2026-12-28T00:09:59.6609990Z   clean: true
+2026-12-28T00:09:59.6610211Z   sparse-checkout-cone-mode: true
+2026-12-28T00:09:59.6610477Z   fetch-depth: 1
+2026-12-28T00:09:59.6610686Z   fetch-tags: false
+2026-12-28T00:09:59.6610891Z   lfs: false
+2026-12-28T00:09:59.6611091Z   submodules: false
+2026-12-28T00:09:59.6611307Z   set-safe-directory: true
+2026-12-28T00:09:59.6611735Z   allow-unsafe-pr-checkout: false
+2026-12-28T00:09:59.6612278Z env:
+2026-12-28T00:09:59.6616200Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:09:59.6620641Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:09:59.6620916Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:09:59.6621171Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:09:59.6621414Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:09:59.6621673Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:09:59.6621945Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:09:59.6622205Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:09:59.6622468Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:09:59.6622693Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:09:59.6622910Z ##[endgroup]
+2026-12-28T00:09:59.8830467Z Syncing repository: wp-cli/automated-tests
+2026-12-28T00:09:59.8832534Z ##[group]Getting Git version info
+2026-12-28T00:09:59.8833203Z Working directory is '/home/runner/work/wordpress-develop/wordpress-develop'
+2026-12-28T00:09:59.8834179Z [command]/usr/bin/git version
+2026-12-28T00:09:59.8889586Z git version 2.56.1
+2026-12-28T00:09:59.8913023Z ##[endgroup]
+2026-12-28T00:09:59.8925716Z Temporarily overriding HOME='/home/runner/work/_temp/a2584650-3e95-44e1-854f-23c6abe8cfe0' before making global git config changes
+2026-12-28T00:09:59.8926972Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:09:59.8932948Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-28T00:09:59.8982881Z Deleting the contents of '/home/runner/work/wordpress-develop/wordpress-develop'
+2026-12-28T00:09:59.8986731Z ##[group]Determining repository object format
+2026-12-28T00:10:00.2318842Z ##[endgroup]
+2026-12-28T00:10:00.2319422Z ##[group]Initializing the repository
+2026-12-28T00:10:00.2329647Z [command]/usr/bin/git init /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-28T00:10:00.2442239Z hint: Using 'master' as the name for the initial branch. This default branch name
+2026-12-28T00:10:00.2443111Z hint: will change to "main" in Git 3.0. To configure the initial branch name
+2026-12-28T00:10:00.2444013Z hint: to use in all of your new repositories, which will suppress this warning,
+2026-12-28T00:10:00.2444728Z hint: call:
+2026-12-28T00:10:00.2445057Z hint:
+2026-12-28T00:10:00.2445474Z hint: 	git config --global init.defaultBranch <name>
+2026-12-28T00:10:00.2445960Z hint:
+2026-12-28T00:10:00.2446408Z hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+2026-12-28T00:10:00.2447162Z hint: 'development'. The just-created branch can be renamed via this command:
+2026-12-28T00:10:00.2447705Z hint:
+2026-12-28T00:10:00.2447983Z hint: 	git branch -m <name>
+2026-12-28T00:10:00.2448296Z hint:
+2026-12-28T00:10:00.2449322Z hint: Disable this message with "git config set advice.defaultBranchName false"
+2026-12-28T00:10:00.2450279Z Initialized empty Git repository in /home/runner/work/wordpress-develop/wordpress-develop/.git/
+2026-12-28T00:10:00.2490652Z [command]/usr/bin/git remote add origin https://github.com/wp-cli/automated-tests
+2026-12-28T00:10:00.2569517Z ##[endgroup]
+2026-12-28T00:10:00.2570155Z ##[group]Disabling automatic garbage collection
+2026-12-28T00:10:00.2574857Z [command]/usr/bin/git config --local gc.auto 0
+2026-12-28T00:10:00.2633875Z ##[endgroup]
+2026-12-28T00:10:00.2634396Z ##[group]Setting up auth
+2026-12-28T00:10:00.2634973Z Removing SSH command configuration
+2026-12-28T00:10:00.2647659Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:10:00.2706577Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:10:00.3091491Z Removing HTTP extra header
+2026-12-28T00:10:00.3097329Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:10:00.3152934Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:10:00.3425181Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:10:00.3432057Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:10:00.3486446Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:10:00.3760819Z [command]/usr/bin/git config --file /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config http.https://github.com/.extraheader AUTHORIZATION: basic ***
+2026-12-28T00:10:00.3822641Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:00.3879800Z [command]/usr/bin/git config --local includeIf.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:00.3932946Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:00.3985987Z [command]/usr/bin/git config --local includeIf.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:00.4039280Z ##[endgroup]
+2026-12-28T00:10:00.4039794Z ##[group]Fetching the repository
+2026-12-28T00:10:00.4048744Z [command]/usr/bin/git -c protocol.version=2 fetch --no-tags --prune --no-recurse-submodules --depth=1 origin +refs/heads/main*:refs/remotes/origin/main* +refs/tags/main*:refs/tags/main*
+2026-12-28T00:10:00.8696179Z From https://github.com/wp-cli/automated-tests
+2026-12-28T00:10:00.8696793Z  * [new branch]      main       -> origin/main
+2026-12-28T00:10:00.8702493Z ##[endgroup]
+2026-12-28T00:10:00.8703019Z ##[group]Determining the checkout info
+2026-12-28T00:10:00.8709498Z [command]/usr/bin/git branch --list --remote origin/main
+2026-12-28T00:10:00.8763628Z   origin/main
+2026-12-28T00:10:00.8768046Z ##[endgroup]
+2026-12-28T00:10:00.8774346Z [command]/usr/bin/git sparse-checkout disable
+2026-12-28T00:10:00.8851922Z [command]/usr/bin/git config --local --unset-all extensions.worktreeConfig
+2026-12-28T00:10:00.8906609Z ##[group]Checking out the ref
+2026-12-28T00:10:00.8912061Z [command]/usr/bin/git checkout --progress --force -B main refs/remotes/origin/main
+2026-12-28T00:10:00.9000880Z Switched to a new branch 'main'
+2026-12-28T00:10:00.9006157Z branch 'main' set up to track 'origin/main'.
+2026-12-28T00:10:00.9015659Z ##[endgroup]
+2026-12-28T00:10:00.9088220Z [command]/usr/bin/git log -1 --format=%H
+2026-12-28T00:10:00.9132823Z d94e782d2ff1e11ae59d0927e404e5164c75017d
+2026-12-28T00:10:00.9144025Z ##[group]Removing auth
+2026-12-28T00:10:00.9144550Z Removing SSH command configuration
+2026-12-28T00:10:00.9148372Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:10:00.9206432Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:10:00.9480174Z Removing HTTP extra header
+2026-12-28T00:10:00.9486011Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:10:00.9540654Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:10:00.9817034Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:10:00.9823573Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:10:00.9872255Z includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path
+2026-12-28T00:10:00.9873229Z includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path
+2026-12-28T00:10:00.9873733Z includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:10:00.9874131Z includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:10:00.9884297Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path
+2026-12-28T00:10:00.9933185Z /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:00.9945617Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git.path /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0009233Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path
+2026-12-28T00:10:01.0058467Z /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0068382Z [command]/usr/bin/git config --local --unset includeif.gitdir:/home/runner/work/wordpress-develop/wordpress-develop/.git/worktrees/*.path /home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0126981Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git.path
+2026-12-28T00:10:01.0174588Z /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0183773Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git.path /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0241815Z [command]/usr/bin/git config --local --get-all includeif.gitdir:/github/workspace/.git/worktrees/*.path
+2026-12-28T00:10:01.0284528Z /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0292812Z [command]/usr/bin/git config --local --unset includeif.gitdir:/github/workspace/.git/worktrees/*.path /github/runner_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config
+2026-12-28T00:10:01.0348828Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:10:01.0628315Z Removing credentials config '/home/runner/work/_temp/git-credentials-be9cbef9-bd9b-497f-b6a1-912134ac4490.config'
+2026-12-28T00:10:01.0639668Z ##[endgroup]
+2026-12-28T00:10:01.0876444Z ##[group]Run shivammathur/setup-php@f3e473d116dcccaddc5834248c87452386958240
+2026-12-28T00:10:01.0876866Z with:
+2026-12-28T00:10:01.0877088Z   php-version: 7.4
+2026-12-28T00:10:01.0877388Z   extensions: gd, imagick, mysql, zip, pdo_sqlite, exif, fileinfo
+2026-12-28T00:10:01.0877731Z   coverage: none
+2026-12-28T00:10:01.0877942Z   tools: composer
+2026-12-28T00:10:01.0878158Z   ini-file: production
+2026-12-28T00:10:01.0881150Z   github-token: ***
+2026-12-28T00:10:01.0881362Z env:
+2026-12-28T00:10:01.0885114Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:01.0888971Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:01.0889227Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:01.0889482Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:01.0889928Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:01.0890201Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:01.0890455Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:01.0890714Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:01.0890976Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:01.0891200Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:01.0891417Z ##[endgroup]
+2026-12-28T00:10:01.1329273Z [command]/usr/bin/bash /home/runner/work/_actions/shivammathur/setup-php/f3e473d116dcccaddc5834248c87452386958240/src/scripts/run.sh
+2026-12-28T00:10:01.1802672Z 
+2026-12-28T00:10:01.1803656Z [90;1m==> [0m[37;1mSetup PHP[0m
+2026-12-28T00:10:03.0297470Z [32;1m✓ [0m[34;1mPHP [0m[90;1mInstalled PHP 7.4.33[0m
+2026-12-28T00:10:03.0297987Z 
+2026-12-28T00:10:03.0298490Z [90;1m==> [0m[37;1mSetup Extensions[0m
+2026-12-28T00:10:03.0793859Z [32;1m✓ [0m[34;1mgd [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0829326Z [32;1m✓ [0m[34;1mimagick [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0864676Z [32;1m✓ [0m[34;1mmysql [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0900012Z [32;1m✓ [0m[34;1mzip [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0917633Z [32;1m✓ [0m[34;1mpdo_sqlite [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0954282Z [32;1m✓ [0m[34;1mexif [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0987068Z [32;1m✓ [0m[34;1mfileinfo [0m[90;1mEnabled[0m
+2026-12-28T00:10:03.0987675Z 
+2026-12-28T00:10:03.0988072Z [90;1m==> [0m[37;1mSetup Tools[0m
+2026-12-28T00:10:03.6569838Z [32;1m✓ [0m[34;1mcomposer [0m[90;1mAdded composer 2.11.4[0m
+2026-12-28T00:10:03.6570493Z 
+2026-12-28T00:10:03.6571028Z [90;1m==> [0m[37;1mSetup Coverage[0m
+2026-12-28T00:10:03.8872827Z [32;1m✓ [0m[34;1mnone [0m[90;1mDisabled Xdebug and PCOV[0m
+2026-12-28T00:10:03.8873267Z 
+2026-12-28T00:10:03.8873801Z [90;1m==> [0m[37;1mSponsor setup-php[0m
+2026-12-28T00:10:03.8874563Z [32;1m✓ [0m[34;1msetup-php [0m[90;1mhttps://setup-php.com/sponsor[0m
+2026-12-28T00:10:03.9085045Z ##[group]Run MISSING=()
+2026-12-28T00:10:03.9085427Z [36;1mMISSING=()[0m
+2026-12-28T00:10:03.9085657Z [36;1m[0m
+2026-12-28T00:10:03.9085992Z [36;1mif [ "${PACKAGE}" = "media-command" ] && ! command -v gs > /dev/null; then[0m
+2026-12-28T00:10:03.9086409Z [36;1m  MISSING+=( ghostscript )[0m
+2026-12-28T00:10:03.9086677Z [36;1mfi[0m
+2026-12-28T00:10:03.9086867Z [36;1m[0m
+2026-12-28T00:10:03.9087096Z [36;1mif ! command -v mysql > /dev/null; then[0m
+2026-12-28T00:10:03.9087413Z [36;1m  MISSING+=( mysql-client )[0m
+2026-12-28T00:10:03.9087672Z [36;1mfi[0m
+2026-12-28T00:10:03.9087860Z [36;1m[0m
+2026-12-28T00:10:03.9088065Z [36;1mif [ "${#MISSING[@]}" -gt 0 ]; then[0m
+2026-12-28T00:10:03.9088360Z [36;1m  sudo apt-get update[0m
+2026-12-28T00:10:03.9089131Z [36;1m  sudo apt-get install -y "${MISSING[@]}"[0m
+2026-12-28T00:10:03.9089450Z [36;1mfi[0m
+2026-12-28T00:10:03.9141420Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:10:03.9141696Z env:
+2026-12-28T00:10:03.9145565Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:03.9149660Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:03.9149925Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:03.9150186Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:03.9150430Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:03.9150700Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:03.9150962Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:03.9151225Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:03.9151486Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:03.9151716Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:03.9151946Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:03.9152437Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:03.9152675Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:03.9152909Z   PACKAGE: server-command
+2026-12-28T00:10:03.9153140Z ##[endgroup]
+2026-12-28T00:10:03.9287523Z ##[group]Run echo "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"
+2026-12-28T00:10:03.9288106Z [36;1mecho "date=$(/bin/date -u --date='last Mon' "+%F")" >> "$GITHUB_OUTPUT"[0m
+2026-12-28T00:10:03.9332308Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:10:03.9332572Z env:
+2026-12-28T00:10:03.9336301Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:03.9340275Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:03.9340539Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:03.9340790Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:03.9341082Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:03.9341341Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:03.9341589Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:03.9341837Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:03.9342087Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:03.9342308Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:03.9342535Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:03.9342791Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:03.9343024Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:03.9343236Z ##[endgroup]
+2026-12-28T00:10:03.9474774Z ##[group]Run echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+2026-12-28T00:10:03.9475316Z [36;1mecho "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"[0m
+2026-12-28T00:10:03.9521110Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:10:03.9521379Z env:
+2026-12-28T00:10:03.9525087Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:03.9529206Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:03.9529468Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:03.9529722Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:03.9530034Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:03.9530301Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:03.9530551Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:03.9530806Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:03.9531074Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:03.9531293Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:03.9531523Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:03.9531819Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:03.9532069Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:03.9532291Z ##[endgroup]
+2026-12-28T00:10:04.1367344Z ##[group]Run actions/cache@27d5ce7f107fe9357f9df03efb73ab90386fccae
+2026-12-28T00:10:04.1367740Z with:
+2026-12-28T00:10:04.1367973Z   path: /home/runner/.cache/composer/files
+2026-12-28T00:10:04.1368383Z   key: Linux-date-2026-12-21-wp-cli-tests-composer-7.4-server-command
+2026-12-28T00:10:04.1369087Z   restore-keys: Linux-date-2026-12-21-wp-cli-tests-composer-
+
+2026-12-28T00:10:04.1369456Z   enableCrossOsArchive: false
+2026-12-28T00:10:04.1369714Z   fail-on-cache-miss: false
+2026-12-28T00:10:04.1369962Z   lookup-only: false
+2026-12-28T00:10:04.1370197Z   save-always: false
+2026-12-28T00:10:04.1370406Z env:
+2026-12-28T00:10:04.1374200Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:04.1378185Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:04.1378438Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:04.1378934Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:04.1379202Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:04.1379462Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:04.1379720Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:04.1379978Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:04.1380240Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:04.1380469Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:04.1380713Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:04.1380970Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:04.1381211Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:04.1381433Z ##[endgroup]
+2026-12-28T00:10:04.4801887Z Cache not found for input keys: Linux-date-2026-12-21-wp-cli-tests-composer-7.4-server-command, Linux-date-2026-12-21-wp-cli-tests-composer-
+2026-12-28T00:10:04.4950400Z ##[group]Run swissspidy/wordpress-develop/.github/actions/run-with-retry@835c251fe094d4f84723d427befeaddcb3160c72
+2026-12-28T00:10:04.4950974Z with:
+2026-12-28T00:10:04.4951355Z   command: composer require --no-interaction --no-progress "wp-cli/${PACKAGE}:dev-main"
+2026-12-28T00:10:04.4951782Z env:
+2026-12-28T00:10:04.4955457Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:04.4959470Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:04.4959736Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:04.4960033Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:04.4960283Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:04.4960542Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:04.4960799Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:04.4961055Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:04.4961316Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:04.4961561Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:04.4961790Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:04.4962042Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:04.4962279Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:04.4962501Z   COMPOSER_ROOT_VERSION: dev-main
+2026-12-28T00:10:04.4962754Z   PACKAGE: server-command
+2026-12-28T00:10:04.4963028Z ##[endgroup]
+2026-12-28T00:10:04.5019583Z ##[start-action display=Run the command;id=__self.__run]
+2026-12-28T00:10:04.5043642Z ##[group]Run for (( attempt = 1; attempt <= MAX_ATTEMPTS; attempt++ )); do
+2026-12-28T00:10:04.5044154Z [36;1mfor (( attempt = 1; attempt <= MAX_ATTEMPTS; attempt++ )); do[0m
+2026-12-28T00:10:04.5044568Z [36;1m  if bash -eo pipefail -c "$COMMAND"; then[0m
+2026-12-28T00:10:04.5044876Z [36;1m    exit 0[0m
+2026-12-28T00:10:04.5045085Z [36;1m  fi[0m
+2026-12-28T00:10:04.5045407Z [36;1m  echo "::warning::Command failed on attempt $attempt of $MAX_ATTEMPTS."[0m
+2026-12-28T00:10:04.5045823Z [36;1m  if (( attempt < MAX_ATTEMPTS )); then[0m
+2026-12-28T00:10:04.5046139Z [36;1m    sleep $(( attempt * 10 ))[0m
+2026-12-28T00:10:04.5046404Z [36;1m  fi[0m
+2026-12-28T00:10:04.5046609Z [36;1mdone[0m
+2026-12-28T00:10:04.5046810Z [36;1mexit 1[0m
+2026-12-28T00:10:04.5095352Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T00:10:04.5095703Z env:
+2026-12-28T00:10:04.5099804Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:04.5103573Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:04.5103845Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:04.5104095Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:04.5104348Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:04.5104605Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:04.5104856Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:04.5105111Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:04.5105366Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:04.5105590Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:04.5105828Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:04.5106085Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:04.5106330Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:04.5106560Z   COMPOSER_ROOT_VERSION: dev-main
+2026-12-28T00:10:04.5106815Z   PACKAGE: server-command
+2026-12-28T00:10:04.5107424Z   COMMAND: composer require --no-interaction --no-progress "wp-cli/${PACKAGE}:dev-main"
+2026-12-28T00:10:04.5107864Z   MAX_ATTEMPTS: 3
+2026-12-28T00:10:04.5108068Z ##[endgroup]
+2026-12-28T00:10:04.6566137Z ./composer.json has been updated
+2026-12-28T00:10:04.6687186Z Running composer update wp-cli/server-command
+2026-12-28T00:10:04.6741028Z Loading composer repositories with package information
+2026-12-28T00:10:06.4394354Z Updating dependencies
+2026-12-28T00:10:06.4842289Z Package operations: 118 installs, 0 updates, 0 removals
+2026-12-28T00:10:06.4852072Z   - Downloading squizlabs/php_codesniffer (3.13.6)
+2026-12-28T00:10:06.4857602Z   - Downloading dealerdirect/phpcodesniffer-composer-installer (v1.2.1)
+2026-12-28T00:10:06.4861851Z   - Downloading phpstan/phpstan (2.4.1)
+2026-12-28T00:10:06.4865314Z   - Downloading phpstan/extension-installer (1.4.4)
+2026-12-28T00:10:06.4869258Z   - Downloading behat/gherkin (v4.10.0)
+2026-12-28T00:10:06.4872577Z   - Downloading behat/transliterator (v1.5.0)
+2026-12-28T00:10:06.4875833Z   - Downloading composer/semver (3.6.2)
+2026-12-28T00:10:06.4879630Z   - Downloading doctrine/instantiator (1.5.0)
+2026-12-28T00:10:06.4883293Z   - Downloading eftec/bladeone (3.52)
+2026-12-28T00:10:06.4886804Z   - Downloading gettext/languages (2.12.2)
+2026-12-28T00:10:06.4890748Z   - Downloading nikic/php-parser (v5.10.0)
+2026-12-28T00:10:06.4893928Z   - Downloading gettext/gettext (v5.8.0)
+2026-12-28T00:10:06.4897121Z   - Downloading gettext/php-scanner (v2.1.1)
+2026-12-28T00:10:06.4899687Z   - Downloading symfony/polyfill-mbstring (v1.44.1)
+2026-12-28T00:10:06.4902168Z   - Downloading mck89/peast (v1.18.4)
+2026-12-28T00:10:06.4904536Z   - Downloading mustache/mustache (v3.2.0)
+2026-12-28T00:10:06.4906966Z   - Downloading myclabs/deep-copy (1.13.4)
+2026-12-28T00:10:06.4909555Z   - Downloading nb/oxymel (v0.1.0)
+2026-12-28T00:10:06.4912081Z   - Downloading phar-io/version (3.2.1)
+2026-12-28T00:10:06.4913868Z   - Downloading phar-io/manifest (2.0.4)
+2026-12-28T00:10:06.4916515Z   - Downloading php-parallel-lint/php-console-color (v1.0.1)
+2026-12-28T00:10:06.4919055Z   - Downloading php-stubs/wordpress-stubs (v7.2.0)
+2026-12-28T00:10:06.4920842Z   - Downloading phpstan/phpdoc-parser (2.6.1)
+2026-12-28T00:10:06.4923252Z   - Downloading theseer/tokenizer (1.3.1)
+2026-12-28T00:10:06.4925559Z   - Downloading sebastian/version (3.0.2)
+2026-12-28T00:10:06.4927212Z   - Downloading sebastian/lines-of-code (1.0.4)
+2026-12-28T00:10:06.4929255Z   - Downloading sebastian/environment (5.1.5)
+2026-12-28T00:10:06.4930980Z   - Downloading sebastian/complexity (2.0.3)
+2026-12-28T00:10:06.4933078Z   - Downloading sebastian/code-unit-reverse-lookup (2.0.3)
+2026-12-28T00:10:06.4935482Z   - Downloading phpunit/php-text-template (2.0.4)
+2026-12-28T00:10:06.4937033Z   - Downloading phpunit/php-file-iterator (3.0.6)
+2026-12-28T00:10:06.4939183Z   - Downloading phpunit/php-code-coverage (9.2.32)
+2026-12-28T00:10:06.4941284Z   - Downloading phpunit/php-invoker (3.1.1)
+2026-12-28T00:10:06.4942813Z   - Downloading phpunit/php-timer (5.0.3)
+2026-12-28T00:10:06.4944956Z   - Downloading sebastian/cli-parser (1.0.2)
+2026-12-28T00:10:06.4946508Z   - Downloading sebastian/code-unit (1.0.8)
+2026-12-28T00:10:06.4949140Z   - Downloading sebastian/recursion-context (4.0.7)
+2026-12-28T00:10:06.4950418Z   - Downloading sebastian/exporter (4.0.9)
+2026-12-28T00:10:06.4952577Z   - Downloading sebastian/diff (4.0.6)
+2026-12-28T00:10:06.4954163Z   - Downloading sebastian/comparator (4.0.10)
+2026-12-28T00:10:06.4956287Z   - Downloading sebastian/object-reflector (2.0.4)
+2026-12-28T00:10:06.4957852Z   - Downloading sebastian/global-state (5.0.8)
+2026-12-28T00:10:06.4960262Z   - Downloading sebastian/object-enumerator (4.0.4)
+2026-12-28T00:10:06.4961943Z   - Downloading sebastian/resource-operations (3.0.4)
+2026-12-28T00:10:06.4963596Z   - Downloading sebastian/type (3.2.1)
+2026-12-28T00:10:06.4965793Z   - Downloading symfony/polyfill-php81 (v1.38.1)
+2026-12-28T00:10:06.4967383Z   - Downloading symfony/polyfill-php80 (v1.43.0)
+2026-12-28T00:10:06.4969903Z   - Downloading symfony/polyfill-ctype (v1.37.0)
+2026-12-28T00:10:06.4971188Z   - Downloading symfony/filesystem (v5.4.56)
+2026-12-28T00:10:06.4973359Z   - Downloading symfony/deprecation-contracts (v2.5.4)
+2026-12-28T00:10:06.4974924Z   - Downloading symfony/config (v5.4.56)
+2026-12-28T00:10:06.4977054Z   - Downloading symfony/polyfill-intl-normalizer (v1.43.0)
+2026-12-28T00:10:06.4978868Z   - Downloading symfony/polyfill-intl-grapheme (v1.44.1)
+2026-12-28T00:10:06.4980745Z   - Downloading symfony/string (v5.4.59)
+2026-12-28T00:10:06.4983231Z   - Downloading psr/container (1.1.2)
+2026-12-28T00:10:06.4985190Z   - Downloading symfony/service-contracts (v2.5.4)
+2026-12-28T00:10:06.4986761Z   - Downloading symfony/polyfill-php73 (v1.37.0)
+2026-12-28T00:10:06.4988785Z   - Downloading symfony/console (v5.4.55)
+2026-12-28T00:10:06.4990895Z   - Downloading symfony/dependency-injection (v5.4.59)
+2026-12-28T00:10:06.4992477Z   - Downloading psr/event-dispatcher (1.0.0)
+2026-12-28T00:10:06.4994598Z   - Downloading symfony/event-dispatcher-contracts (v2.5.4)
+2026-12-28T00:10:06.4996202Z   - Downloading symfony/event-dispatcher (v5.4.45)
+2026-12-28T00:10:06.4998021Z   - Downloading symfony/finder (v5.4.45)
+2026-12-28T00:10:06.5000475Z   - Downloading symfony/translation-contracts (v2.5.4)
+2026-12-28T00:10:06.5002537Z   - Downloading symfony/translation (v5.4.45)
+2026-12-28T00:10:06.5004200Z   - Downloading symfony/yaml (v5.4.57)
+2026-12-28T00:10:06.5115742Z   - Syncing wp-cli/mustangostang-spyc (0.6.9) into cache
+2026-12-28T00:10:07.1185063Z   - Syncing wp-cli/php-cli-tools (v0.13.5) into cache
+2026-12-28T00:10:07.7100107Z   - Syncing wp-cli/wp-cli (dev-main 6848fe8) into cache
+2026-12-28T00:10:10.0132267Z   - Syncing wp-cli/package-command (dev-main 4de5602) into cache
+2026-12-28T00:10:11.0846182Z   - Syncing wp-cli/widget-command (v3.0.3) into cache
+2026-12-28T00:10:12.1005804Z   - Syncing wp-cli/super-admin-command (v3.0.2) into cache
+2026-12-28T00:10:13.1834714Z   - Syncing wp-cli/site-health-command (v1.0.3) into cache
+2026-12-28T00:10:13.7038993Z   - Syncing wp-cli/shell-command (v3.0.1) into cache
+2026-12-28T00:10:14.6937604Z   - Syncing wp-cli/server-command (dev-main af7612a) into cache
+2026-12-28T00:10:15.2360886Z   - Syncing wp-cli/search-replace-command (v3.1.1) into cache
+2026-12-28T00:10:16.3622372Z   - Syncing wp-cli/scaffold-command (v3.0.6) into cache
+2026-12-28T00:10:17.4317351Z   - Syncing wp-cli/role-command (v3.0.3) into cache
+2026-12-28T00:10:18.4421022Z   - Syncing wp-cli/rewrite-command (v3.0.1) into cache
+2026-12-28T00:10:19.4619439Z   - Syncing wp-cli/media-command (v3.1.3) into cache
+2026-12-28T00:10:20.5764028Z   - Syncing wp-cli/maintenance-mode-command (v3.0.1) into cache
+2026-12-28T00:10:21.0681927Z   - Syncing wp-cli/language-command (v3.0.4) into cache
+2026-12-28T00:10:22.1821747Z   - Syncing wp-cli/import-command (v3.0.4) into cache
+2026-12-28T00:10:23.1669420Z   - Syncing wp-cli/i18n-command (v3.1.1) into cache
+2026-12-28T00:10:23.9339354Z   - Syncing wp-cli/extension-command (v3.2.0) into cache
+2026-12-28T00:10:25.2302367Z   - Syncing wp-cli/export-command (v3.0.4) into cache
+2026-12-28T00:10:26.2648366Z   - Syncing wp-cli/eval-command (v3.0.1) into cache
+2026-12-28T00:10:27.3232043Z   - Syncing wp-cli/entity-command (v3.0.7) into cache
+2026-12-28T00:10:28.6336841Z   - Syncing wp-cli/embed-command (v3.0.2) into cache
+2026-12-28T00:10:29.2072276Z   - Syncing wp-cli/db-command (v3.1.1) into cache
+2026-12-28T00:10:30.4352473Z   - Syncing wp-cli/cron-command (v3.0.3) into cache
+2026-12-28T00:10:31.4499424Z   - Syncing wp-cli/core-command (v3.0.4) into cache
+2026-12-28T00:10:32.6562293Z   - Syncing wp-cli/wp-config-transformer (v1.4.9) into cache
+2026-12-28T00:10:33.1957939Z   - Syncing wp-cli/config-command (v3.0.3) into cache
+2026-12-28T00:10:34.5908218Z   - Syncing wp-cli/checksum-command (v3.0.1) into cache
+2026-12-28T00:10:35.5929917Z   - Syncing wp-cli/cache-command (v3.0.2) into cache
+2026-12-28T00:10:36.6252340Z   - Syncing wp-cli/block-command (v1.0.5) into cache
+2026-12-28T00:10:37.2697842Z   - Syncing wp-cli/ai-command (v1.1.0) into cache
+2026-12-28T00:10:37.8181205Z   - Syncing wp-cli/ability-command (v1.0.5) into cache
+2026-12-28T00:10:38.3232925Z   - Syncing wp-cli/wp-cli-bundle (dev-main 228c651) into cache
+2026-12-28T00:10:40.4523384Z   - Downloading phpunit/phpunit (9.6.39)
+2026-12-28T00:10:40.4525888Z   - Downloading yoast/phpunit-polyfills (4.0.0)
+2026-12-28T00:10:40.4528748Z   - Downloading phpcsstandards/phpcsutils (1.2.3)
+2026-12-28T00:10:40.4531110Z   - Downloading phpcsstandards/phpcsextra (1.5.1)
+2026-12-28T00:10:40.4534008Z   - Downloading wp-coding-standards/wpcs (dev-develop 6ece984)
+2026-12-28T00:10:40.4536733Z   - Downloading szepeviktor/phpstan-wordpress (v2.0.6)
+2026-12-28T00:10:40.4539556Z   - Downloading swissspidy/phpstan-no-private (v1.0.0)
+2026-12-28T00:10:40.4542444Z   - Downloading slevomat/coding-standard (8.22.1)
+2026-12-28T00:10:40.4544903Z   - Downloading phpstan/phpstan-strict-rules (2.1.3)
+2026-12-28T00:10:40.4547024Z   - Downloading phpstan/phpstan-phpunit (2.1.11)
+2026-12-28T00:10:40.4549309Z   - Downloading phpstan/phpstan-deprecation-rules (2.0.7)
+2026-12-28T00:10:40.4552132Z   - Downloading phpcompatibility/php-compatibility (10.0.0-alpha2)
+2026-12-28T00:10:40.4554359Z   - Downloading php-parallel-lint/php-parallel-lint (v1.4.0)
+2026-12-28T00:10:40.4556502Z   - Downloading php-parallel-lint/php-console-highlighter (v1.0.0)
+2026-12-28T00:10:40.4558889Z   - Downloading wp-hooks/wordpress-core (1.14.0)
+2026-12-28T00:10:40.4561321Z   - Downloading johnbillion/wp-compat (3.2.0)
+2026-12-28T00:10:40.4563316Z   - Downloading behat/behat (v3.15.0)
+2026-12-28T00:10:40.4565007Z   - Syncing wp-cli/wp-cli-tests (v5.7.4) into cache
+2026-12-28T00:10:44.4327833Z   - Installing squizlabs/php_codesniffer (3.13.6): Extracting archive
+2026-12-28T00:10:44.6904416Z   - Installing dealerdirect/phpcodesniffer-composer-installer (v1.2.1): Extracting archive
+2026-12-28T00:10:44.7130083Z   - Installing phpstan/phpstan (2.4.1): Extracting archive
+2026-12-28T00:10:45.5316470Z   - Installing phpstan/extension-installer (1.4.4): Extracting archive
+2026-12-28T00:10:45.5533541Z   - Installing behat/gherkin (v4.10.0): Extracting archive
+2026-12-28T00:10:45.5584855Z   - Installing behat/transliterator (v1.5.0): Extracting archive
+2026-12-28T00:10:45.5643270Z   - Installing composer/semver (3.6.2): Extracting archive
+2026-12-28T00:10:45.5711303Z   - Installing doctrine/instantiator (1.5.0): Extracting archive
+2026-12-28T00:10:45.5771217Z   - Installing eftec/bladeone (3.52): Extracting archive
+2026-12-28T00:10:45.5847251Z   - Installing gettext/languages (2.12.2): Extracting archive
+2026-12-28T00:10:45.5919419Z   - Installing nikic/php-parser (v5.10.0): Extracting archive
+2026-12-28T00:10:45.5980002Z   - Installing gettext/gettext (v5.8.0): Extracting archive
+2026-12-28T00:10:45.6039689Z   - Installing gettext/php-scanner (v2.1.1): Extracting archive
+2026-12-28T00:10:45.6129597Z   - Installing symfony/polyfill-mbstring (v1.44.1): Extracting archive
+2026-12-28T00:10:45.6180428Z   - Installing mck89/peast (v1.18.4): Extracting archive
+2026-12-28T00:10:45.6199757Z   - Installing mustache/mustache (v3.2.0): Extracting archive
+2026-12-28T00:10:45.6210539Z   - Installing myclabs/deep-copy (1.13.4): Extracting archive
+2026-12-28T00:10:45.6211509Z   - Installing nb/oxymel (v0.1.0): Extracting archive
+2026-12-28T00:10:45.6212377Z   - Installing phar-io/version (3.2.1): Extracting archive
+2026-12-28T00:10:45.6213221Z   - Installing phar-io/manifest (2.0.4): Extracting archive
+2026-12-28T00:10:45.6214194Z   - Installing php-parallel-lint/php-console-color (v1.0.1): Extracting archive
+2026-12-28T00:10:45.6215229Z   - Installing php-stubs/wordpress-stubs (v7.2.0): Extracting archive
+2026-12-28T00:10:45.6216193Z   - Installing phpstan/phpdoc-parser (2.6.1): Extracting archive
+2026-12-28T00:10:45.6217060Z   - Installing theseer/tokenizer (1.3.1): Extracting archive
+2026-12-28T00:10:45.6218044Z   - Installing sebastian/version (3.0.2): Extracting archive
+2026-12-28T00:10:45.6222398Z   - Installing sebastian/lines-of-code (1.0.4): Extracting archive
+2026-12-28T00:10:45.6225551Z   - Installing sebastian/environment (5.1.5): Extracting archive
+2026-12-28T00:10:45.6229282Z   - Installing sebastian/complexity (2.0.3): Extracting archive
+2026-12-28T00:10:45.6232814Z   - Installing sebastian/code-unit-reverse-lookup (2.0.3): Extracting archive
+2026-12-28T00:10:45.6236043Z   - Installing phpunit/php-text-template (2.0.4): Extracting archive
+2026-12-28T00:10:45.6239532Z   - Installing phpunit/php-file-iterator (3.0.6): Extracting archive
+2026-12-28T00:10:45.6242778Z   - Installing phpunit/php-code-coverage (9.2.32): Extracting archive
+2026-12-28T00:10:45.6245777Z   - Installing phpunit/php-invoker (3.1.1): Extracting archive
+2026-12-28T00:10:45.6249678Z   - Installing phpunit/php-timer (5.0.3): Extracting archive
+2026-12-28T00:10:45.6252481Z   - Installing sebastian/cli-parser (1.0.2): Extracting archive
+2026-12-28T00:10:45.6255810Z   - Installing sebastian/code-unit (1.0.8): Extracting archive
+2026-12-28T00:10:45.6259134Z   - Installing sebastian/recursion-context (4.0.7): Extracting archive
+2026-12-28T00:10:45.6262303Z   - Installing sebastian/exporter (4.0.9): Extracting archive
+2026-12-28T00:10:45.6265296Z   - Installing sebastian/diff (4.0.6): Extracting archive
+2026-12-28T00:10:45.6268828Z   - Installing sebastian/comparator (4.0.10): Extracting archive
+2026-12-28T00:10:45.6272164Z   - Installing sebastian/object-reflector (2.0.4): Extracting archive
+2026-12-28T00:10:45.6275236Z   - Installing sebastian/global-state (5.0.8): Extracting archive
+2026-12-28T00:10:45.6278444Z   - Installing sebastian/object-enumerator (4.0.4): Extracting archive
+2026-12-28T00:10:45.6281835Z   - Installing sebastian/resource-operations (3.0.4): Extracting archive
+2026-12-28T00:10:45.6285100Z   - Installing sebastian/type (3.2.1): Extracting archive
+2026-12-28T00:10:45.6288223Z   - Installing symfony/polyfill-php81 (v1.38.1): Extracting archive
+2026-12-28T00:10:45.6291788Z   - Installing symfony/polyfill-php80 (v1.43.0): Extracting archive
+2026-12-28T00:10:45.6294026Z   - Installing symfony/polyfill-ctype (v1.37.0): Extracting archive
+2026-12-28T00:10:45.6296592Z   - Installing symfony/filesystem (v5.4.56): Extracting archive
+2026-12-28T00:10:45.6299578Z   - Installing symfony/deprecation-contracts (v2.5.4): Extracting archive
+2026-12-28T00:10:45.6302431Z   - Installing symfony/config (v5.4.56): Extracting archive
+2026-12-28T00:10:45.6305065Z   - Installing symfony/polyfill-intl-normalizer (v1.43.0): Extracting archive
+2026-12-28T00:10:45.6307614Z   - Installing symfony/polyfill-intl-grapheme (v1.44.1): Extracting archive
+2026-12-28T00:10:45.6310618Z   - Installing symfony/string (v5.4.59): Extracting archive
+2026-12-28T00:10:45.6312969Z   - Installing psr/container (1.1.2): Extracting archive
+2026-12-28T00:10:45.6315797Z   - Installing symfony/service-contracts (v2.5.4): Extracting archive
+2026-12-28T00:10:45.6318302Z   - Installing symfony/polyfill-php73 (v1.37.0): Extracting archive
+2026-12-28T00:10:45.6321132Z   - Installing symfony/console (v5.4.55): Extracting archive
+2026-12-28T00:10:45.6323624Z   - Installing symfony/dependency-injection (v5.4.59): Extracting archive
+2026-12-28T00:10:45.6326064Z   - Installing psr/event-dispatcher (1.0.0): Extracting archive
+2026-12-28T00:10:45.6328751Z   - Installing symfony/event-dispatcher-contracts (v2.5.4): Extracting archive
+2026-12-28T00:10:45.6331286Z   - Installing symfony/event-dispatcher (v5.4.45): Extracting archive
+2026-12-28T00:10:45.6333512Z   - Installing symfony/finder (v5.4.45): Extracting archive
+2026-12-28T00:10:45.6335973Z   - Installing symfony/translation-contracts (v2.5.4): Extracting archive
+2026-12-28T00:10:45.6338513Z   - Installing symfony/translation (v5.4.45): Extracting archive
+2026-12-28T00:10:45.6341238Z   - Installing symfony/yaml (v5.4.57): Extracting archive
+2026-12-28T00:10:45.6346567Z   - Installing wp-cli/mustangostang-spyc (0.6.9): Cloning e3e20fe4ee from cache
+2026-12-28T00:10:45.7396386Z   - Installing wp-cli/php-cli-tools (v0.13.5): Cloning e25338e743 from cache
+2026-12-28T00:10:45.8548527Z   - Installing wp-cli/wp-cli (dev-main 6848fe8): Cloning 6848fe8ea2 from cache
+2026-12-28T00:10:46.5234556Z   - Installing wp-cli/package-command (dev-main 4de5602): Cloning 4de5602656 from cache
+2026-12-28T00:10:46.8732026Z   - Installing wp-cli/widget-command (v3.0.3): Cloning 4183ba2a64 from cache
+2026-12-28T00:10:47.1967287Z   - Installing wp-cli/super-admin-command (v3.0.2): Cloning 8f75b04721 from cache
+2026-12-28T00:10:47.5154279Z   - Installing wp-cli/site-health-command (v1.0.3): Cloning 674ae35987 from cache
+2026-12-28T00:10:47.6088482Z   - Installing wp-cli/shell-command (v3.0.1): Cloning 430257db05 from cache
+2026-12-28T00:10:47.9400364Z   - Installing wp-cli/server-command (dev-main af7612a): Cloning af7612af2c from cache
+2026-12-28T00:10:48.0426744Z   - Installing wp-cli/search-replace-command (v3.1.1): Cloning fb478ade0d from cache
+2026-12-28T00:10:48.3999222Z   - Installing wp-cli/scaffold-command (v3.0.6): Cloning 8b779b3f9d from cache
+2026-12-28T00:10:48.7785326Z   - Installing wp-cli/role-command (v3.0.3): Cloning 18dde67ba6 from cache
+2026-12-28T00:10:49.1182611Z   - Installing wp-cli/rewrite-command (v3.0.1): Cloning 98ae93005e from cache
+2026-12-28T00:10:49.4551074Z   - Installing wp-cli/media-command (v3.1.3): Cloning fa5c14bd28 from cache
+2026-12-28T00:10:49.8211905Z   - Installing wp-cli/maintenance-mode-command (v3.0.1): Cloning 55eeb228ce from cache
+2026-12-28T00:10:49.9206610Z   - Installing wp-cli/language-command (v3.0.4): Cloning 64b0ac21f7 from cache
+2026-12-28T00:10:50.2808842Z   - Installing wp-cli/import-command (v3.0.4): Cloning 0cf05c9088 from cache
+2026-12-28T00:10:50.6101774Z   - Installing wp-cli/i18n-command (v3.1.1): Cloning ad49736f50 from cache
+2026-12-28T00:10:50.7789273Z   - Installing wp-cli/extension-command (v3.2.0): Cloning 2098b3f759 from cache
+2026-12-28T00:10:51.1960243Z   - Installing wp-cli/export-command (v3.0.4): Cloning db7aca234f from cache
+2026-12-28T00:10:51.5405168Z   - Installing wp-cli/eval-command (v3.0.1): Cloning 80fd654e5f from cache
+2026-12-28T00:10:51.8663310Z   - Installing wp-cli/entity-command (v3.0.7): Cloning 45f740e0d4 from cache
+2026-12-28T00:10:52.3118539Z   - Installing wp-cli/embed-command (v3.0.2): Cloning 3a05a8a14f from cache
+2026-12-28T00:10:52.4157730Z   - Installing wp-cli/db-command (v3.1.1): Cloning 427f277a48 from cache
+2026-12-28T00:10:52.7887716Z   - Installing wp-cli/cron-command (v3.0.3): Cloning 3d2a1ea264 from cache
+2026-12-28T00:10:53.1263769Z   - Installing wp-cli/core-command (v3.0.4): Cloning 331cc74bb0 from cache
+2026-12-28T00:10:53.5188003Z   - Installing wp-cli/wp-config-transformer (v1.4.9): Cloning 8083e79501 from cache
+2026-12-28T00:10:53.6331398Z   - Installing wp-cli/config-command (v3.0.3): Cloning 845bd59090 from cache
+2026-12-28T00:10:53.9914512Z   - Installing wp-cli/checksum-command (v3.0.1): Cloning a70aa796ec from cache
+2026-12-28T00:10:54.3345610Z   - Installing wp-cli/cache-command (v3.0.2): Cloning acbbabc062 from cache
+2026-12-28T00:10:54.6689559Z   - Installing wp-cli/block-command (v1.0.5): Cloning 21934706f3 from cache
+2026-12-28T00:10:54.7648564Z   - Installing wp-cli/ai-command (v1.1.0): Cloning 1f49364e9c from cache
+2026-12-28T00:10:54.8665080Z   - Installing wp-cli/ability-command (v1.0.5): Cloning 65484cd651 from cache
+2026-12-28T00:10:54.9640257Z   - Installing wp-cli/wp-cli-bundle (dev-main 228c651): Cloning 228c6512ca from cache
+2026-12-28T00:10:55.4877164Z   - Installing phpunit/phpunit (9.6.39): Extracting archive
+2026-12-28T00:10:55.4880393Z   - Installing yoast/phpunit-polyfills (4.0.0): Extracting archive
+2026-12-28T00:10:55.4883303Z   - Installing phpcsstandards/phpcsutils (1.2.3): Extracting archive
+2026-12-28T00:10:55.4886347Z   - Installing phpcsstandards/phpcsextra (1.5.1): Extracting archive
+2026-12-28T00:10:55.4889691Z   - Installing wp-coding-standards/wpcs (dev-develop 6ece984): Extracting archive
+2026-12-28T00:10:55.4893496Z   - Installing szepeviktor/phpstan-wordpress (v2.0.6): Extracting archive
+2026-12-28T00:10:55.4897225Z   - Installing swissspidy/phpstan-no-private (v1.0.0): Extracting archive
+2026-12-28T00:10:55.4900683Z   - Installing slevomat/coding-standard (8.22.1): Extracting archive
+2026-12-28T00:10:55.4904278Z   - Installing phpstan/phpstan-strict-rules (2.1.3): Extracting archive
+2026-12-28T00:10:55.4907856Z   - Installing phpstan/phpstan-phpunit (2.1.11): Extracting archive
+2026-12-28T00:10:55.4911640Z   - Installing phpstan/phpstan-deprecation-rules (2.0.7): Extracting archive
+2026-12-28T00:10:55.4914957Z   - Installing phpcompatibility/php-compatibility (10.0.0-alpha2): Extracting archive
+2026-12-28T00:10:55.4918076Z   - Installing php-parallel-lint/php-parallel-lint (v1.4.0): Extracting archive
+2026-12-28T00:10:55.4921814Z   - Installing php-parallel-lint/php-console-highlighter (v1.0.0): Extracting archive
+2026-12-28T00:10:55.4925149Z   - Installing wp-hooks/wordpress-core (1.14.0): Extracting archive
+2026-12-28T00:10:55.4928972Z   - Installing johnbillion/wp-compat (3.2.0): Extracting archive
+2026-12-28T00:10:55.4932418Z   - Installing behat/behat (v3.15.0): Extracting archive
+2026-12-28T00:10:55.4938497Z   - Installing wp-cli/wp-cli-tests (v5.7.4): Cloning 38172b6dcd from cache
+2026-12-28T00:10:57.7521716Z 13 package suggestions were added by new dependencies, use `composer suggest` to see details.
+2026-12-28T00:10:57.7543098Z Package behat/transliterator is abandoned, you should avoid using it. No replacement was suggested.
+2026-12-28T00:10:57.7543872Z Generating autoload files
+2026-12-28T00:10:57.8973839Z 59 packages you are using are looking for funding.
+2026-12-28T00:10:57.8976302Z Use the `composer fund` command to find out more!
+2026-12-28T00:10:58.2381911Z PHP CodeSniffer Config installed_paths set to ../../phpcompatibility/php-compatibility,../../phpcsstandards/phpcsextra,../../phpcsstandards/phpcsutils,../../slevomat/coding-standard,../../wp-cli/wp-cli-tests,../../wp-coding-standards/wpcs
+2026-12-28T00:10:58.2395414Z phpstan/extension-installer: Extensions installed
+2026-12-28T00:10:58.2395985Z > johnbillion/wp-compat: installed
+2026-12-28T00:10:58.2396473Z > phpstan/phpstan-deprecation-rules: installed
+2026-12-28T00:10:58.2396972Z > phpstan/phpstan-phpunit: installed
+2026-12-28T00:10:58.2397407Z > phpstan/phpstan-strict-rules: installed
+2026-12-28T00:10:58.2399089Z > swissspidy/phpstan-no-private: installed
+2026-12-28T00:10:58.2419515Z > szepeviktor/phpstan-wordpress: installed
+2026-12-28T00:10:58.2420012Z > wp-cli/wp-cli-tests: installed
+2026-12-28T00:10:58.2856582Z ##[end-action id=__self.__run;outcome=success;conclusion=success;duration_ms=53783]
+2026-12-28T00:10:58.2912197Z ##[group]Run composer prepare-tests
+2026-12-28T00:10:58.2912544Z [36;1mcomposer prepare-tests[0m
+2026-12-28T00:10:58.2960847Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:10:58.2961358Z env:
+2026-12-28T00:10:58.2965070Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:58.2969210Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:58.2969469Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:58.2969719Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:58.2969966Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:58.2970274Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:58.2970524Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:58.2970774Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:58.2971037Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:58.2971256Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:58.2971484Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:58.2971731Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:58.2971965Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:58.2972196Z ##[endgroup]
+2026-12-28T00:10:58.4788174Z Connecting to custom host: [0;34m127.0.0.1[0m on port [0;34m3306[0m
+2026-12-28T00:10:58.4789150Z Connecting with custom root user: [0;34mroot[0m
+2026-12-28T00:10:58.4789781Z Connecting with custom root password: [0;34mroot[0m
+2026-12-28T00:10:58.4790387Z Using custom test database: [0;34mwp_cli_test[0m
+2026-12-28T00:10:58.4790954Z Using custom test user: [0;34mwp_cli_test[0m
+2026-12-28T00:10:58.4791493Z Using custom test password: [0;34mpassword1[0m
+2026-12-28T00:10:58.4791808Z Detecting database version...
+2026-12-28T00:10:58.6358399Z Detected MySQL at version 8.0
+2026-12-28T00:10:58.6359077Z Checking if database is ready...
+2026-12-28T00:10:58.6677666Z + mysql -e CREATE DATABASE IF NOT EXISTS `wp_cli_test`; -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-28T00:10:58.6709442Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-28T00:10:58.7035909Z + mysql -e CREATE USER IF NOT EXISTS `wp_cli_test`@'%' IDENTIFIED WITH caching_sha2_password BY 'password1' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-28T00:10:58.7070140Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-28T00:10:58.7392618Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-28T00:10:58.7426860Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-28T00:10:58.7694655Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test_scaffold`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-28T00:10:58.7727600Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-28T00:10:58.7998775Z + mysql -e GRANT ALL PRIVILEGES ON `wp_cli_test\_%`.* TO 'wp_cli_test'@'%' -h127.0.0.1 --port=3306 --protocol=tcp -uroot -proot
+2026-12-28T00:10:58.8032499Z mysql: [Warning] Using a password on the command line interface can be insecure.
+2026-12-28T00:10:58.8317621Z Successfully prepared the database for running tests.
+2026-12-28T00:10:58.8318817Z This command does not have to be run again.
+2026-12-28T00:10:58.8527718Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-28T00:10:58.8528141Z with:
+2026-12-28T00:10:58.8528371Z   pattern: wordpress-develop
+2026-12-28T00:10:58.8528916Z   merge-multiple: true
+2026-12-28T00:10:58.8529314Z   path: /home/runner/work/_temp/wordpress-build
+2026-12-28T00:10:58.8529623Z   run-id: 52192452999
+2026-12-28T00:10:58.8532808Z   github-token: ***
+2026-12-28T00:10:58.8533096Z   repository: swissspidy/wordpress-develop
+2026-12-28T00:10:58.8533408Z   skip-decompress: false
+2026-12-28T00:10:58.8533657Z   digest-mismatch: error
+2026-12-28T00:10:58.8534150Z env:
+2026-12-28T00:10:58.8537883Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:10:58.8542077Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:10:58.8542348Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:10:58.8542609Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:10:58.8542861Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:10:58.8543123Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:10:58.8543379Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:10:58.8543641Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:10:58.8543915Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:10:58.8544150Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:10:58.8544385Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:10:58.8544639Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:10:58.8544881Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:10:58.8545097Z ##[endgroup]
+2026-12-28T00:10:59.0047104Z Fetching artifact list for workflow run 52192452999 in repository swissspidy/wordpress-develop
+2026-12-28T00:10:59.2245134Z Found 2 artifact(s)
+2026-12-28T00:10:59.2245792Z Filtering artifacts by pattern 'wordpress-develop'
+2026-12-28T00:10:59.2270119Z Preparing to download the following artifacts:
+2026-12-28T00:10:59.2271520Z - wordpress-develop (ID: 18008847147, Size: 69468407, Expected Digest: sha256:540dbb92e47980f6f0f9c558248c3185be4b7d37ca547c7255ba6b5cf46c3392)
+2026-12-28T00:10:59.2286518Z Downloading artifact '18008847147' from 'swissspidy/wordpress-develop'
+2026-12-28T00:10:59.3968890Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/de0ee21b-53ec-44aa-a6f7-58afad236418/workflow-job-run-c0904fff-832a-5155-8ad1-c09207d8b850/artifacts/24fba495106f8f0b19ce43165c2c69434b2badb56cea4f49ac0aad1ac442bfa9.zip
+2026-12-28T00:10:59.3970254Z Starting download of artifact to: /home/runner/work/_temp/wordpress-build
+2026-12-28T00:10:59.6197041Z (node:4788) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T00:10:59.6198540Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T00:11:02.4279952Z SHA256 digest of downloaded artifact is 540dbb92e47980f6f0f9c558248c3185be4b7d37ca547c7255ba6b5cf46c3392
+2026-12-28T00:11:02.4280541Z Artifact download completed successfully.
+2026-12-28T00:11:02.4280874Z Total of 1 artifact(s) downloaded
+2026-12-28T00:11:02.4288323Z Download artifact has finished successfully
+2026-12-28T00:11:02.4442080Z ##[group]Run ARCHIVE="$( find "${RUNNER_TEMP}/wordpress-build" -maxdepth 1 -name '*.zip' | head -n 1 )"
+2026-12-28T00:11:02.4442833Z [36;1mARCHIVE="$( find "${RUNNER_TEMP}/wordpress-build" -maxdepth 1 -name '*.zip' | head -n 1 )"[0m
+2026-12-28T00:11:02.4443331Z [36;1m[0m
+2026-12-28T00:11:02.4443550Z [36;1mif [ -z "${ARCHIVE}" ]; then[0m
+2026-12-28T00:11:02.4443947Z [36;1m  echo "::error::No WordPress archive found in the downloaded artifact."[0m
+2026-12-28T00:11:02.4444328Z [36;1m  exit 1[0m
+2026-12-28T00:11:02.4444533Z [36;1mfi[0m
+2026-12-28T00:11:02.4444742Z [36;1m[0m
+2026-12-28T00:11:02.4444993Z [36;1mecho "archive=${ARCHIVE}" >> "${GITHUB_OUTPUT}"[0m
+2026-12-28T00:11:02.4491736Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:11:02.4492006Z env:
+2026-12-28T00:11:02.4495793Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:02.4500188Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:02.4500461Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:02.4500727Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:02.4500971Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:02.4501230Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:02.4501480Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:02.4501737Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:02.4501996Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:02.4502221Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:02.4502460Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:02.4502713Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:02.4502952Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:02.4503180Z ##[endgroup]
+2026-12-28T00:11:02.4653462Z ##[group]Run actions/download-artifact@3e5f45b2cfb9172054b4087a40e8e0b5a5461e7c
+2026-12-28T00:11:02.4653904Z with:
+2026-12-28T00:11:02.4654118Z   name: wordpress-baseline
+2026-12-28T00:11:02.4654406Z   path: /home/runner/work/_temp/wordpress-baseline
+2026-12-28T00:11:02.4654721Z   merge-multiple: false
+2026-12-28T00:11:02.4654981Z   repository: swissspidy/wordpress-develop
+2026-12-28T00:11:02.4655274Z   run-id: 52192452999
+2026-12-28T00:11:02.4655501Z   skip-decompress: false
+2026-12-28T00:11:02.4655739Z   digest-mismatch: error
+2026-12-28T00:11:02.4656955Z env:
+2026-12-28T00:11:02.4661212Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:02.4664974Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:02.4665254Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:02.4665510Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:02.4665780Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:02.4666042Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:02.4666307Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:02.4666561Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:02.4666823Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:02.4667044Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:02.4667276Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:02.4667528Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:02.4667773Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:02.4667991Z ##[endgroup]
+2026-12-28T00:11:02.6199659Z Downloading single artifact
+2026-12-28T00:11:02.8400297Z Preparing to download the following artifacts:
+2026-12-28T00:11:02.8401448Z - wordpress-baseline (ID: 18009735698, Size: 69456594, Expected Digest: sha256:15e53708c7bafe51d6d0f3f52c0944be38d73c8c7a2c23c7c99c96deca1c6714)
+2026-12-28T00:11:03.2226288Z Redirecting to blob download url: https://productionresultssa31.blob.core.windows.net/actions-results/de0ee21b-53ec-44aa-a6f7-58afad236418/workflow-job-run-11e8c15d-62e3-5b25-9f65-bc5eb23ffea3/artifacts/96f552c5b60829e2712d4f320f3a068d7efdd81f45565efb30aa67638ed54e0b.zip
+2026-12-28T00:11:03.2227825Z Starting download of artifact to: /home/runner/work/_temp/wordpress-baseline
+2026-12-28T00:11:03.4863468Z (node:4823) [DEP0005] DeprecationWarning: Buffer() is deprecated due to security and usability issues. Please use the Buffer.alloc(), Buffer.allocUnsafe(), or Buffer.from() methods instead.
+2026-12-28T00:11:03.4864743Z (Use `node --trace-deprecation ...` to show where the warning was created)
+2026-12-28T00:11:05.4019417Z SHA256 digest of downloaded artifact is 15e53708c7bafe51d6d0f3f52c0944be38d73c8c7a2c23c7c99c96deca1c6714
+2026-12-28T00:11:05.4020412Z Artifact download completed successfully.
+2026-12-28T00:11:05.4021356Z Total of 1 artifact(s) downloaded
+2026-12-28T00:11:05.4027792Z Download artifact has finished successfully
+2026-12-28T00:11:05.4219622Z ##[group]Run swissspidy/wordpress-develop/.github/actions/download-with-retry@835c251fe094d4f84723d427befeaddcb3160c72
+2026-12-28T00:11:05.4220587Z with:
+2026-12-28T00:11:05.4221098Z   url: https://downloads.wordpress.org/plugin/akismet.latest-stable.zip
+2026-12-28T00:11:05.4221693Z   output: akismet.zip
+2026-12-28T00:11:05.4222034Z env:
+2026-12-28T00:11:05.4228867Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:05.4235494Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:05.4235933Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:05.4236424Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:05.4236822Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:05.4237241Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:05.4237654Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:05.4238075Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:05.4238509Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:05.4239125Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:05.4239486Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:05.4239888Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:05.4240284Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:05.4240622Z ##[endgroup]
+2026-12-28T00:11:05.4247702Z ##[start-action display=Download the file;id=__self_2.__run]
+2026-12-28T00:11:05.4272475Z ##[group]Run curl --fail --no-progress-meter --location --retry 5 --retry-all-errors --retry-max-time 600 --connect-timeout 30 --speed-limit 1024 --speed-time 30 --output "$OUTPUT" "$URL"
+2026-12-28T00:11:05.4274562Z [36;1mcurl --fail --no-progress-meter --location --retry 5 --retry-all-errors --retry-max-time 600 --connect-timeout 30 --speed-limit 1024 --speed-time 30 --output "$OUTPUT" "$URL"[0m
+2026-12-28T00:11:05.4332053Z shell: /usr/bin/bash --noprofile --norc -e -o pipefail {0}
+2026-12-28T00:11:05.4332442Z env:
+2026-12-28T00:11:05.4336160Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:05.4340192Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:05.4340469Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:05.4340738Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:05.4341019Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:05.4341301Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:05.4341555Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:05.4341818Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:05.4342081Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:05.4342338Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:05.4342573Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:05.4342831Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:05.4343079Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:05.4343448Z   URL: https://downloads.wordpress.org/plugin/akismet.latest-stable.zip
+2026-12-28T00:11:05.4343851Z   OUTPUT: akismet.zip
+2026-12-28T00:11:05.4380850Z ##[endgroup]
+2026-12-28T00:11:05.9506721Z ##[end-action id=__self_2.__run;outcome=success;conclusion=success;duration_ms=525]
+2026-12-28T00:11:05.9542730Z ##[group]Run for ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do
+2026-12-28T00:11:05.9543276Z [36;1mfor ARCHIVE in "${BUILD_ARCHIVE}" "${BASELINE_ARCHIVE}"; do[0m
+2026-12-28T00:11:05.9543930Z [36;1m  # There is no baseline for pushes to trunk.[0m
+2026-12-28T00:11:05.9544376Z [36;1m  if [ "${ARCHIVE}" = "${BASELINE_ARCHIVE}" ] && [ ! -f "${ARCHIVE}" ]; then[0m
+2026-12-28T00:11:05.9544775Z [36;1m    continue[0m
+2026-12-28T00:11:05.9545004Z [36;1m  fi[0m
+2026-12-28T00:11:05.9545207Z [36;1m[0m
+2026-12-28T00:11:05.9545558Z [36;1m  VERSION_FILE="$( zipinfo -1 "${ARCHIVE}" | grep 'wp-includes/version\.php$' )"[0m
+2026-12-28T00:11:05.9546049Z [36;1m  ROOT="${VERSION_FILE%wp-includes/version.php}"[0m
+2026-12-28T00:11:05.9546381Z [36;1m  STAGING="$( mktemp -d )"[0m
+2026-12-28T00:11:05.9546642Z [36;1m[0m
+2026-12-28T00:11:05.9546906Z [36;1m  mkdir -p "${STAGING}/${ROOT}wp-content/plugins"[0m
+2026-12-28T00:11:05.9547361Z [36;1m  unzip -q akismet.zip -d "${STAGING}/${ROOT}wp-content/plugins"[0m
+2026-12-28T00:11:05.9547776Z [36;1m  ( cd "${STAGING}" && zip -q -r "${ARCHIVE}" . )[0m
+2026-12-28T00:11:05.9548086Z [36;1m  rm -rf "${STAGING}"[0m
+2026-12-28T00:11:05.9548340Z [36;1mdone[0m
+2026-12-28T00:11:05.9548544Z [36;1m[0m
+2026-12-28T00:11:05.9549007Z [36;1mrm akismet.zip[0m
+2026-12-28T00:11:05.9595978Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:11:05.9596240Z env:
+2026-12-28T00:11:05.9600277Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:05.9604068Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:05.9604343Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:05.9604613Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:05.9604863Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:05.9605140Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:05.9605404Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:05.9605677Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:05.9605942Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:05.9606170Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:05.9606404Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:05.9606674Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:05.9606914Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:05.9607228Z   BUILD_ARCHIVE: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-28T00:11:05.9607708Z   BASELINE_ARCHIVE: /home/runner/work/_temp/wordpress-baseline/baseline.zip
+2026-12-28T00:11:05.9608109Z ##[endgroup]
+2026-12-28T00:11:06.2595021Z ##[group]Run composer behat
+2026-12-28T00:11:06.2595324Z [36;1mcomposer behat[0m
+2026-12-28T00:11:06.2642489Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:11:06.2642770Z env:
+2026-12-28T00:11:06.2646476Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:06.2650414Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:06.2650678Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:06.2650936Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:06.2651194Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:06.2651632Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:06.2651908Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:06.2652186Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:06.2652454Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:06.2652684Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:06.2652924Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:06.2653183Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:06.2653692Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:06.2653942Z   TEST_PACKAGE: wp-cli/server-command
+2026-12-28T00:11:06.2654221Z   WP_VERSION: trunk
+2026-12-28T00:11:06.2654552Z   WP_CLI_TEST_CORE_ZIP: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-28T00:11:06.2654945Z   WP_CLI_TEST_DEBUG_BEHAT_ENV: 1
+2026-12-28T00:11:06.2655202Z ##[endgroup]
+2026-12-28T00:11:07.0055674Z Vendor folder location: /home/runner/work/wordpress-develop/wordpress-develop/vendor
+2026-12-28T00:11:07.0056531Z Framework folder location: /home/runner/work/wordpress-develop/wordpress-develop/vendor/wp-cli/wp-cli
+2026-12-28T00:11:07.0057248Z WP-CLI binary path: /home/runner/work/wordpress-develop/wordpress-develop/vendor/bin
+2026-12-28T00:11:07.0057711Z Environment:
+2026-12-28T00:11:07.0057940Z    [SHELL_VERBOSITY] => 0
+2026-12-28T00:11:07.0059895Z    [PATH] => /usr/bin:/home/runner/work/wordpress-develop/wordpress-develop/vendor/bin:/home/runner/work/wordpress-develop/wordpress-develop/vendor/bin:/opt/hostedtoolcache/setup-php/tools:/home/runner/.composer/vendor/bin:/snap/bin:/home/runner/.local/bin:/opt/pipx_bin:/home/runner/.cargo/bin:/home/runner/.config/composer/vendor/bin:/usr/local/.ghcup/bin:/home/runner/.dotnet/tools:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/games:/usr/local/games:/snap/bin
+2026-12-28T00:11:07.0061642Z    [BEHAT_RUN] => 1
+2026-12-28T00:11:07.0061875Z    [HOME] => /tmp/wp-cli-home
+2026-12-28T00:11:07.0062172Z    [COMPOSER_HOME] => /tmp/wp-cli-composer-home
+2026-12-28T00:11:07.0062578Z    [TEST_RUN_DIR] => /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-28T00:11:07.0063005Z    [WP_CLI_TRUST_PROJECT_CONFIG] => 1
+2026-12-28T00:11:07.0063315Z    [XDEBUG_MODE] => off
+2026-12-28T00:11:07.0063704Z    [PHP_INI_SCAN_DIR] => /etc/php/7.4/cli/conf.d:/tmp/wp-cli-test-php-config-4300e873
+2026-12-28T00:11:07.0064279Z OS:	Linux 7.0.0-1020-azure #21~24.04.2-Ubuntu SMP PREEMPT Tue Nov 10 01:36:36 UTC 2026 x86_64
+2026-12-28T00:11:07.0064721Z Shell:	
+2026-12-28T00:11:07.0064933Z PHP binary:	/usr/bin/php
+2026-12-28T00:11:07.0065225Z PHP version:	7.4.33
+2026-12-28T00:11:07.0065465Z PHP memory limit:	-1
+2026-12-28T00:11:07.0065740Z OS virtual memory limit (ulimit -v):	unlimited
+2026-12-28T00:11:07.0066069Z php.ini used:	/etc/php/7.4/cli/php.ini
+2026-12-28T00:11:07.0066387Z MySQL binary:	/usr/bin/mysql
+2026-12-28T00:11:07.0066757Z MySQL version:	mysql  Ver 8.0.46-0ubuntu0.24.04.5 for Linux on x86_64 ((Ubuntu))
+2026-12-28T00:11:07.0067166Z SQL modes:	
+2026-12-28T00:11:07.0067552Z WP-CLI root dir:	/home/runner/work/wordpress-develop/wordpress-develop/vendor/wp-cli/wp-cli
+2026-12-28T00:11:07.0068803Z WP-CLI vendor dir:	/home/runner/work/wordpress-develop/wordpress-develop/vendor
+2026-12-28T00:11:07.0069248Z WP_CLI phar path:	
+2026-12-28T00:11:07.0069476Z WP-CLI packages dir:	
+2026-12-28T00:11:07.0069748Z WP-CLI cache dir:	/tmp/wp-cli-home/.wp-cli/cache
+2026-12-28T00:11:07.0070048Z WP-CLI global config:	
+2026-12-28T00:11:07.0070286Z WP-CLI project config:	
+2026-12-28T00:11:07.0070538Z WP-CLI version:	3.1.0-alpha
+2026-12-28T00:11:07.0070724Z 
+2026-12-28T00:11:07.0367158Z ##[group]Run composer test
+2026-12-28T00:11:07.0367460Z [36;1mcomposer test[0m
+2026-12-28T00:11:07.0414193Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:11:07.0414469Z env:
+2026-12-28T00:11:07.0418175Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:07.0422169Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:07.0422439Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:07.0422710Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:07.0422966Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:07.0423558Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:07.0423816Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:07.0424073Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:07.0424337Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:07.0424573Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:07.0424818Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:07.0425077Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:07.0425320Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:07.0425569Z   TEST_PACKAGE: wp-cli/server-command
+2026-12-28T00:11:07.0425835Z   WP_VERSION: trunk
+2026-12-28T00:11:07.0426165Z   WP_CLI_TEST_CORE_ZIP: /home/runner/work/_temp/wordpress-build/develop.zip
+2026-12-28T00:11:07.0426608Z   WP_CLI_TEST_JUNIT_DIR: /home/runner/work/_temp/junit/build
+2026-12-28T00:11:07.0426939Z   WP_CLI_TEST_FORMAT: 
+2026-12-28T00:11:07.0427159Z ##[endgroup]
+2026-12-28T00:11:07.2246331Z Running source package tests...
+2026-12-28T00:11:07.2291396Z Writing JUnit reports to /home/runner/work/_temp/junit/build
+2026-12-28T00:11:07.2292091Z Testing package wp-cli/server-command...
+2026-12-28T00:11:19.7008556Z ......................................................
+2026-12-28T00:11:19.7009073Z 
+2026-12-28T00:11:19.7010237Z 9 scenarios (9 passed)
+2026-12-28T00:11:19.7010609Z 54 steps (54 passed)
+2026-12-28T00:11:19.7011072Z 0m12.08s (12.49Mb)
+2026-12-28T00:11:19.7155096Z All Packages were successfully tested.
+2026-12-28T00:11:19.7362575Z ##[group]Run python3 -I - "${BUILD_REPORTS}" "${BASELINE_REPORTS}" <<'PY'
+2026-12-28T00:11:19.7363193Z [36;1mpython3 -I - "${BUILD_REPORTS}" "${BASELINE_REPORTS}" <<'PY'[0m
+2026-12-28T00:11:19.7363608Z [36;1mimport glob, os, sys[0m
+2026-12-28T00:11:19.7363902Z [36;1mimport xml.etree.ElementTree as ET[0m
+2026-12-28T00:11:19.7364199Z [36;1m[0m
+2026-12-28T00:11:19.7364437Z [36;1mFAILED = ('failed', 'undefined')[0m
+2026-12-28T00:11:19.7364719Z [36;1m[0m
+2026-12-28T00:11:19.7364922Z [36;1mdef load(path):[0m
+2026-12-28T00:11:19.7365179Z [36;1m    scenarios = {}[0m
+2026-12-28T00:11:19.7365548Z [36;1m    for case in ET.parse(path).getroot().iter('testcase'):[0m
+2026-12-28T00:11:19.7365971Z [36;1m        key = '%s:%s' % (case.get('file'), case.get('line'))[0m
+2026-12-28T00:11:19.7366432Z [36;1m        failed = case.get('status') in FAILED or case.find('failure') is not None[0m
+2026-12-28T00:11:19.7367124Z [36;1m        scenarios[(key, case.get('name') or '')] = {'failed': failed, 'passed': case.get('status') == 'passed' and not failed}[0m
+2026-12-28T00:11:19.7367646Z [36;1m    return scenarios[0m
+2026-12-28T00:11:19.7367887Z [36;1m[0m
+2026-12-28T00:11:19.7368109Z [36;1mdef read_run(directory):[0m
+2026-12-28T00:11:19.7368389Z [36;1m    scenarios, rerun = {}, {}[0m
+2026-12-28T00:11:19.7368906Z [36;1m    for path in sorted(glob.glob(os.path.join(directory, '*.xml'))):[0m
+2026-12-28T00:11:19.7369318Z [36;1m        scenarios.update(load(path))[0m
+2026-12-28T00:11:19.7369739Z [36;1m    for path in sorted(glob.glob(os.path.join(directory, 'rerun', '*.xml'))):[0m
+2026-12-28T00:11:19.7370163Z [36;1m        rerun.update(load(path))[0m
+2026-12-28T00:11:19.7370582Z [36;1m    # The rerun has the final say: failing and then passing is flaky, not failing.[0m
+2026-12-28T00:11:19.7371206Z [36;1m    flaky = sorted(key for key in rerun if scenarios.get(key, {}).get('failed') and rerun[key]['passed'])[0m
+2026-12-28T00:11:19.7371717Z [36;1m    scenarios.update(rerun)[0m
+2026-12-28T00:11:19.7372011Z [36;1m    return scenarios, flaky[0m
+2026-12-28T00:11:19.7372262Z [36;1m[0m
+2026-12-28T00:11:19.7372471Z [36;1mdef failing(scenarios):[0m
+2026-12-28T00:11:19.7372886Z [36;1m    return {key for key, scenario in scenarios.items() if scenario['failed']}[0m
+2026-12-28T00:11:19.7373298Z [36;1m[0m
+2026-12-28T00:11:19.7373528Z [36;1mdef annotate(level, title, message):[0m
+2026-12-28T00:11:19.7373958Z [36;1m    message = message.replace('%', '%25').replace('\r', '%0D').replace('\n', '%0A')[0m
+2026-12-28T00:11:19.7374432Z [36;1m    print('::%s title=%s::%s' % (level, title, message))[0m
+2026-12-28T00:11:19.7374999Z [36;1m[0m
+2026-12-28T00:11:19.7375211Z [36;1mdef stop(message):[0m
+2026-12-28T00:11:19.7375527Z [36;1m    annotate('error', 'No usable results', message)[0m
+2026-12-28T00:11:19.7375865Z [36;1m    sys.exit(1)[0m
+2026-12-28T00:11:19.7376099Z [36;1m[0m
+2026-12-28T00:11:19.7376318Z [36;1mdef report(level, title, keys):[0m
+2026-12-28T00:11:19.7376756Z [36;1m    # One annotation for all of them, as GitHub only shows the first ten of each step.[0m
+2026-12-28T00:11:19.7377187Z [36;1m    if keys:[0m
+2026-12-28T00:11:19.7377591Z [36;1m        annotate(level, title, '\n'.join('%s (%s)' % (name, location) for location, name in keys))[0m
+2026-12-28T00:11:19.7378198Z [36;1m        lines.extend(['### %s: %d' % (title, len(keys)), '', '| Scenario | Location |', '| --- | --- |'])[0m
+2026-12-28T00:11:19.7378918Z [36;1m        lines.extend('| %s | `%s` |' % (name.replace('|', '\\|'), location) for location, name in keys)[0m
+2026-12-28T00:11:19.7379367Z [36;1m        lines.append('')[0m
+2026-12-28T00:11:19.7379625Z [36;1m[0m
+2026-12-28T00:11:19.7379899Z [36;1mhas_baseline = os.environ['HAS_BASELINE'] == 'true'[0m
+2026-12-28T00:11:19.7380264Z [36;1mbuild, flaky = read_run(sys.argv[1])[0m
+2026-12-28T00:11:19.7380645Z [36;1mbaseline = read_run(sys.argv[2])[0] if has_baseline else {}[0m
+2026-12-28T00:11:19.7380994Z [36;1m[0m
+2026-12-28T00:11:19.7381372Z [36;1mif not build:[0m
+2026-12-28T00:11:19.7381915Z [36;1m    stop('The test run produced no results. It may have timed out, in which case its log ends with the last scenarios that finished.')[0m
+2026-12-28T00:11:19.7382571Z [36;1mif not any(scenario['passed'] for scenario in build.values()):[0m
+2026-12-28T00:11:19.7383091Z [36;1m    stop('Not a single scenario passed, which points to a broken test environment.')[0m
+2026-12-28T00:11:19.7383567Z [36;1m[0m
+2026-12-28T00:11:19.7383867Z [36;1mfailed = failing(build)[0m
+2026-12-28T00:11:19.7384291Z [36;1mif os.environ['TESTS_OUTCOME'] == 'failure' and not failed:[0m
+2026-12-28T00:11:19.7384787Z [36;1m    stop('The test run failed, but its results contain no failing scenario.')[0m
+2026-12-28T00:11:19.7385277Z [36;1mif failed and has_baseline and not baseline:[0m
+2026-12-28T00:11:19.7385837Z [36;1m    stop('%d scenario(s) failed, but the baseline run produced no results to compare them against.' % len(failed))[0m
+2026-12-28T00:11:19.7386350Z [36;1m[0m
+2026-12-28T00:11:19.7386603Z [36;1mbroken = sorted(failed - failing(baseline))[0m
+2026-12-28T00:11:19.7386958Z [36;1mknown = sorted(failed & failing(baseline))[0m
+2026-12-28T00:11:19.7387252Z [36;1m[0m
+2026-12-28T00:11:19.7387449Z [36;1mlines = [][0m
+2026-12-28T00:11:19.7387863Z [36;1mreport('error', 'Fails only with this build' if has_baseline else 'Failing scenarios', broken)[0m
+2026-12-28T00:11:19.7388416Z [36;1mreport('warning', 'Also fails against the baseline', known)[0m
+2026-12-28T00:11:19.7389059Z [36;1mreport('warning', 'Flaky (passed on the rerun)', flaky)[0m
+2026-12-28T00:11:19.7389407Z [36;1mif not lines:[0m
+2026-12-28T00:11:19.7389696Z [36;1m    lines.append('### All scenarios passed')[0m
+2026-12-28T00:11:19.7389994Z [36;1m[0m
+2026-12-28T00:11:19.7390211Z [36;1msummary = '\n'.join(lines) + '\n'[0m
+2026-12-28T00:11:19.7390503Z [36;1mprint(summary)[0m
+2026-12-28T00:11:19.7390840Z [36;1mwith open(os.environ['GITHUB_STEP_SUMMARY'], 'a') as handle:[0m
+2026-12-28T00:11:19.7391220Z [36;1m    handle.write(summary)[0m
+2026-12-28T00:11:19.7391480Z [36;1m[0m
+2026-12-28T00:11:19.7391694Z [36;1msys.exit(1 if broken else 0)[0m
+2026-12-28T00:11:19.7391953Z [36;1mPY[0m
+2026-12-28T00:11:19.7437857Z shell: /usr/bin/bash -e {0}
+2026-12-28T00:11:19.7438138Z env:
+2026-12-28T00:11:19.7442017Z   DEFAULT_PACKAGES: wp-cli,wp-cli-bundle,ability-command,ai-command,block-command,cache-command,checksum-command,config-command,core-command,cron-command,db-command,embed-command,entity-command,eval-command,export-command,extension-command,i18n-command,import-command,language-command,maintenance-mode-command,media-command,package-command,rewrite-command,role-command,scaffold-command,search-replace-command,server-command,shell-command,site-health-command,super-admin-command,widget-command
+2026-12-28T00:11:19.7445983Z   DEFAULT_PHP_VERSIONS: 8.5
+2026-12-28T00:11:19.7446270Z   WP_CLI_TEST_DBROOTUSER: root
+2026-12-28T00:11:19.7446534Z   WP_CLI_TEST_DBROOTPASS: root
+2026-12-28T00:11:19.7446810Z   WP_CLI_TEST_DBNAME: wp_cli_test
+2026-12-28T00:11:19.7447073Z   WP_CLI_TEST_DBUSER: wp_cli_test
+2026-12-28T00:11:19.7447334Z   WP_CLI_TEST_DBPASS: password1
+2026-12-28T00:11:19.7447598Z   WP_CLI_TEST_DBHOST: 127.0.0.1:3306
+2026-12-28T00:11:19.7447873Z   MYSQL_HOST: 127.0.0.1
+2026-12-28T00:11:19.7448102Z   MYSQL_TCP_PORT: 3306
+2026-12-28T00:11:19.7448339Z   COMPOSER_PROCESS_TIMEOUT: 0
+2026-12-28T00:11:19.7448698Z   COMPOSER_NO_INTERACTION: 1
+2026-12-28T00:11:19.7448951Z   COMPOSER_NO_AUDIT: 1
+2026-12-28T00:11:19.7449178Z   TESTS_OUTCOME: success
+2026-12-28T00:11:19.7449410Z   HAS_BASELINE: true
+2026-12-28T00:11:19.7449684Z   BUILD_REPORTS: /home/runner/work/_temp/junit/build
+2026-12-28T00:11:19.7450070Z   BASELINE_REPORTS: /home/runner/work/_temp/junit/baseline
+2026-12-28T00:11:19.7450399Z ##[endgroup]
+2026-12-28T00:11:19.7770264Z ### All scenarios passed
+2026-12-28T00:11:19.7770593Z 
+2026-12-28T00:11:19.7911292Z Post job cleanup.
+2026-12-28T00:11:19.9474056Z [command]/usr/bin/tar --posix -cf cache.tzst --exclude cache.tzst -P -C /home/runner/work/wordpress-develop/wordpress-develop --files-from manifest.txt --use-compress-program zstdmt
+2026-12-28T00:11:21.2373991Z Sent 42860544 of 43361444 (98.8%), 40.9 MBs/sec
+2026-12-28T00:11:21.3925044Z Sent 43361444 of 43361444 (100.0%), 35.8 MBs/sec
+2026-12-28T00:11:21.5770468Z Cache saved with key: Linux-date-2026-12-21-wp-cli-tests-composer-7.4-server-command
+2026-12-28T00:11:21.5949142Z Post job cleanup.
+2026-12-28T00:11:21.6870140Z [command]/usr/bin/git version
+2026-12-28T00:11:21.6950351Z git version 2.56.1
+2026-12-28T00:11:21.6989251Z Temporarily overriding HOME='/home/runner/work/_temp/51fef830-a2ea-4c3c-8bd4-12dc4b455667' before making global git config changes
+2026-12-28T00:11:21.6990800Z Adding repository directory to the temporary git global config as a safe directory
+2026-12-28T00:11:21.6995762Z [command]/usr/bin/git config --global --add safe.directory /home/runner/work/wordpress-develop/wordpress-develop
+2026-12-28T00:11:21.7037722Z Removing SSH command configuration
+2026-12-28T00:11:21.7046360Z [command]/usr/bin/git config --local --name-only --get-regexp core\.sshCommand
+2026-12-28T00:11:21.7090661Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'core\.sshCommand' && git config --local --unset-all 'core.sshCommand' || :"
+2026-12-28T00:11:21.7399791Z Removing HTTP extra header
+2026-12-28T00:11:21.7406972Z [command]/usr/bin/git config --local --name-only --get-regexp http\.https\:\/\/github\.com\/\.extraheader
+2026-12-28T00:11:21.7456811Z [command]/usr/bin/git submodule foreach --recursive sh -c "git config --local --name-only --get-regexp 'http\.https\:\/\/github\.com\/\.extraheader' && git config --local --unset-all 'http.https://github.com/.extraheader' || :"
+2026-12-28T00:11:21.7733735Z Removing includeIf entries pointing to credentials config files
+2026-12-28T00:11:21.7742953Z [command]/usr/bin/git config --local --name-only --get-regexp ^includeIf\.gitdir:
+2026-12-28T00:11:21.7789997Z [command]/usr/bin/git submodule foreach --recursive git config --local --show-origin --name-only --get-regexp remote.origin.url
+2026-12-28T00:11:21.8248557Z Print service container logs: 27b1363901ab45f4a4bc5be3eb11b127_mysql80_8fce22
+2026-12-28T00:11:21.8253433Z ##[command]/usr/bin/docker logs --details f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:11:21.8409713Z  2026-12-28 00:08:59+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-28T00:11:21.8410384Z  2026-12-28 00:08:59+00:00 [Note] [Entrypoint]: Switching to dedicated user 'mysql'
+2026-12-28T00:11:21.8411774Z  2026-12-28 00:08:59+00:00 [Note] [Entrypoint]: Entrypoint script for MySQL Server 8.0.46-1.el9 started.
+2026-12-28T00:11:21.8414715Z  2026-12-28T00:08:59.951107Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-28T00:11:21.8415566Z  2026-12-28 00:08:59+00:00 [Note] [Entrypoint]: Initializing database files
+2026-12-28T00:11:21.8416814Z  2026-12-28T00:08:59.951201Z 0 [System] [MY-013169] [Server] /usr/sbin/mysqld (mysqld 8.0.46) initializing of server in progress as process 80
+2026-12-28T00:11:21.8417556Z  2026-12-28 00:09:02+00:00 [Note] [Entrypoint]: Database files initialized
+2026-12-28T00:11:21.8418393Z  2026-12-28T00:08:59.956325Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-28T00:11:21.8419200Z  2026-12-28 00:09:02+00:00 [Note] [Entrypoint]: Starting temporary server
+2026-12-28T00:11:21.8419993Z  2026-12-28T00:09:00.087407Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-28T00:11:21.8420492Z  2026-12-28 00:09:03+00:00 [Note] [Entrypoint]: Temporary server started.
+2026-12-28T00:11:21.8421629Z  2026-12-28T00:09:00.703085Z 6 [Warning] [MY-010453] [Server] root@localhost is created with an empty password ! Please consider switching off the --initialize-insecure option.
+2026-12-28T00:11:21.8422394Z  '/var/lib/mysql/mysql.sock' -> '/var/run/mysqld/mysqld.sock'
+2026-12-28T00:11:21.8423443Z  2026-12-28T00:09:03.074275Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-28T00:11:21.8424164Z  
+2026-12-28T00:11:21.8424891Z  2026-12-28T00:09:03.075844Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 124
+2026-12-28T00:11:21.8425517Z  2026-12-28 00:09:04+00:00 [Note] [Entrypoint]: Stopping temporary server
+2026-12-28T00:11:21.8426261Z  2026-12-28T00:09:03.095356Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-28T00:11:21.8426811Z  2026-12-28 00:09:05+00:00 [Note] [Entrypoint]: Temporary server stopped
+2026-12-28T00:11:21.8427604Z  2026-12-28T00:09:03.191492Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-28T00:11:21.8428033Z  
+2026-12-28T00:11:21.8428995Z  2026-12-28T00:09:03.326195Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-28T00:11:21.8430220Z  2026-12-28T00:09:03.326229Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-28T00:11:21.8431863Z  2026-12-28T00:09:03.327733Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-28T00:11:21.8433455Z  2026-12-28T00:09:03.340662Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Socket: /var/run/mysqld/mysqlx.sock
+2026-12-28T00:11:21.8434686Z  2026-12-28T00:09:03.340752Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 0  MySQL Community Server - GPL.
+2026-12-28T00:11:21.8435604Z  Warning: Unable to load '/usr/share/zoneinfo/iso3166.tab' as time zone. Skipping it.
+2026-12-28T00:11:21.8436196Z  Warning: Unable to load '/usr/share/zoneinfo/leap-seconds.list' as time zone. Skipping it.
+2026-12-28T00:11:21.8437099Z  Warning: Unable to load '/usr/share/zoneinfo/leapseconds' as time zone. Skipping it.
+2026-12-28T00:11:21.8437653Z  Warning: Unable to load '/usr/share/zoneinfo/tzdata.zi' as time zone. Skipping it.
+2026-12-28T00:11:21.8438199Z  Warning: Unable to load '/usr/share/zoneinfo/zone.tab' as time zone. Skipping it.
+2026-12-28T00:11:21.8438921Z  Warning: Unable to load '/usr/share/zoneinfo/zone1970.tab' as time zone. Skipping it.
+2026-12-28T00:11:21.8439625Z  2026-12-28T00:09:04.870455Z 10 [System] [MY-013172] [Server] Received SHUTDOWN from user root. Shutting down mysqld (Version: 8.0.46).
+2026-12-28T00:11:21.8440658Z  2026-12-28T00:09:05.805756Z 0 [System] [MY-010910] [Server] /usr/sbin/mysqld: Shutdown complete (mysqld 8.0.46)  MySQL Community Server - GPL.
+2026-12-28T00:11:21.8441727Z  2026-12-28T00:09:06.110786Z 0 [Warning] [MY-011068] [Server] The syntax '--skip-host-cache' is deprecated and will be removed in a future release. Please use SET GLOBAL host_cache_size=0 instead.
+2026-12-28T00:11:21.8442682Z  2026-12-28T00:09:06.112368Z 0 [System] [MY-010116] [Server] /usr/sbin/mysqld (mysqld 8.0.46) starting as process 1
+2026-12-28T00:11:21.8443324Z  2026-12-28T00:09:06.117977Z 1 [System] [MY-013576] [InnoDB] InnoDB initialization has started.
+2026-12-28T00:11:21.8443880Z  2026-12-28T00:09:06.211129Z 1 [System] [MY-013577] [InnoDB] InnoDB initialization has ended.
+2026-12-28T00:11:21.8444453Z  2026-12-28T00:09:06.325540Z 0 [Warning] [MY-010068] [Server] CA certificate ca.pem is self signed.
+2026-12-28T00:11:21.8445256Z  2026-12-28T00:09:06.325581Z 0 [System] [MY-013602] [Server] Channel mysql_main configured to support TLS. Encrypted connections are now supported for this channel.
+2026-12-28T00:11:21.8446389Z  2026-12-28T00:09:06.327366Z 0 [Warning] [MY-011810] [Server] Insecure configuration for --pid-file: Location '/var/run/mysqld' in the path is accessible to all OS users. Consider choosing a different directory.
+2026-12-28T00:11:21.8447489Z  2026-12-28T00:09:06.340679Z 0 [System] [MY-011323] [Server] X Plugin ready for connections. Bind-address: '::' port: 33060, socket: /var/run/mysqld/mysqlx.sock
+2026-12-28T00:11:21.8448968Z  2026-12-28T00:09:06.340757Z 0 [System] [MY-010931] [Server] /usr/sbin/mysqld: ready for connections. Version: '8.0.46'  socket: '/var/run/mysqld/mysqld.sock'  port: 3306  MySQL Community Server - GPL.
+2026-12-28T00:11:21.8449885Z  2026-12-28 00:09:05+00:00 [Note] [Entrypoint]: MySQL init process done. Ready for start up.
+2026-12-28T00:11:21.8450289Z  
+2026-12-28T00:11:21.8456172Z Stop and remove container: 27b1363901ab45f4a4bc5be3eb11b127_mysql80_8fce22
+2026-12-28T00:11:21.8461918Z ##[command]/usr/bin/docker rm --force f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:11:22.1186762Z f1545fc20dc332acdf5d6f79f1ad170dad154abc48fb936bb1aca06e47c9e6d1
+2026-12-28T00:11:22.1221973Z Remove container network: github_network_da0d9867c45c43ed8e49709f38bbc40d
+2026-12-28T00:11:22.1226555Z ##[command]/usr/bin/docker network rm github_network_da0d9867c45c43ed8e49709f38bbc40d
+2026-12-28T00:11:22.2116338Z github_network_da0d9867c45c43ed8e49709f38bbc40d
+2026-12-28T00:11:22.2197611Z Cleaning up orphan processes
